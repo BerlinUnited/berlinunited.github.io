@@ -8,8 +8,8 @@ To join, write us an email or visit us in the lab. You find our contact details 
 
 ## Get your accounts
 
-1. **Slack** is where we talk to each other. With an `@informatik.hu-berlin.de` address you can
-   [sign up yourself](https://join.slack.com/t/naoth/signup). With any other address, send us an email and we invite you.
+1. **Mattermost** is where we talk to each other. Everyone can request access at
+   [mattermost.berlin-united.com](https://mattermost.berlin-united.com/).
 2. **GitLab** is where we develop. Log in to the [university's GitLab](https://scm.cms.hu-berlin.de/) with your CMS account
    or register as an external user. Then send us your GitLab user name so that we can add you to our group.
 
@@ -19,7 +19,7 @@ copies.
 ## Come to the team meeting
 
 We meet once a week on Zoom. The day and time change every semester, so check [our website](https://berlin-united.org/) for
-the current date. Ask for the link on Slack or by email.
+the current date. Ask for the link on Mattermost or by email.
 
 ## Next steps
 
