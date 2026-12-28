@@ -1,49 +1,57 @@
-# Coding Guidelines
+# Coding guidelines
 
-## Git
-- Don't use capital letters in branch names, see https://stackoverflow.com/a/38494084/3866740
-- We use a four-eye principle for merging. Create a merge request in gitlab and ask another developer to approve the changes.
-- The pipeline for your merge request must run wthout any error
-- Try to keep the lifetime of your branch as short as possible. We don't want branches to exists for years.
-- Ideally a branch addresses on feature or bug. This makes it easier to test and review.
-- The merge request should explain the changes and link to an issue where applicable.
+Rules for everybody who changes our code. Some of them can be checked automatically by your editor with an
+[EditorConfig](https://editorconfig.org/) file.
 
-## Python
-- In general use python version 3.6.9
-- comply with the [PEP8 standard](https://www.python.org/dev/peps/pep-0008/)
-- the executable main file should be named `main.py`
-  - Bonus: add a help message, which can be shown via `-h` or `--help` argument
-- add a `README.md` to each python project, which describes what the purpose of the project is and how to use the project
-  - recommended: some examples how to use it
+## Git and merge requests
 
----
-Some code guidelines can be automatically enforced with an .editorconfig file (https://editorconfig.org/) if the used editor or IDE supports this.
+- **Branch names** are lowercase. Capital letters [cause problems](https://stackoverflow.com/a/38494084/3866740) on some systems.
+- **One branch, one topic.** A single feature or fix is easier to review and test.
+- **Merge early.** Branches should live for days or weeks, not years.
+- **Explain your change** in the merge request and link the issue if there is one.
+- **Another developer has to approve** every merge request.
+- **The pipeline has to pass** before you merge.
 
-## Encoding
-The following command lists all `*.cpp`-files with non trivial encoding, i.e., they might contain some special characters:
-```
-/bin/find . -type f -name *.cpp -exec file --mime-encoding {} \; | grep -v us-ascii
-```
-All files should be in `utf-8` encoding but should only use ascii characters.
+## All files
 
-## Tabs vs. Spaces
-No tab characters should be used. Instead we should use always 4 spaces.
+- Save files as UTF-8, but only use ASCII characters in code. This command lists C++ files with other characters:
 
-## Brace Formatting
-In C++ braces should always be like that:  
+    ```sh
+    find . -type f -name '*.cpp' -exec file --mime-encoding {} \; | grep -v us-ascii
+    ```
+
+- Indent with 4 spaces, never with tabs. A [Git hook](git-hooks.md#reject-tabs) can check this for you.
+
+## C++
+
+Put the opening brace on the same line:
+
 ```cpp
 int myFunction(const Vector2d& v) {
-  return 2;
+    return 2;
 }
 ```
 
-## Module Conventions
-- parameter Class should be named `Parameter`
-- the object of the parameter class should be called params
-- The config file with the parameters should have the same name as the Module
-- We use include guards for all header files:
-  - no leading and trailing underscores in header include guards. use `MY_MODULE_NAME_H` instead of `_MY_MODULE_NAME_H_`
-  - We don't use pragma once. We had a lot of discussions about it and decided to stick with the include guards. 
-    Links from the last discussion:
-    - [https://luckyresistor.me/2019/07/13/why-its-time-to-use-pragma-once/](https://luckyresistor.me/2019/07/13/why-its-time-to-use-pragma-once/)
-    - [https://stackoverflow.com/questions/1143936/pragma-once-vs-include-guards/34884735#34884735](https://stackoverflow.com/questions/1143936/pragma-once-vs-include-guards/34884735#34884735)
+### Header files
+
+Protect every header with an include guard, without underscores at the beginning or end: `MY_MODULE_NAME_H`, not
+`_MY_MODULE_NAME_H_`.
+
+??? question "Why not `#pragma once`?"
+    We discussed it often and decided to keep include guards. The arguments:
+    [for `#pragma once`](https://luckyresistor.me/2019/07/13/why-its-time-to-use-pragma-once/) and
+    [a comparison](https://stackoverflow.com/questions/1143936/pragma-once-vs-include-guards/34884735#34884735).
+
+### Modules
+
+- The class with the parameters is called `Parameters`, and its object `params`.
+- The configuration file has the same name as the module.
+
+## Python
+
+- Follow [PEP 8](https://www.python.org/dev/peps/pep-0008/).
+- Call the file that is executed `main.py`. Ideally it explains itself with `--help`.
+- Add a `README.md` that says what the project is for and how to use it, ideally with examples.
+
+!!! gap "Missing content"
+    Which Python version we use. This page used to say 3.6.9, which is no longer supported.

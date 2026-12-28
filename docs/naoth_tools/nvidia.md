@@ -1,10 +1,22 @@
-# Setup Nvidia Driver on Lab Servers
+---
+status: incomplete
+---
 
-Goal Server:
+# NVIDIA driver on the lab servers
+
+Install the driver on the `goal` server:
+
+```sh
 sudo ubuntu-drivers install
+```
 
-then you have nvidia-smi available
+Then check that it finds the GPU:
 
-TODO: how can I use it inside the container again
+```sh
+nvidia-smi
+```
 
-TODO: link to deep learning guides where I should write about how to train models inside docker container
+To train a model on the server, continue with [Train a model](../guides/deeplearning/training.md).
+
+!!! gap "Missing content"
+    How to make the GPU available inside a Docker container

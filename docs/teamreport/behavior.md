@@ -1,15 +1,17 @@
 # Behavior
 
-The Extensible Agent Behavior Specification Language \| *XABSL*
-cf. [@xabsl_web] is a behavior description language for autonomous
+The Extensible Agent Behavior Specification Language
+([XABSL](https://www.xabsl.de/)) is a behavior description language for autonomous
 agents based on hierarchical finite state machines. XABSL is originally
 developed since 2002 by the *German Team*
-cf. [@2006:IROSLoetzschRislerJuengel]. Since then it turned out to be
+([Lötzsch et al. 2006](bibliography.md#ref-loetzsch-et-al-2006)). Since then it turned out to be
 very successful and is used by many teams within the RoboCup community.
 We use XABSL to model the behavior of single robots and of the whole
 team in the Simulation League 3D and also in the SPL.
 
-![image](../img/xabsl_editor.png)
+<figure id="fig-xabsl-editor" markdown="span">
+  <img src="../img/xabsl_editor.png" alt="Behavior"/>
+  <figcaption markdown="span">
 (left) XabslEditor: On the left side, you see the source code of a
 behavior option. On the right side the state machine of this option is
 visualized as a graph (right). In the main frame the execution path is
@@ -18,23 +20,22 @@ developer can decide which symbols should be monitored; On the left
 side, there is a list of buffered frames, which is very useful to see
 how the decisions changed in the
 past.
-
+</figcaption>
+</figure>
 
 In order to be platform independent, we develop our tools in Java. In
 particular we are working on a Java based development environment for
 XABSL, named *XabslEditor*. This tool consists of a full featured editor
 with syntax highlighting, a graph viewer for visualization of behavior
 state machines and an integrated compiler.
-Figure [7.2](#fig:xabsleditor){reference-type="ref"
-reference="fig:xabsleditor"} (left) illustrates the *XABSL Editor* with
+[This figure](#fig-xabsl-editor) (left) illustrates the *XABSL Editor* with
 an open behavior file.
 
 Another useful tool we are working on is the visualizer for the XABSL
 execution tree, which allows monitoring the decisions made by the robot
 at runtime. At the current state, this visualizer is part of our
 debugging and monitoring tool *RobotControl*.
-Figure [7.2](#fig:xabsleditor){reference-type="ref"
-reference="fig:xabsleditor"} (right) illustrates the execution tree of
+[This figure](#fig-xabsl-editor) (right) illustrates the execution tree of
 the behavior shown within the visualizer.
 
 ## Team Strategy
@@ -54,22 +55,18 @@ fixed based on the player number. The start and kickoff positions which
 robot assume during the ready phase before the game are chosen in the
 way to minimize the overlapping of the paths of the robots and the
 distance to be walked.
-Figure [7.3](#fig:strategic_positions){reference-type="ref"
-reference="fig:strategic_positions"} illustrates the different
+[This figure](#fig-strategic-positions) illustrates the different
 formations - start positions (yellow), kickoff positions (blue) and home
 positions (red) - as well as the player assignment.
 
 The task of a robot in the active state is to handle the ball, i.e.,
 approach it and move it towards the opponent goal. We use a simulation
 based approach to chose the best action/kick to perform as described in
-the Section [5.5](#s:action_selection){reference-type="ref"
-reference="s:action_selection"}. In the ideal case there is exactly one
+[Simulation Based Selection of Actions](modeling.md#simulation-based-selection-of-actions). In the ideal case there is exactly one
 player in active state (striker) at all times. We use a team
 communication protocol to ensure the player with the best chance to get
 the possession of the ball is in the active state. The details of the
-negotiation are described in the
-Section [7.2](#s:role_decision){reference-type="ref"
-reference="s:role_decision"}.
+negotiation are described in [Role Change](#role-change).
 
 The passive and active behaviors are the same for all field players
 differing only in individual home positions, while goalie has
@@ -84,7 +81,9 @@ ball.
 Please refer to the code release for further details of the particular
 XABSL behaviors for different states (active, passive, goalie) etc.
 
-![image](../img/strategic_positions.png)
+<figure id="fig-strategic-positions" markdown="span">
+  <img src="../img/strategic_positions.png" alt="Team Strategy"/>
+  <figcaption markdown="span">
 Illustration of the different strategic player position: start
 positions (yellow), ready positions during opponent kickoff (blue),
 during own kickoff (gray) and home positions (red). For players 1 and 2
@@ -93,6 +92,9 @@ different ready position during own kickoff. Solid arrows illustrate the
 assignment of ready positions to the players. Dashed arrows illustrate
 the transitions from passive kickoff positions to the corresponding
 passive positions.
+</figcaption>
+</figure>
+
 ## Role Change
 
 The task of the role decision mechanism is to determine who is striker
@@ -205,4 +207,3 @@ In 2017 we reintroduced the teamball in order to improve our ball search behavio
 This year, another calculation method was implemented. The "old" teamball was sometimes far away from the "real" ball, because of one de-localized robot or incorrect ball detection of teammates. The new method uses the canopy clustering algorithm to generate clusters of balls, communicated by teammates, and selects the cluster to which most robots contribute. The algorithm works roughly by collecting all communicated balls (global position on the field) and generating clusters of balls. The clustering uses two parameters in order to determine the "cluster membership" of a ball. The "tight distance"' is used to select all balls which are only part of just one cluster and the "loose distance" is used to mark balls which possibly belongs to one or more clusters. After the cluster generation, the cluster center (mean/average) with the most "`members"' is used as teamball. The teamball gets invalidated, if there wasn't an update for a certain amount of time.
 
 With the new calculation method, the teamball was more often closer to the "real" ball and more robust against single robots providing "false" ball information.
-

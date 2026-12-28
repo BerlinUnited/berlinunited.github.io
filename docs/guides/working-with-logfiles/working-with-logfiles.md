@@ -1,199 +1,114 @@
-**Prerequisites:**  
-- You should be able to compile the Commons, NaothSoccer and LogSimulator projects on your system  
-- You can run RobotControl  
+# Work with logs
 
-# 1 Get access to logfiles
+Look at what a robot recorded: in RobotControl, by replaying the log as if it was a real robot, or with Python.
 
-There are two ways to access the folder with the logfiles and videos of our games and tests. 
+What the robots record is described in [How robots record logs](../logging.md).
 
-1. You can get **read-only** access to the logs (without the need of the ssh access) at
+## Get a log
 
-   ```
-   https://logs.naoth.de/
-   ```
+**In the browser:** all logs and videos are on [logs.naoth.de](https://logs.naoth.de/). You can only read them there.
 
-2. You can get access to the university's server or any other gruenau server via ssh: 
-
-   ```
-   ssh naoth@gruenau6.informatik.hu-berlin.de
-   ```
-
-   The logfiles are located under 
-   ```
-   /vol/repl261-vol4/naoth/logs
-   ``` 
-
-   In order to be able to log in as user naoth your public ssh key has to be registered 
-   in the `authorized_keys` file of the user naoth. Every teammember who already has 
-   access to the naoth user can add you to the list located in 
-   ```
-   /vol/home-vol1/wissen/naoth/.ssh
-   ```
-
-   For Linux use `ssh-keygen` and on Windows use cygwin's ssh-keygen. 
-   Send your public key to a teammember who can add your key.
-
-
-# 2 Work with logfiles in RobotControl
-## Run a logfile in the LogSimulator
-
-For this tutorial use the following file  
-
-* <https://logs.naoth.de/2017-08-RC17/logs/far_ball_issue/rc17_ball_far.log>
-
-Download a logfile and start the LogSimulator in Debug with the name of the logfile as argument. In the Console window you can press p to play the logfile and l to loop the logfile. More Controls for the LogSimulator are displayed in the console window.
-
-## Start RobotControl
-
-A detailed description of the RobotControl can be found in the [Teamreport](https://www2.informatik.hu-berlin.de/~naoth/docs/publications/technical/naoth-report16.pdf).
-There are multiple ways to start RobotControl:
-
-1. Open **NetBeans**, create a `new project`, choose the `RobotControl folder`, press `Build` and then `Run`.
-
-2. In the **terminal**:
-   ```
-   cd naoth-2020/RobotControl
-   ./granlew 
-   ```
-   or 
-   ```
-   cd naoth-2020/RobotControl/dist
-   ./robotcontrol
-   ```
-   or 
-   ```
-   cd naoth-2020/RobotControl/dist/lib
-   java -jar RobotControl.jar
-   ```
-   **Note**: The presented examples for running shell scripts work for macOS and may be different for another OS.
-
-3. In the `Finder`, go to `naoth-2020/RobotControl` and double-click the `granlew` script. Same for the `robotcontrol` script located in `naoth-2020/RobotControl/dist`.
-
-
-## View Representations in RobotControl
-
-### Logfile Inspector
-Depending on what you want to do with the logfiles, you can view them in different ways. If you want to check if the logfiles contain any data and quickly look through it, you can use the `Logfile Inspector`, which gives you the possibility to view the data (e.g. images, sensor values) in RobotControl:
-
-1. Open RobotControl and go offline (disconnect from any host). Uncheck the checkmark under `Main -> Enforce Connection`, otherwise you will be prompted to connect to a host every time you open a new dialog.
-
-2. press `Alt+F` (or `Option+F` for mac)
-
-3. search for `Inspector'
-
-4. drag the 'LogfileInspector` window to the bottom of the RobotControl window (for convenience)
-
-5. Drag and drop the logfile you want to view into the 'LogfileInspector` window
-
-6. For viewing images go to `View -> Image` and press `Receive Top` and/or `Receive Bottom`, depending on which camera you are interested in. You can scroll through the frames by moving left and right the bar highlighted in the picture:
-![](img/rc_loginspector_representations.png){.center .medium}
-
-7. To view sensor data other than images, press `Alt+F` again and search for `Representations (FX)` (or go to `Status -> Representations (FX)`).
-
-8. Press the `Log` tab and choose the sensor data you want to view:
-![Screenshot_2021-03-19_at_17.34.12](img/Screenshot_2021-03-19_at_17.34.12.png)
-
-
-### LogSimulator
-
-If you want to run robot code on the logfile, you should create a robot instance by starting the `LogSimulator` in the terminal, playing the logfile, and connecting RobotControl to your localhost. In this way the logfile is basically acting like a real robot, which you can observe and program via RobotControl.
-
-1. Start the `LogSimulator`:
-   ```
-   cd NaoTHSoccer
-   ./dist/Native/logsimulator /path/to/log/file/game.log
-   ```
-
-2. While the logfile plays, press `Ctrl + K` to connect to localhost with RobotControl. 
-   The port needs to be `5401` for the LogSimulator.   
-   ![rc_connect](img/rc_connect.jpg)
-
-3. Open the image dialog by clicking `View -> Image`. Then press `Recieve Top` or 
-   `Recieve Bottom` for choosing the top or the bottom camera of the robot.
-   ![rc_imageviewer](img/rc_imageviewer.jpg)
-
-4. Go to `Status -> Representations` to view data besides the actual images.
-
-5. Additional information can be drawn on top of the images by enabling certain 
-   Debug Requests via the `Debug -> DebugRequest` Dialog. Such information can 
-   be the position of the ball in the image or pixel classified as green.
-   ![rc_imagedrawings](img/rc_imagedrawings.jpg)
-
-   In the image above the DebugRequests for showing the green pixels are enabled 
-   (on the left). On the right side of the image the ParameterTreePanel is shown. 
-
-
-# 3 Work with logfiles in python
-
-## 3.1 Python Ecosystem
-
-All python ecosystem is located in the directory 
+**With SSH:** on the servers of the institute, the logs are in `/vol/repl261-vol4/naoth/logs`:
 
 ```sh
-<naoth-2020 repository path>/Utils/py
+ssh naoth@gruenau6.informatik.hu-berlin.de
 ```
 
-1. install `naoth`package
+You need an SSH key for this. Create one with `ssh-keygen` (on Windows in Cygwin) and send the **public** key to somebody on the team who
+already has access. They add it to `authorized_keys` in `/vol/home-vol1/wissen/naoth/.ssh`.
 
-   run the following command to install the `naoth`package
-   ```sh
-   pip install -e naoth
-   ```
+## Which way to choose
 
-   For more information read
-   ```
-   <naoth-2020 repository path>/Utils/py/README.md
-   ```
+| You want to | Use |
+| --- | --- |
+| Look through images and sensor data quickly | [Logfile Inspector](#look-through-a-log) |
+| Run our code on the recorded data | [LogSimulator](#replay-a-log) |
+| Analyze many frames or logs | [Python](#read-a-log-with-python) |
 
-2. *[optional]* Generate the protobuf messages inside the `Make` folder:
-Usually all necessary generated messages are contained in the repository. 
-This step is necesary if message files were chaned (*need a reference here*)
-   ```
-   cd naoth-2020/NaothSoccer/Make
-   ./premake5 --protoc
-   ```
+For the first two you need [RobotControl](../../naoth_tools/rc.md#start-robotcontrol). For the LogSimulator, you also have to
+[build our code](../setup/naoth_code_setup.md#clone-and-build).
 
-   **NOTE:** The python messages are saves in `Utils/py/naoth/naoth/pb`. If you don't have the up-to-date messages, the logs can't be parsed. 
+## Look through a log
 
+1. Open RobotControl and disconnect from any robot. Turn off **Main → Enforce Connection**, or it asks for a robot every time you open
+   a dialog.
+2. Press ++alt+f++ (on a Mac ++option+f++) and search for *Inspector*. Drag the **LogfileInspector** to the bottom of the window.
+3. Drag the log into the LogfileInspector.
+4. To see images, open **View → Image** and press **Receive Top** or **Receive Bottom**. Move the slider to go through the frames.
 
-## 3.2 Example Logfile
+    ![Move through the log with the slider](img/rc_loginspector_image_viewer.png)
 
-For our examples we use the following logfile
-```
-https://logs.naoth.de/2019-07-02_RC19/2019-07-04_11-00-00_Berlin%20United_vs_NaoDevils_half1/game_logs/3_93_Nao0212_190704-1112/game.log
-```
-We assume, that the logfile is named `game.log` and is placed in the same directory as your scripts.
+5. To see other data, open **Status → Representations (FX)**, choose the tab **Log** and select a representation.
 
-## 3.3 Logfiles structure
+    ![Choose a representation in the Log tab](img/rc_loginspector_representations.png)
 
-A logfile consists of **frames** and each frame contains **representations**, 
-which hold various data recorded from the robot. Such data can be Images, 
-Ball detections etc. Each Frame has a number increasing from 0. The representations 
-can be accessed by their name. Here is an example for the structure of a logfile.
+## Replay a log
+
+The LogSimulator plays a log and behaves like a robot, so that you can connect to it and test changes to the code.
+
+1. Start the LogSimulator. To try it, use this [example log](https://logs.naoth.de/2017-08-RC17/logs/far_ball_issue/rc17_ball_far.log).
+
+    ```sh
+    cd <naoth-2020>/NaoTHSoccer
+    ./dist/Native/logsimulator /path/to/game.log
+    ```
+
+2. In this terminal, press ++p++ to play and ++l++ to repeat the log. The other keys are shown there as well.
+3. In RobotControl, press ++ctrl+k++ and connect to `localhost` with the port `5401`.
+
+    ![Connect to localhost](img/rc_connect.jpg)
+
+4. Open **View → Image** and press **Receive Top** or **Receive Bottom**.
+
+    ![Image from the log](img/rc_imageviewer.jpg)
+
+5. To draw on the images, for example the ball or all pixels detected as green, switch on debug requests in **Debug → DebugRequest**.
+
+    ![Green pixels drawn on the image](img/rc_imagedrawings.jpg)
+
+    *Left: the debug requests for green pixels are on. Right: the parameters.*
+
+Other data is in **Status → Representations**.
+
+## Read a log with Python
+
+### Install our package
 
 ```sh
+cd <naoth-2020>/Utils/py
+pip install -e naoth
+```
+
+??? question "A log can't be read"
+    The Python package needs to know the format of every message. The files for this are in `Utils/py/naoth/naoth/pb`. If somebody changed
+    a `.proto` file, generate them again:
+
+    ```sh
+    cd <naoth-2020>/NaoTHSoccer/Make
+    premake5 --protoc
+    ```
+
+### How a log is structured
+
+A log is a list of **frames**. Each frame has a number and contains **representations**, for example an image or the detected balls. You
+get a representation by its name.
+
+```text
 game.log
-  |
-  +--frame 0
-  |    |
-  |    +--FrameInfo
-  |    +--...
-  +--frame 1
-  |    |
-  |    +--FrameInfo
-  |    +--...
- ...
+├── frame 0
+│   ├── FrameInfo
+│   └── ...
+├── frame 1
+│   ├── FrameInfo
+│   └── ...
+└── ...
 ```
 
-## 3.4 Reading a logfile
+### List what a frame contains
 
-To read and parse a logfile we use the `naoth.log.Reader` class. More Information can be found in the file
-
-```sh
-py/naoth/naoth/log/_experimental_reader.py
-```
-
-The basic structure for working with logfiles is allways the same. In the following example we read the first frame from the `game.log` and print the frame number as well as the names of all representations in this frame.
+The examples use this
+[game log from the RoboCup 2019](https://logs.naoth.de/2019-07-02_RC19/2019-07-04_11-00-00_Berlin%20United_vs_NaoDevils_half1/game_logs/3_93_Nao0212_190704-1112/game.log).
+Save it as `game.log` next to your script.
 
 ```py
 from naoth.log import Reader
@@ -209,18 +124,15 @@ with Reader('game.log') as reader:
         break
 ```
 
-Output
-
-```sh
-> python print_messages.py
+```text title="Output"
 Frame number: 1
 Representations:
-dict_keys(['BehaviorStateComplete', 'RobotInfo', 'BehaviorStateSparse', 'OdometryData', 'CameraMatrix', 'CameraMatrixTop', 'GoalPercept', 'GoalPerceptTop', 'MultiBallPercept', 'BallModel', 'FieldPercept', 'FieldPerceptTop', 'ScanLineEdgelPercept', 'ScanLineEdgelPerceptTop', 'ShortLinePercept', 'RansacLinePercept', 'RansacCirclePercept2018', 'TeamMessage', 'FrameInfo'])
+dict_keys(['BehaviorStateComplete', 'RobotInfo', 'BehaviorStateSparse', 'OdometryData', 'CameraMatrix', ...])
 ```
 
-## 3.5 Reading representations
+### Read one representation
 
-We extend the above example to read the content of an important Representation `FrameInfo`. `FrameInfo` contains the timestamp and the number of the frame in the actual execution cycle of the robot. (Note: this frame number doen not correspond to the number of the frame in the logfile).
+`FrameInfo` contains the time and the frame number on the robot. This number is not the same as the number of the frame in the log.
 
 ```py
 from naoth.log import Reader
@@ -236,18 +148,9 @@ with Reader('game.log') as reader:
         break
 ```
 
-Output
-
-```sh
-> python print_messages.py
+```text title="Output"
 frameNumber: 1
 time: 1417
 ```
 
-## 3.6 Other examples
-
-Further more complex examples can be found in 
-``` sh 
-Utils/py/log_parser_examples
-```
-
+More examples are in `Utils/py/log_parser_examples`, such as exporting images or plotting temperatures.

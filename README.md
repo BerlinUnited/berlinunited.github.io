@@ -36,6 +36,6 @@ Host github.com
 
 ---
 ## Notes
-- Example for building own plugins: https://docs.abinit.org/theory/noncollinear/ This could be used to add bibtex support
+- How to write pages and mark missing content: [docs/contributing.md](docs/contributing.md)
 - Docs for Zensical: https://zensical.org/docs/
 - Supported MkDocs plugins: https://zensical.org/docs/compatibility/mkdocs/plugins/ (plugins that are not listed there are ignored without a warning)

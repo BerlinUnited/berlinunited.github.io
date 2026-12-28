@@ -1,68 +1,55 @@
-# Simspark
+# SimSpark
 
-## Running Simspark
+SimSpark is the simulator of the RoboCup 3D Simulation League. We use it to run our code with simulated robots. The team report
+explains [why we simulate](../teamreport/debugging.md#simulation).
 
-**Always** add the `--sync` option when starting the `naoth-simspark` binary.
-```
+## Run it
+
+Download the latest [AppImage](https://github.com/BerlinUnited/SimSpark-SPL/releases/latest) and start it. Then add a robot with our
+code:
+
+```sh
+cd <naoth-2020>/NaoTHSoccer
 ./dist/Native/naoth-simspark --sync
 ```
 
-Otherwise, Simspark and the virtual robot will freeze when it is added to
-the virtual field.
+!!! warning "Always use `--sync`"
+    Without it, SimSpark and the robot freeze as soon as the robot is added to the field.
 
-### Workarounds
+### SimSpark crashes when it starts
 
-Compared to newer *Ubuntu* systems, the [AppImage
-release](https://github.com/BerlinUnited/SimSpark-SPL/releases/latest) embeds an
-outdated C++ standard library and will crash on start. You can enforce to load
-the system standard library by creating a shell script that runs Simspark with
-the `LD_PRELOAD` environment variable.
+The AppImage contains an old C++ library that doesn't work on newer versions of Ubuntu. Start it with the library of your system:
 
 ```bash
 #!/bin/bash
-LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libstdc++.so.6 /<REPLACE_WITH_PATH_TO_APPIMAGE>/Linux.Simspark_v0.7.2-naoth-6-gl.AppImage $@
+LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libstdc++.so.6 /<path to the AppImage>/Linux.Simspark_v0.7.2-naoth-6-gl.AppImage $@
 ```
 
+!!! gap "Missing content"
+    - How to install SimSpark on Windows
+    - How to run a whole game with two teams
 
+## Build a new AppImage
 
-## Create a Simspark-Appimage
+An [AppImage](https://appimage.org/) contains a program and all its libraries in one file. You only need this section to publish a new
+version of SimSpark.
 
-AppImage is a container holding all the neccessary binaries and libraries for starting a specifiic application: 
-https://appimage.org/
+1. Set up a clean system in a chroot, with [tempenv.sh](https://github.com/boolean-world/appimage-resources/blob/master/tempenv.sh):
 
-Useful example AppImage-Howto: https://www.booleanworld.com/creating-linux-apps-run-anywhere-appimage/
+    ```sh
+    tempenv.sh setup
+    tempenv.sh start
+    ```
 
-To create an AppImage for Simspark i've basically used the following description for creating an AppImage:  
-https://github.com/AppImage/AppImageKit/wiki/Creating-AppImages#6-manually-create-an-appdir
+2. In the same terminal, install the libraries that SimSpark needs, then compile and install SimSpark. Leave the chroot with `exit`.
+3. Collect the files and build the AppImage with our script. The `appimage-tool` has to be in the same folder.
 
-### Variant # 1
-- installed all necessary libraries and requrirements for simspark
-- used the script for compiling an appimage: [simspark.sh](uploads/2f355944a77af30611c96551186f9c02/simspark.sh)
+    ```sh
+    sudo simspark_appimage_v0.7.0m.sh ./tempenv
+    ```
 
-### Variant # 2
-To get a "clean" environment for "installing" (compiling) the Simspark binary i used a chroot environment and pulled all necessary files from there.
-For the chroot environment i used this script:  
-https://github.com/boolean-world/appimage-resources/blob/master/tempenv.sh
+    Scripts: [version 0.7.0](https://gist.github.com/StellaASchlotter/ff536baf56ceaa6bb8783f01ce06bb91),
+    [version 0.6.7](https://gist.github.com/StellaASchlotter/f8ac88d2420a0d8971fcccc4d99583fc)
 
-Just executing to set up the chroot environment:
-```
-tempenv.sh setup
-tempenv.sh start
-```
-
-Afterwards (in the same terminal) install all needed libraries for Simspark to compile and compile&install Simspark manually.
-The chroot environment can be closed with `exit`.
-
-Now there should be many files in the created "tempenv". I copied all neccessary files (binaries & libraries) to a separate folder in order to create the AppImage as described in the AppImage wiki:  
-https://github.com/AppImage/AppImageKit/wiki/Creating-AppImages#6-manually-create-an-appdir
-
-After some testing and finetuning i've got a small and working AppImage-Simspark binary.
-
-To quickly reprocduce the last step (collecting the neccessary binaries&libraries and bundle it to an AppImage) i've created a shell-script, which copies all needed files from the tempenv directory and some libraries from the running system and creates the AppImage. The *appimage-tool* has to be there too!
-```
-sudo simspark_appimage_v0.7.0m.sh ./tempenv
-```
-
-
-[simspark_appimage_v0.7.0m.sh](https://gist.github.com/StellaASchlotter/ff536baf56ceaa6bb8783f01ce06bb91)  
-[simspark_appimage_v0.6.7m.sh](https://gist.github.com/StellaASchlotter/f8ac88d2420a0d8971fcccc4d99583fc)
+Background: [create an AppImage by hand](https://github.com/AppImage/AppImageKit/wiki/Creating-AppImages#6-manually-create-an-appdir)
+and [a longer tutorial](https://www.booleanworld.com/creating-linux-apps-run-anywhere-appimage/).

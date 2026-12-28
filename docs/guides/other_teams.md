@@ -1,43 +1,61 @@
-# Setup code from other teams
-There are a couple of code releases that might be interesting to setup for experiments. This is a guide on how to do this.
+---
+status: incomplete
+---
 
-TODO: explain the multiple repositories and give an overview on how they are connected
+# Use code from other teams
 
-## HTWK Motion Library
-Since we don't currently have crosscompiler that supports C++17 we have to setup the ubuntu image on the nao and compile the library there. A guide on how to setup the ubuntu image can be found at [TODO](TODO).
+Other teams publish their code as well, and some of it is worth trying. This page collects how to build it for the NAO.
 
-On the Nao:  
-- install git, cmake, g++, unzip  
-- clone the HTWK repo https://github.com/NaoHTWK/HTWKMotion  
-- get eigen `wget https://gitlab.com/libeigen/eigen/-/archive/3.4.0/eigen-3.4.0.zip`  
-- unzip the archive and copy the Eigen subfolder to HWTKMotion/eigen
-- inside the HTWKMotion folder excute: mkdir build && cd build
-- cmake ../
-- cmake --build .
+!!! warning "Written for the NAO"
+    None of these steps have been tried on the Booster K1.
 
-you end up with a libWalkingEngine.a
+## HTWK motion library
 
+We build this library on the robot, because our NAO compiler had no C++17 support when this page was written. You need a robot with
+[our Ubuntu image](setup/robot_setup.md#nao-v6).
 
-## BHuman Coderelease 2020
-TODO
+Run this on the NAO:
 
-## Compiling Code for the robot via other means
-Sometimes you want/need to compile something for the robot and not incorporate that into our premake builds. Usually those things are libraries that come with the cmake build system.
+```sh
+sudo apt install git cmake g++ unzip
 
-### Minimal cmake example
-TODO: what about sysroot?
-You can compile this helloworld.cpp
-```cpp
-#include<iostream>
- 
-int main(int argc, char *argv[]){
-   std::cout << "Hello World!" << std::endl;
-   return 0;
-}
+git clone https://github.com/NaoHTWK/HTWKMotion
+wget https://gitlab.com/libeigen/eigen/-/archive/3.4.0/eigen-3.4.0.zip
+unzip eigen-3.4.0.zip
+# now copy the subfolder Eigen to HTWKMotion/eigen
 
+cd HTWKMotion
+mkdir build && cd build
+cmake ../
+cmake --build .
 ```
-using the CMakeLists.txt file
-```CMakeLists.txt
+
+The result is `libWalkingEngine.a`.
+
+## B-Human code release
+
+!!! gap "Missing content"
+    How to build and run the B-Human code release
+
+## Build a CMake project for the NAO
+
+Libraries usually come with CMake and not with our premake build. This minimal example builds a program for the NAO with the compiler
+from our toolchain.
+
+`helloworld.cpp`:
+
+```cpp
+#include <iostream>
+
+int main(int argc, char *argv[]) {
+  std::cout << "Hello World!" << std::endl;
+  return 0;
+}
+```
+
+`CMakeLists.txt`:
+
+```cmake
 cmake_minimum_required(VERSION 2.8.9)
 
 set(CMAKE_SYSTEM_PROCESSOR i686)
@@ -48,9 +66,15 @@ SET(CMAKE_CXX_COMPILER <path to linuxtoolchain repo>/toolchain_nao/compiler/bin/
 project (hello)
 add_executable(hello helloworld.cpp)
 ```
-to compile it run:
-```bash
+
+Build it:
+
+```sh
 mkdir build && cd build
 cmake ../
 cmake --build .
 ```
+
+!!! gap "Missing content"
+    - How to set the sysroot, which larger projects need
+    - The same example for the K1

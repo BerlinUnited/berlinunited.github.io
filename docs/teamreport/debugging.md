@@ -1,20 +1,19 @@
 # Debugging and Tools
 
 In order to develop a complex software for a mobile robot, we require
-means for high-level debugging and monitoring (e. g., visualization of
+means for high-level debugging and monitoring (e. g., visualization of
 the robot's posture or its position on the field). Since we do not
 exactly know which kind of algorithms will be debugged, there are two
 aspects of high importance: accessibility at runtime and flexibility.
 The accessibility of the debug construct is realized based on our
 communication framework. Thus, they can be accessed at runtime by using
 visualization software like RobotControl, as shown in
-Figure [3.1](#fig:robotcontrol){reference-type="ref"
-reference="fig:robotcontrol"}.
+[this figure](#fig-robotcontrol2018).
 
 ## Concepts
 
 Some of the ideas were evolved from the
-GT-Architecture [@2007:RoboCup-TDP-GermanTeam]. The following list
+GT-Architecture ([Röfer et al. 2007](bibliography.md#ref-roefer-et-al-2007)). The following list
 illustrates some of the debug concepts:
 
 **debug request:** (activates/deactivates code parts),
@@ -64,22 +63,19 @@ MODIFY("BasicTestBehavior:head:headYaw_deg",yaw);
 In addition to these means for individual debugging, there are some more
 for general monitoring purposes: the whole content of the blackboard,
 the dependencies between the modules and representations, and execution
-times of each single module. The
-Figure [3.1](#fig:robotcontrol){reference-type="ref"
-reference="fig:robotcontrol"} illustrates visualizations of the debug
+times of each single module. [This figure](#fig-robotcontrol2018) illustrates visualizations of the debug
 concepts. In particular a field view, 3D view, behavior tree, plot and
 the table of debug requests are shown.
 
 ## RobotControl
 
 The various debugging possibilities are organized in different dialogs.
-In this year we started to update the UI by switching to JavaFX for some
-dialogs. The following list consists of our most used RobotControl
+Some dialogs use JavaFX. The following list consists of our most used RobotControl
 Dialogs.
 
-<figure>
-  <img src="../img/robotcontrol2018.png"/>
-  <figcaption>
+<figure id="fig-robotcontrol2018" markdown="span">
+  <img src="../img/robotcontrol2018.png" alt="RobotControl"/>
+  <figcaption markdown="span">
 The RobotControl program contains different dialogs. The 3DViewer (top
 left) is used to visualize the current state of the robot; the Value
 Plotter dialog (bottom left) plots some data; the Field Viewer dialog
@@ -90,9 +86,9 @@ enabling/disabling debug requests.
 </figure>
 
 ### Behavior Viewer
-<figure>
-  <img src="../img/rc-dialogs/BehaviorViewer.png"/>
-  <figcaption>
+<figure id="fig-behaviorviewer" markdown="span">
+  <img src="../img/rc-dialogs/BehaviorViewer.png" alt="Behavior Viewer"/>
+  <figcaption markdown="span">
 Shows the behavior tree for the current behavior. The compiled XABSL
 behavior needs to be sent to the robot first and then an agent can be
 selected to be executed. With 'Add Watch' you can track XABSL input and
@@ -100,10 +96,10 @@ output symbols.
 </figcaption>
 </figure>
 
-### Debug Requests {#debug-requests .unnumbered}
-<figure>
-  <img src="../img/rc-dialogs/DebugRequests.png"/>
-  <figcaption>
+### Debug Requests
+<figure id="fig-debugrequests" markdown="span">
+  <img src="../img/rc-dialogs/DebugRequests.png" alt="Debug Requests"/>
+  <figcaption markdown="span">
 (De-)activates the debug request code. Usually a debug request draws
 something on the field viewer or on the camera images. For further
 information about individual debug requests, have a look at the source
@@ -113,7 +109,7 @@ code.
 
 ### Field Viewer
 
-![image](../img/rc-dialogs/FieldViewer.png)
+![Field Viewer](../img/rc-dialogs/FieldViewer.png)
 
 There are views for different field sizes and a local view. Certain
 debug requests draw on these views. For example, you could draw the
@@ -122,34 +118,34 @@ request.
 
 ### Image Viewer
 
-![image](../img/rc-dialogs/ImageViewer.png)
+![Image Viewer](../img/rc-dialogs/ImageViewer.png)
 
 Can show the top and bottom images. There are debug requests that draw
 on the camera images, if they are active.
 
 ### Logfile Recorder
 
-![image](../img/rc-dialogs/LogfileRecorder.png)
+![Logfile Recorder](../img/rc-dialogs/LogfileRecorder.png)
 
 Records a log file on a robot with manually selected representations.
 
 ### Modify
 
-![image](../img/rc-dialogs/Modify.png)
+![Modify](../img/rc-dialogs/Modify.png)
 
 The Modify macro allows changing values of variables declared within
 this macro at runtime.
 
 ### Module Configuration Viewer
 
-![image](../img/rc-dialogs/ModuleConfigurationViewer.png)
+![Module Configuration Viewer](../img/rc-dialogs/ModuleConfigurationViewer.png)
 
 Shows which modules are currently (de-)activated. Also indicates, which
 other modules are required (left) and provided (right) by each module.
 
 ### Parameter Panel
 
-![image](../img/rc-dialogs/ParameterPanel.png)
+![Parameter Panel](../img/rc-dialogs/ParameterPanel.png)
 
 Shows parameters defined in our configuration files. It is possible to
 change the values at runtime. The variables must be registered as
@@ -157,25 +153,25 @@ parameters in the code.
 
 ### Plot 2D
 
-![image](../img/rc-dialogs/Plot2D.png)
+![Plot 2D](../img/rc-dialogs/Plot2D.png)
 
 Shows plots activated by plot debug requests.
 
 ### Representation Inspector
 
-![image](../img/rc-dialogs/RepresentationInspector.png)
+![Representation Inspector](../img/rc-dialogs/RepresentationInspector.png)
 
 Shows the data that is written to the blackboard by each representation.
 
 ### Stopwatch Viewer
 
-![image](../img/rc-dialogs/StopwatchViewer2018.png)
+![Stopwatch Viewer](../img/rc-dialogs/StopwatchViewer2018.png)
 
 Shows the execution time for each module.
 
 ### Team Communication Viewer
 
-![image](../img/rc-dialogs/TeamCommViewer2018.png)
+![Team Communication Viewer](../img/rc-dialogs/TeamCommViewer2018.png)
 
 
 Shows all connected robots and possible all of their provided status
@@ -184,15 +180,13 @@ etc.). This dialog is mainly used during competitions to get a quick
 overview of the robots health status, their communicated data (e.g.
 ball, whistle detection, etc.) and their role decisions. Positions of
 the robots, role decision and seen ball for each robot are visualized in
-the
-FieldViewer [\[rc:fieldviewer\]](#rc:fieldviewer){reference-type="ref"
-reference="rc:fieldviewer"}. It's also useful for debugging the team
+[Field Viewer](#field-viewer). It's also useful for debugging the team
 communication to get a general overview of the role decision and its
 transitions. This year, the dialog was re-implemented using JavaFX.
 
 ### Team Communication Logviewer
 
-![image](../img/rc-dialogs/TeamCommLogViewer2018.png)
+![Team Communication Logviewer](../img/rc-dialogs/TeamCommLogViewer2018.png)
 
 The *Team Communication Logviewer* allows to re-play team communication
 logfiles previously recorded with the *Team Communication Viewer*. It's
@@ -201,7 +195,7 @@ JSON.
 
 ### Simspark
 
-![image](../img/rc-dialogs/Simspark.png)
+![Simspark](../img/rc-dialogs/Simspark.png)
 
 This dialog shows the state of the connected simspark instance. It also
 provides some predefined commands and a textfield for user-defined
@@ -210,13 +204,12 @@ teamcommunication of the simulated robots for other dialogs in
 RobotControl (e.g. *Team Communication Viewer*).
 
 ### External Tools
-![image](../img/rc-dialogs/ExternalTools.png)
+![External Tools](../img/rc-dialogs/ExternalTools.png)
 
 Some "external tools" where modified in order to load them into
 RobotControl via reflection. Its convenient to have all needed tools in
 the application we're using most. Currently we have the NaoSCP tool (see
-[3.3.2](#sec:naoscp){reference-type="ref" reference="sec:naoscp"}
-NaoSCP), for the setup & deployment of a robot, and a modified version
+[NaoSCP](#naoscp)), for the setup & deployment of a robot, and a modified version
 of RoboViz, for visualization of a SimSpark simulation, integrated in
 RobotControl.
 
@@ -269,7 +262,9 @@ process, ensured backup of deployed binaries and reduction of the chance
 of mistakes during setup in critical situations, e.g., before a game at
 the world championship.
 
-![image](../img/NaoSCP.png)
+<figure id="fig-naoscp" markdown="span">
+  <img src="../img/NaoSCP.png" alt="NaoSCP"/>
+  <figcaption markdown="span">
 NaoSCP user interface. The log panel on the right displays status of
 the deployment process. The left side contains the panels for the
 configuration of the deployment / setup process: *Network* configures
@@ -277,13 +272,14 @@ the network setup; *NaoTH* is used to adjust the configuration relevant
 for the deployed binary, e.g., player numbers. The buttons in the left
 bottom tool bar trigger particular deployment and setup actions like
 writing the network configuration to the robot or copying a new binary
-to a deployment USB flash drive. 
+to a deployment USB flash drive.
+</figcaption>
+</figure>
 
 #### Usage Remarks
 
 The following describes the particular components of the NaoSCP user
-interface as illustrated in the
-Figure [3.2](#fig:naoscp){reference-type="ref" reference="fig:naoscp"}.
+interface as illustrated in [this figure](#fig-naoscp).
 
 **Log Window**
 
@@ -378,8 +374,7 @@ the game and analyzing them.
 
 A log file is recorded by a robot in its local file system, and is
 collected later through network or USB (cf.
-Section [3.3.3](#s:usb_stick){reference-type="ref"
-reference="s:usb_stick"}). Currently we use two different modes for
+[USB flash drive](#usb-flash-drive)). Currently we use two different modes for
 recording such log files - automatic game log and log of manually
 selected representations.
 
@@ -390,14 +385,12 @@ additional information needed in a particular situation. For example
 during the RoboCup 2016 we recorded the best four ball candidate patches
 from each image in each frame to create a database of realistic samples
 for ball detection (cf.
-Section [4.8.2.1](#s:ball:sample_generation){reference-type="ref"
-reference="s:ball:sample_generation"}). The game logs recorded by
+[Sample Data Generation](vision.md#sample-data-generation)). The game logs recorded by
 individual robots can be synchronized with the video of the game, which
 can be very useful to analyze and find bugs in the behavior patterns of
 the robot and ultimately in the team behavior.
 
-Figure [3.3](#f:synchronisation_interface){reference-type="ref"
-reference="f:synchronisation_interface"} illustrates the manual
+[This figure](#fig-synchronization-tool) illustrates the manual
 synchronization interface. To simplify the synchronization procedure
 changes in the game state, e.g., from *ready* to *play*, are
 automatically extracted from the log file. The operator can select a
@@ -408,27 +401,26 @@ one can clearly see when the robots receive the signal from the game
 controller and start to move.
 
 The manual logs can be configured and triggered through the according
-control dialog in the *RobotControl* as shown in the
-Section [3.2](#s:robotcontrol){reference-type="ref"
-reference="s:robotcontrol"}. This is used to record specific data for
+control dialog in the *RobotControl* as shown in [RobotControl](#robotcontrol). This is used to record specific data for
 debugging or analysis in isolated experiments. A good example are log
 files containing full images of particular situations for general image
 processing, which can be only recorded for a short period of time due to
 the large size.
 
-![iamge](../img/synchronization_tool.png)
+<figure id="fig-synchronization-tool" markdown="span">
+  <img src="../img/synchronization_tool.png" alt="Logging"/>
+  <figcaption markdown="span">
 Synchronization Interface for individual log files and videos of a
 game.
+</figcaption>
+</figure>
 
 ### Logfile Format
 
-As described in the
-Section [2.3](#s:module_framework){reference-type="ref"
-reference="s:module_framework"} the state of the robot is stored in
+As described in [Module framework](architecture_intro.md#module-framework) the state of the robot is stored in
 *representations* on the *blackboard*. Any of these representations can
 be recorded to a log file if it has a designated serializer as described
-in Section [2.4](#s:serialization){reference-type="ref"
-reference="s:serialization"}. The format by which the representations
+in [Serialization](architecture_intro.md#serialization). The format by which the representations
 are stored in a logfile is pretty straight forward. Each representation
 is stored in a package of the following form:
 
@@ -458,7 +450,7 @@ from the log files recorded by the individual robots and aligned with
 the video. Thus the human annotator can simply click through the
 particular events and inspect them in a short time. The results were
 used to evaluate the performance of the kick decision algorithm and were
-published in [@RC-MellmannSchlotterBlum-16]. illustrates an example of a
+published in [Mellmann et al. 2016](bibliography.md#ref-mellmann-et-al-2016). The screenshot below shows a
 labeling session for the first half of the game with the team
 *NaoDevils* at the RoboCup 2015. The following two links lead to an
 online demo and to the public repository with the code of the labeling
@@ -466,7 +458,9 @@ interface:
 <https://www2.informatik.hu-berlin.de/~naoth/videolabeling/index.php>
 <https://github.com/BerlinUnited/VideoLogLabeling>
 
-![image](../img/labeling_screenshot.png)
+<figure id="fig-labeling-screenshot" markdown="span">
+  <img src="../img/labeling_screenshot.png" alt="Annotate and Evaluate Logs"/>
+  <figcaption markdown="span">
 Labeling interface used to annotate kick events regarding their
 quality. At the bottom are time lines for each of the robots. Different
 actions are represented by buttons on the time line with different
@@ -474,6 +468,8 @@ colors. On the right the robots estimated state is visualized, i.e.,
 estimation of its position, ball model and obstacles. On the left are
 three categories of binary labels describing the quality of the
 action.
+</figcaption>
+</figure>
 
 ## Simulation
 
@@ -486,14 +482,17 @@ and possibilities for methods and code transferring. Consequences can
 lead to better simulation tools, especially in the 3D Simulation League.
 At the moment, we use the SimSpark simulator from the 3D Simulation
 League with the common core of our program, see
-Figure [3.6](#fig:spl-and-sim){reference-type="ref"
-reference="fig:spl-and-sim"}. As already stated, therewith, we want to
+[this figure](#fig-simulation). As already stated, therewith, we want to
 foster the cooperation between the two leagues and to improve both of
 them.
 
-![image](../img/simulation.png "fig:")
+<figure id="fig-simulation" markdown="span">
+  <img src="../img/simulation.png" alt="Simulation"/>
+  <figcaption markdown="span">
 NAO robots run in Standard Platform League (left) and 3D Simulation
 League (right).
+</figcaption>
+</figure>
 
 When compared to real Nao robots, some devices are missing in the
 SimSpark, such as LEDs and sound speakers. On one hand, we extended the
@@ -501,9 +500,9 @@ standard version of SimSpark by adding missing devices like camera,
 accelerometer, to simulate the real robot. On the other hand, we can use
 a virtual vision sensor which is used in 3D simulation league instead of
 our image processing module. This allows us to perform isolated
-experiments on low level (e. g., image processing) and also on high
-level (e. g., team behavior). Also we developed a common architecture
-[@Mellmann2010b], and published a simple framework allowing for an easy
+experiments on low level (e. g., image processing) and also on high
+level (e. g., team behavior). Also we developed a common architecture
+([Mellmann et al. 2010](bibliography.md#ref-mellmann-et-al-2010)), and published a simple framework allowing for an easy
 start in the Simulation 3D league.
 
 Our plan is to analyze data from sensors/actuators in simulation and
@@ -516,14 +515,14 @@ of real robot. Particularly, we plan to:
 -   publish the architecture and a version of SimSpark which can be used
     for simulation in SPL,
 
--   transfer results from simulation to the real robot (e. g., team
+-   transfer results from simulation to the real robot (e. g., team
     behavior, navigation with potential field).
 
 So far, we have developed walking gaits through evolutionary techniques
-in a simulated environment [@rc-07-hein_et_al; @diplom-hein].
+in a simulated environment ([Hein et al. 2007](bibliography.md#ref-hein-et-al-2007); [Hein 2007](bibliography.md#ref-hein-2007)).
 Reinforcement Learning was used for the development of dribbling skills
-in the 2D simulation [@Uc-Cetina09thesis], while Case Based Reasoning
+in the 2D simulation ([Uc-Cetina 2009](bibliography.md#ref-uc-cetina-2009)), while Case Based Reasoning
 was used for strategic behavior
-[@BurkhardBerger07Cases; @berger-laemmel-wall-pass]. BDI-techniques have
-been investigated for behavior control, e. g., in
-[@diplom-berger; @hdb-bound-rat].
+([Burkhard and Berger 2007](bibliography.md#ref-burkhard-and-berger-2007); [Berger and Lämmel 2007](bibliography.md#ref-berger-and-laemmel-2007)). BDI-techniques have
+been investigated for behavior control, e. g., in
+([Berger 2006](bibliography.md#ref-berger-2006); [Burkhard 2005](bibliography.md#ref-burkhard-2005)).

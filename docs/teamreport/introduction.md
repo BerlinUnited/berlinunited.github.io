@@ -1,25 +1,19 @@
-# Introduction
+# The team
 
-This document gives an overview over the current state of the software
-base developed by the **Berlin United - Nao Team Humboldt** to control a
-humanoid robot in the context of the robot soccer competition **RoboCup**.
-The release of the code base accompanying this report and the
-corresponding technical documentation can be found under the following
-links:
+**Berlin United – Nao Team Humboldt** (NaoTH) is part of the research lab for Adaptive Systems at the Humboldt-Universität zu Berlin,
+headed by Prof. Verena Hafner. The core team consists of about 12 students from Bachelor to PhD. Besides competing at the RoboCup, we
+teach at the university, take part in public events and help to organize the RoboCup community.
 
-Docu: <https://github.com/BerlinUnited/NaoTH/wiki>
+## Research
 
-Code: <https://github.com/BerlinUnited/NaoTH>
+We work on agent-oriented techniques and machine learning for robots. Our main topics are:
 
-## Team
+- [Software architecture](architecture_intro.md) for autonomous agents
+- Narrowing the gap between [simulated](debugging.md#simulation) and real robots
+- [Dynamic motions](motion.md)
+- [World modeling](modeling.md)
 
-The research group **NaoTH** is part of the research lab for Adaptive
-Systems at Humboldt-Universität zu Berlin headed by Prof. Verena Hafner.
-At the current state the core team consists of about 12 students of
-Bachelor, Master/Diploma, and PhD levels. Besides the direct
-participation at the RoboCup competitions NaoTH is involved in teaching
-at the university, public engagement and building of the RoboCup
-community.
+## History
 
 **NaoTH** was founded at the end of 2007 at the AI research lab headed by
 Prof. Hans-Dieter Burkhard. As a direct successor of the **Aibo Team
@@ -47,32 +41,12 @@ and continues to compete under this name.
 
 In 2017 and 2018 **NaoTH** competed together with the team NaoDevils as
 joint team **DoBerMan** at the RoboCup SPL Mixed Team Competition and
-achieved 2nd place in both years. In 2017 *NaoTH* won the 2nd place in
+achieved 2nd place in both years. In 2017 **NaoTH** won the 2nd place in
 the challenger shield and in 2018 reached the quarterfinals in the
 champions cup of the main competition.
 
-## Summary
+In 2019 we won the SPL Technical Challenge, and together with B-Human we won the Mixed Team Competition.
 
-Our general research fields include agent-oriented techniques and
-Machine Learning with applications in Cognitive Robotics. Currently, we
-mainly focus on the following topics:
-
--   Software architecture for autonomous agents (section
-    [2](#s:architecture){reference-type="ref"
-    reference="s:architecture"})
-
--   Narrowing the gap between simulated and real robots (section
-    [3.5](#s:simulation){reference-type="ref" reference="s:simulation"})
-
--   Dynamic motion generation (section
-    [6](#s:dynamic_motions){reference-type="ref"
-    reference="s:dynamic_motions"})
-
--   World modeling (section [5](#s:modeling){reference-type="ref"
-    reference="s:modeling"})
-
-
-
-
-
-
+!!! gap "Missing content"
+    - Results since 2019
+    - The move from the NAO to the Booster K1

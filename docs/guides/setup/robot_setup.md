@@ -1,104 +1,68 @@
-# NAO setup and deployment
-Before you can deploy the NaoTH Code to the robot needs to be set up in a special way. This is a one time setup which 
-replaces the operating system that comes with the robot and additionally sets up some libraries we need on the robot. 
+# Set up and deploy to the NAO
 
-## Setup Routine for V5 Robots
-First we need to set up the operating system with the image provided by softbank robotics. You can download it from 
-[here](https://www2.informatik.hu-berlin.de/~naoth/ressources/Softbank/nao-2.8.5.11_ROBOCUP_ONLY_with_root.opn)
+A new NAO first needs an operating system that can run our code. You only do this once per robot.
 
-This image must be put onto a usb drive. For this you can use the 
-[Nao Flasher](http://doc.aldebaran.com/2-8/software/naoflasher/naoflasher.html?highlight=naoflasher) tool provided by softbank.
-The Nao Flasher tool expects the usb drive to not have any filesystem. In order to flash the robot, make sure the robot
-is turned off then insert the usb stick and press the chest button until the blue chest LED's blink. 
-The flashing will take a couple of minutes.
+For the Booster K1, see [Set up and deploy to the K1](booster_setup.md).
 
-The robot should be in the monkey pose during the flash process. After this is finished you can set the robot upright.
-If it is the first time the robot is flashed with the image, it will then
-stand up and calibrate its joints. During the calibration the robot must stand on an even surface.
+## NAO V5
 
-![monkey_pose](../../img/naoth_setup/robot_poses.png)  
-Left: monkey pose. Right: sit pose
+1. Download the [image from Softbank](https://www2.informatik.hu-berlin.de/~naoth/ressources/Softbank/nao-2.8.5.11_ROBOCUP_ONLY_with_root.opn).
+2. Write it to a USB stick with the
+   [NAO Flasher](http://doc.aldebaran.com/2-8/software/naoflasher/naoflasher.html?highlight=naoflasher). The stick must not have a file
+   system.
+3. Turn the robot off and put it in the **monkey pose**.
 
-The next step is to initialize the robot with the required libs. This can be done with NaoSCP and is described
-[here](../../naoth_tools/naoscp.md)
+    ![The two poses of the robot](../../img/naoth_setup/robot_poses.png)
 
-After that the compiled robot code can be deployed with NaoSCP as well.
+    *Left: monkey pose. Right: sitting pose.*
 
+4. Plug in the stick and press the chest button until its LED blinks blue. Flashing takes a few minutes.
+5. Set the robot upright on an even floor. If this is the first time, it stands up and calibrates its joints.
+6. Copy our libraries to the robot with [NaoSCP](../../naoth_tools/naoscp.md#initialize-a-robot).
 
-## Calibrating Joints 
+## NAO V6
 
-The default software of the robot has an integrated automatic calibration routine for the alignment of the joints.
-This routine is usually executed only at the first start of a new robot.
-During the RoboCup games it can happen (and it does happen) that the joints lose their alignment, 
-which might negatively affect all motions, e.g., the walk become a bit more unstable. 
-The calibration values are stored internally and are preserved even when the OS is replaced.
-The following describes how the automatic calibration routine can be triggered when needed.
+These robots use our own image, which is based on Ubuntu. How to build and install it is described in the repository *NaoImage* in our
+GitLab, which is not public.
 
-### Trigger the Automatic Calibration Routine
+## Deploy our code
 
-1. prepare a USB stick with NaoOS Image (as described above) with factory reset.
+[Build the code](naoth_code_setup.md#clone-and-build) and copy it with [NaoSCP](../../naoth_tools/naoscp.md#send-to-robot), either over
+the network or [with a USB stick](../../naoth_tools/naoscp.md#write-to-stick). The team report explains
+[what happens during a deployment](../../teamreport/debugging.md#robot-setup-and-deployment).
 
-2. flash the robot:
-    1. turn off the robot
-    2. insert the USB stick with the system
-    3. press the chest-button **until it turns blue** (this takes about 3s), then release the button
-    4. (the button should blink blue very fast)
-    5. wait until the flashing is done (can take 10 min) (robot in the monkey pose)
-    6. wait until the robor says either 
-        - **(A)** "Good morning. Please put me in an open space on the floor and touch my head or my bumper, so I can wake up correctly."
-        - **(B)** "I'm not safe like this ... etc."
+!!! gap "Missing content"
+    - How to use the network stick, which connects a robot to a WiFi
+    - What to do on the robot with the deploy stick
 
-3. if the robot says **(A)**, then the robot is ready to calibrate:
-    1. put the robot on the solid floor (not carper, not table) with enough space around it (50cm) in a crouch position.
-    2. touch robot's head or a foot bumper 
-    3. robot will perform a "waking up" procedure
-    4. wait until the robot sits down and says "Thanks, now I feel great."
+## Calibrate the joints
 
-4. if the robot says **(B)**, then we need to manually delete old calibration files to trigger the calibration routine:
-    1. connect a LAN cable to the router and wait some seconds
-    2. press robot's chest button
-    3. the root will say it's ip-address
-    4. connect to the robot with `ssh`
-    5. create a new directory (if it doesn't exist)
-       ```sh
-       sudo mkdir /media/internal/diagnostic.bak
-       ```
-    6. move old diagnostic files into the new directory
-       ```sh
-       sudo mv /media/internal/diagnostic_* /media/internal/diagnostic.bak
-       ```
-    7. reboot the robot
-      ```sh
-      sudo reboot
-      ```
-    8. after the startup the robot should say **(A)**
-    9. go to 3.
-    
-5. now the robot is calibrated
-    1. turn off the robot
-    2. proceed with the setup of the Ubuntu system
+Joints can lose their alignment, for example during a competition. The robot then walks less steadily. The original software of the NAO
+can calibrate them again. The result is stored in the robot and stays there when you change the operating system.
 
-### Reference
+1. Write the original image to a USB stick as [described above](#nao-v5), with **factory reset**.
+2. Turn the robot off, put it in the monkey pose and plug in the stick.
+3. Press the chest button for about 3 seconds until it turns blue, then let go. It now blinks fast. Flashing can take 10 minutes.
+4. Wait until the robot speaks:
+    - **"Good morning. Please put me in an open space on the floor …"** It is ready. Continue with the next step.
+    - **"I'm not safe like this …"** or something similar. First [delete the old calibration](#delete-the-old-calibration).
+5. Put the robot in a crouching position on a hard floor, not on a carpet or a table. Leave 50 cm of space around it.
+6. Touch its head or a foot bumper. The robot stands up and moves.
+7. Wait until it sits down and says "Thanks, now I feel great". The joints are calibrated.
+8. Turn the robot off and install [our image](#nao-v6) again.
 
-* <https://www.robotlab.com/support/nao-will-not-stand-up>
+### Delete the old calibration
 
+1. Connect the robot to the router with a cable and wait a few seconds.
+2. Press the chest button. The robot says its IP address.
+3. Log in with SSH and move the old calibration away:
 
+    ```sh
+    sudo mkdir -p /media/internal/diagnostic.bak
+    sudo mv /media/internal/diagnostic_* /media/internal/diagnostic.bak
+    sudo reboot
+    ```
 
-## New Setup Routine (with custom image)
-For the NAO V6 robots we will use a custom ubuntu based image. Each robot has to be set up with this image once. For creating 
-the image see the NaoImage repository in gitlab. (Not public). The instructions for building and deploying the image can
-be found there.
+4. After the restart, the robot should say "Good morning …". Continue with step 5 above.
 
-
-
-
----
-## Deploy Code to robot
-TODO: explain network stick  
-TODO: explain deploy stick  
-TODO: explain deploy routines?
-
-
-
-
-
+Source: [RobotLAB support](https://www.robotlab.com/support/nao-will-not-stand-up)

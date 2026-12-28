@@ -1,28 +1,20 @@
-# Known Issues with Robots 
+# Known issues with the NAO
 
-## LOLA: Failure Writing Data
+## The robot can't move its joints after a repair { #lola-failure-writing-data }
 
-This error seems to accur sometimes after the robot comes back from being repaired when use a custom OS on the NAO.
+This sometimes happens when a robot comes back from repair and runs our own operating system.
 
-### Symptoms
-Cognition is started, LEDs are working, but the robot is unable to move the joints.
+**Symptoms:** Cognition is running and the LEDs work, but the robot doesn't move.
 
-### Analysis
-1. login through SSH
-2. run `journalctl`
-3. the output should be showing following repeating error messages 
+**How to check:** log in with SSH and run `journalctl`. The output repeats the error *LOLA: Failure Writing Data*:
 
-![terminal output](./img/output.png)
+![Terminal output with the repeated LOLA error](./img/output.png)
 
-### Reason
+**Cause:** probably the firmware of the joints doesn't match the LoLA protocol version of our operating system.
 
-The reason seems to be a version-mismatch between the firmware of the joints and the communication protocol of the LOLA in the custom OS.
+**Solution:**
 
-### Solution
+1. Flash the original operating system from Aldebaran.
+2. Flash our operating system again.
 
-1. flash an original Aldebaran OpenNao OS
-2. flash the custom OS again
-
-
-
- 
+Both steps are described in [Set up and deploy to the NAO](../setup/robot_setup.md).

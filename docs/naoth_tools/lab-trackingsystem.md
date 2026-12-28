@@ -1,16 +1,20 @@
-# NaoTH Tracking System
+---
+status: incomplete
+---
 
-#### Preparations
-You have to run the following code on the robot to enable multicast  
-`sudo route add -net 224.0.0.0 netmask 240.0.0.0 dev wlan0`  
+# Tracking system in the lab
 
-Multicast must be enabled before the tracking system code works on the robot. Otherwise you will get a segfault.
+The tracking system measures where a robot really is, so that we can compare it with where the robot thinks it is.
 
-#### Configure the recording
-TODO make images showing the workflow
+## Prepare the robot
 
-#### Calibrate the system
-TODO
+Enable multicast on the robot before you start our program. Otherwise the tracking code crashes with a segmentation fault.
 
-#### Recording
-TODO: mention tips for optimal results
+```sh
+sudo route add -net 224.0.0.0 netmask 240.0.0.0 dev wlan0
+```
+
+!!! gap "Missing content"
+    - How to calibrate the system
+    - How to set up and start a recording, with screenshots
+    - Tips for good recordings

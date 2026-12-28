@@ -29,9 +29,9 @@ It can be choosen between a simple Gauss-Newton and two Levenberg-Marquardt impl
 The current implementation supports a manual and automatic mode for the calibration procedure.
 The figure below illustrates the projection of the collected line perceptions before (left) and after (right) the minimization procedure.
 
-<figure>
-  <img src="../img/camera_matrix_calibration.png"/>
-  <figcaption>
+<figure id="fig-camera-matrix-calibration" markdown="span">
+  <img src="../img/camera_matrix_calibration.png" alt="Camera Matrix Calibration"/>
+  <figcaption markdown="span">
 Projection of the line point perceptions before (left) and
 after(right) camera calibration. The assignments of the perceived line
 points to the field lines, which are used to calculate the error, are
@@ -59,16 +59,16 @@ S(x) = \sum_{i=1}^n\exp\left\{ -\frac{\sin^2(2\cdot(x-x_i))}{\sigma^2} \right\}
 $$
 
 This compass is calculated in each frame where enough edgels have been
-detected. It has shown to be robust regarding outliers, e. g., when some
+detected. It has shown to be robust regarding outliers, e. g., when some
 edgels are detected in a robot. It can be directly used to update the
 likelihood of particles in the selflocator.
-Figure [5.4](#fig:compass){reference-type="ref" reference="fig:compass"}
+[This figure](#fig-prob-compass)
 shows a set of edgels detected in a particular frame on the left side.
 On the right side the according histogram is plotted.
 
-<figure>
-  <img src="../img/prob_compass.png"/>
-  <figcaption>
+<figure id="fig-prob-compass" markdown="span">
+  <img src="../img/prob_compass.png" alt="Probabilistic Compass"/>
+  <figcaption markdown="span">
 Left figure visualizes the edgel graph in local coordinates of the
 robot in a particular frame. Right illustrates the kernel histogram over
 the orientations of edgels shown left, calculated with above
@@ -80,7 +80,7 @@ formula.
 Although there is usually only one ball involved in a RoboCup game, there are several good reasons 
 for being able to represent and track several ball hypotheses at the same time. The main reason however 
 are the false-positives. Due to the change to the new black and white ball as described in the 
-Section~\ref{s:ball_detection}, the chance of a false positive became much higher. The most of the 
+[Black&White Ball Detection](vision.md#blackwhite-ball-detection), the chance of a false positive became much higher. The most of the 
 false detections appear only sporadically and do not persist over long time. Tracking several possible 
 balls at the same time allows  to effectively separate the true (persistent) detections from the false (sporadic) ones.
 
@@ -117,9 +117,9 @@ To deal with sparse false positives we introduce a delayed initialization proced
 The dense false detections result in post hypotheses, which is later ignored while extracting the goal.
 
 More detailed description of the algorithm as well as the experimental
-results can be found in [@HSR-ScheunemannMellmann-14].
+results can be found in [Scheunemann and Mellmann 2014](bibliography.md#ref-scheunemann-and-mellmann-2014).
 
-![image](../img/goal_modeling.png)
+![Multi-Hypothesis Goal Model (MHGM)](../img/goal_modeling.png)
 
 ## Simulation Based Selection of Actions
 
@@ -140,9 +140,9 @@ distribution is modeled as a Gaussian distribution. The parameters which
 describe the distribution for one action are velocity, angle and their
 standard deviations.
 
-<figure>
-  <img src="../img/kickdist.png"/>
-  <figcaption>
+<figure id="fig-kickdist" markdown="span">
+  <img src="../img/kickdist.png" alt="Definition of an Action"/>
+  <figcaption markdown="span">
 Kick action model: distributions of the possible ball positions after
 a sidekick and the long kick forward with the right foot. Blue dots
 illustrate experimental data.
@@ -191,7 +191,7 @@ $$d=\frac{\upsilon_0^2}{2c_R\cdot g}\label{eq:distance}$$
 
 where $\upsilon$ is the initial velocity of the ball. $c_R$ the rolling
 resistance coefficient and $g$ the gravitational constant.
-The above figure shows a resulting end position cloud of
+The above figure shows a resulting end position cloud of
 a hypothetical kick. The end points are calculated by drawing a sample
 from both the angle and kick speed distribution and plugging these
 values in the last equation. For details, refer to the next section.
@@ -236,9 +236,9 @@ action with the highest mean is selected and executed. If no action has
 enough good particles, the best action is to turn towards the opponent
 goal.
 
-<figure>
-  <img src="../img/action_selection.png"/>
-  <figcaption>
+<figure id="fig-action-selection" markdown="span">
+  <img src="../img/action_selection.png" alt="Decision"/>
+  <figcaption markdown="span">
 Three examples of kick simulations. Each possible kick direction is
 simulated with 30 samples (different colors correspond to different
 kicks). Left: the short and long kicks are shortened due to collision
@@ -286,9 +286,9 @@ $$
 for the repulsor and attractor respectively. All parameters are of unit
 m. The resulting potential field is visualized below.
 
-<figure>
-  <img src="../img/potential-field.png"/>
-  <figcaption>
+<figure id="fig-potential-field" markdown="span">
+  <img src="../img/potential-field.png" alt="Potential field"/>
+  <figcaption markdown="span">
 Strategic potential field evaluating ball positions. Own goal is on
 the left (blue).
 </figcaption>
@@ -316,9 +316,9 @@ A collision with an arm can be identified by observing the difference in the pla
 (MotorJointdata) and the measured joint position (SensorJointData) of the LShoulderPitch and 
 RShoulderPitch joints. These joints have the largest leverage and are affected the most when a collision on an arm occurs.
 
-<figure>
-  <img src="../img/collision.png"/>
-  <figcaption>
+<figure id="fig-collision" markdown="span">
+  <img src="../img/collision.png" alt="Arm Collision Detection"/>
+  <figcaption markdown="span">
 Moving average of the absolute joint error during a collision on the
 left arm. The error of the left shoulder pitch (LShoulderPitch) is shown
 on the left, and the error of right shoulder pitch (RShoulderPitch) on
@@ -358,7 +358,7 @@ very confident how reliable the provided information are. So far the
 robots couldn't determine, when the data was sent and therefore how old
 the received data really is. For this reason it was necessary to
 implement a synchronization primitive in order to account for the
-transmission latency, which could be as fast as  20ms, but also could
+transmission latency, which could be as fast as  20ms, but also could
 took up to 1s. The idea of the time synchronization module is based on
 the "simple network time protocol", which is a simplified version of
 NTP. In contrast to the standard SNTP, we're using extra data fields in

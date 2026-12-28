@@ -8,90 +8,124 @@ extra_javascript = [
   "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js",
 ]
 
+# Pages keep their path when they move in the navigation, so existing links stay valid.
 nav = [
-  "index.md",
-  { "Teamreport" = [
-    "teamreport/index.md",
-    "teamreport/introduction.md",
-    "teamreport/architecture_intro.md",
-    "teamreport/debugging.md",
-    "teamreport/vision.md",
-    "teamreport/modeling.md",
-    "teamreport/motion.md",
-    "teamreport/behavior.md",
-    "teamreport/bibliography.md",
-  ]},
-  { "Tooling" = [
-    "naoth_tools/rc.md",
-    "naoth_tools/naoscp.md",
-    "naoth_tools/xabsleditor.md",
-    "naoth_tools/simspark.md",
-    "naoth_tools/webots.md",
-    "naoth_tools/gitlab-ci.md",
-    "naoth_tools/lab-trackingsystem.md",
-    "robocup_tools/index.md",
-    "robocup_tools/game_recording.md",
-  ]},
-  { "Guides" = [
+  { "Home" = "index.md" },
+  { "Getting started" = [
     "guides/onboarding.md",
-    { "Setup" = [
-      "guides/setup/naoth_code_setup.md",
-      "guides/setup/robot_setup.md",
-      "guides/setup/nao_config.md",
-    ]},
-    { "Working With Robots" = [
-      "guides/robot_handling.md",
-      "guides/robots/known-robot-issues.md",
-      "guides/reinforcement_learning/getting_started.md",
-    ]},
-    { "Calibrating Parameters" = [
-      "guides/calibration/action_selection.md",
-    ]},
-    "guides/working-with-logfiles/working-with-logfiles.md",
-    "guides/working-with-sound/working-with-sound.md",
-    "guides/logging.md",
-    "guides/obstacle_detection.md",
-    "guides/keyframe_motions.md",
-    "guides/other_teams.md",
-    { "Code Conventions" = [
+    "guides/setup/naoth_code_setup.md",
+    "guides/setup/nao_config.md",
+    { "How we work" = [
       "guides/coding_guidelines.md",
       "guides/git-hooks.md",
     ]},
-    { "Deep Learning" = [
-      "guides/deeplearning/training.md",
-      "guides/deeplearning/data_prep.md",
-      "guides/deeplearning/deep_learning_deployment.md",
+  ]},
+  { "Robots" = [
+    "guides/robot_handling.md",
+    { "Booster K1" = [
+      "guides/setup/booster_setup.md",
+      "guides/robots/Booster_K1_Hardware_Information.md",
+      "guides/reinforcement_learning/getting_started.md",
+    ]},
+    { "NAO" = [
+      "guides/setup/robot_setup.md",
+      "guides/robots/known-robot-issues.md",
     ]},
   ]},
+  { "Development" = [
+    { "Logs" = [
+      "guides/logging.md",
+      "guides/working-with-logfiles/working-with-logfiles.md",
+    ]},
+    { "Behavior" = [
+      "guides/calibration/action_selection.md",
+      "guides/obstacle_detection.md",
+    ]},
+    { "Motion" = [
+      "guides/keyframe_motions.md",
+      "guides/adding_kick_types.md",
+    ]},
+    { "Audio" = [
+      "guides/working-with-sound/working-with-sound.md",
+    ]},
+    { "Deep learning" = [
+      "guides/deeplearning/data_prep.md",
+      "guides/deeplearning/training.md",
+      "guides/deeplearning/deep_learning_deployment.md",
+    ]},
+    "guides/other_teams.md",
+  ]},
+  { "Tools" = [
+    { "Robot tools" = [
+      "naoth_tools/rc.md",
+      "naoth_tools/xabsleditor.md",
+      "naoth_tools/naoscp.md",
+    ]},
+    { "Simulators" = [
+      "naoth_tools/simspark.md",
+      "naoth_tools/webots.md",
+    ]},
+    { "Recording" = [
+      "robocup_tools/index.md",
+      "robocup_tools/game_recording.md",
+      "naoth_tools/lab-trackingsystem.md",
+    ]},
+    { "Servers and CI" = [
+      "naoth_tools/gitlab-ci.md",
+      "naoth_tools/k8s.md",
+      "naoth_tools/nvidia.md",
+    ]},
+  ]},
+  { "Team report" = [
+    "teamreport/index.md",
+    "teamreport/introduction.md",
+    "teamreport/architecture_intro.md",
+    "teamreport/vision.md",
+    "teamreport/modeling.md",
+    "teamreport/behavior.md",
+    "teamreport/motion.md",
+    "teamreport/debugging.md",
+    "teamreport/bibliography.md",
+  ]},
+  { "Contributing" = "contributing.md" },
 ]
 
 [project.theme]
-# "classic" keeps the Material for MkDocs look, "modern" is Zensical's own design
-variant = "classic"
 language = "en"
 favicon = "img/favicon.ico"
 logo = "img/favicon.ico"
-custom_dir = "overrides"
 features = [
+  "content.code.copy",
+  "content.tabs.link",
+  "navigation.footer",
+  "navigation.path",
+  "navigation.sections",
   "navigation.tabs",
   "navigation.tabs.sticky",
+  "navigation.top",
+  "search.highlight",
   "toc.follow",
 ]
 
+[project.theme.font]
+text = "Inter"
+code = "JetBrains Mono"
+
+# The colors are defined in docs/stylesheets/extra.css
 [[project.theme.palette]]
 media = "(prefers-color-scheme: light)"
 scheme = "default"
-primary = "indigo"
-accent = "indigo"
-toggle.icon = "material/toggle-switch-off-outline"
+primary = "custom"
+accent = "custom"
+toggle.icon = "lucide/sun"
 toggle.name = "Switch to dark mode"
 
 [[project.theme.palette]]
 media = "(prefers-color-scheme: dark)"
 scheme = "slate"
-primary = "blue"
-accent = "blue"
-toggle.icon = "material/toggle-switch"
+primary = "custom"
+accent = "custom"
+toggle.icon = "lucide/moon"
 toggle.name = "Switch to light mode"
 
 # Embeds videos: ![type:video](https://www.youtube.com/embed/...)
@@ -102,14 +136,26 @@ permalink = true
 baselevel = 1
 toc_depth = 3
 [project.markdown_extensions.attr_list]
+[project.markdown_extensions.def_list]
+[project.markdown_extensions.footnotes]
+[project.markdown_extensions.md_in_html]
 [project.markdown_extensions.admonition]
 [project.markdown_extensions.pymdownx.tabbed]
 alternate_style = true
 [project.markdown_extensions.pymdownx.details]
+[project.markdown_extensions.pymdownx.emoji]
+emoji_generator = "zensical.extensions.emoji.to_svg"
+emoji_index = "zensical.extensions.emoji.twemoji"
+[project.markdown_extensions.pymdownx.highlight]
+[project.markdown_extensions.pymdownx.keys]
 [project.markdown_extensions.pymdownx.snippets]
 [project.markdown_extensions.pymdownx.superfences]
 [project.markdown_extensions.pymdownx.arithmatex]
 generic = true
+
+# Marks a page in the navigation. Set it with "status: incomplete" at the top of the page.
+[project.extra.status]
+incomplete = "This page is incomplete"
 
 [[project.extra.social]]
 icon = "fontawesome/brands/twitter"

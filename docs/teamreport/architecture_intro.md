@@ -15,7 +15,7 @@ capabilities.
 In the following subsections we describe the design and the
 implementation of different parts of the architecture. A detailed
 description of the principles we used can also be found in
-[@Mellmann2010b].
+[Mellmann et al. 2010](bibliography.md#ref-mellmann-et-al-2010).
 
 ## NaoSMAL
 
@@ -30,6 +30,10 @@ will continue to run and ensures the robot will go in a stable
 position), faster redeploy of our binary without restarting NAOqi and a
 faster compilation since we have fewer dependencies.
 
+!!! gap "Missing content"
+    How our program is connected to the Booster K1, which has no NAOqi. It uses *bridges* instead, see
+    [Set up and deploy to the K1](../guides/setup/booster_setup.md#5-start).
+
 ## Platform Interface
 
 In order to integrate different platforms, our project is divided into
@@ -40,10 +44,16 @@ simulator[^2] and a logfile based simulator. While the platform specific
 part is a technical abstraction layer the platform independent part is
 responsible for implementing the actual algorithms. Both parts are
 connected by the *platform interface*, which transfers data between the
-platform independent and specific part
-![Platform Interface is responsible for data transfer and execution of
+platform independent and specific part.
+
+<figure id="fig-platform-interface" markdown="span">
+  <img src="../img/platform_interface.png" alt="Platform interface"/>
+  <figcaption markdown="span">
+Platform Interface is responsible for data transfer and execution of
 the Cognition and Motion
-processes.](../img/platform_interface.png)
+processes.
+</figcaption>
+</figure>
 
 ## Module framework
 
@@ -58,13 +68,18 @@ framework consists of the following basic components:
 
 **Module Manager:** manage the execution of the modules
 
-![Overview about the different components of the module framework.](../img/modules.png)  
+<figure id="fig-modules" markdown="span">
+  <img src="../img/modules.png" alt="Module framework"/>
+  <figcaption markdown="span">
+Overview of the components of the module framework.
+</figcaption>
+</figure>
 
 The above figure describes the interaction between these components. A module may
 *require* a representation, in this case it has read-only access to it.
 A module *provides* a representation, if it has write access. In our
 design we consider only sequential execution of the modules, thus there
-is there is no necessity for handling concurrent access to the
+is no necessity for handling concurrent access to the
 blackboard. We decide which representation is required or provided
 during compilation time. Different modules can implement similar
 functionality and provide the same representations. You can configure
@@ -74,7 +89,7 @@ possible to dynamically change this for debugging purposes.
 ### Example module
 
 A module is a C++ class which inherits a base class which is created
-with the help of some macros defining the interface of the the module.
+with the help of some macros defining the interface of the module.
 
 ```cpp
 #ifndef _MyModule_H
@@ -106,7 +121,7 @@ with the `BEGIN_DECLARE_MODULE` macro. Each representation which is
 needed by the module is either declared as provided or required with the
 corresponding macro. After declaring a representation it is accessible
 with a getter function, which has the name of the representation
-prefixed with "get', e.g. `getDataA()` for the representation `DataA`.
+prefixed with `get`, e.g. `getDataA()` for the representation `DataA`.
 The actual implementation of the functionality of a module must be in
 the `execute()` function.
 
@@ -168,8 +183,8 @@ The order of registration defines the order of execution of the modules.
 
 ## Serialization
 
-As described in the 
-Section [2.3](#s:module_framework) the core of the program is structured in
+As described in
+[Module framework](#module-framework) the core of the program is structured in
 modules which are responsible for different tasks like image processing,
 world modeling etc.. The modules communicate with each other through the
 *blackboard* by writing their results to *representations*. The
@@ -195,14 +210,11 @@ representation to be serialized.
 
 The following listings illustrate the whole code necessary for
 serialization of a representation.
-Listing [\[lst:rep_h\]](#lst:rep_h){reference-type="ref"
-reference="lst:rep_h"} shows the header file *MyRepresentation.h*
+The first listing shows the header file *MyRepresentation.h*
 containing the declaration of the representation class `DataA` and the
 according specialization of the serializer `Serializer<DataA>`.
-Listing [\[lst:proto\]](#lst:proto){reference-type="ref"
-reference="lst:proto"} contains the probobuf message for `DataA`.
-Listing [\[lst:rep_cpp\]](#lst:rep_cpp){reference-type="ref"
-reference="lst:rep_cpp"} illustrates the implementation of the
+The second listing contains the protobuf message for `DataA`.
+The third listing illustrates the implementation of the
 serialization functions in the file *MyRepresentation.cpp*.
 
 ```cpp
@@ -268,7 +280,7 @@ void Serializer<DataA>::deserialize(std::istream& stream, DataA& data)
   // create a new message
   messages::DataA msg;
   
-  // decerialize the message from stream
+  // deserialize the message from stream
   google::protobuf::io::IstreamInputStream buf(&stream);
   msg.ParseFromZeroCopyStream(&buf);
 
@@ -277,3 +289,6 @@ void Serializer<DataA>::deserialize(std::istream& stream, DataA& data)
   data.time = msg.time();
 }
 ```
+
+[^2]: [SimSpark](https://gitlab.com/robocup-sim/SimSpark), the simulator of the 3D Simulation League.
+[^3]: [Protocol Buffers](https://protobuf.dev/)

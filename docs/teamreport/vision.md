@@ -12,9 +12,9 @@ modules and the representations they provide, which were used at the
 RoboCup 2016 competition. In the following we describe some of the
 important modules in more detail.
 
-<figure>
-  <img src="../img/vision-modules.png" />
-  <figcaption>
+<figure id="fig-vision-modules" markdown="span">
+  <img src="../img/vision-modules.png" alt="Visual Perception"/>
+  <figcaption markdown="span">
 Overview over the vision system. Green boxes illustrate modules and
 round nodes visualize the representations with arrows indicating the
 provide-require relationships between them. 
@@ -29,9 +29,9 @@ This constitutes the first step in the attempt for a automatic field color detec
 the structure of the color space perceived by the robot NAO and propose a simple yet powerful model for 
 separation of the color regions, whereby green color is of a particular interest.
 
-<figure>
-  <img src="../img/green_detection.png"/>
-  <figcaption>
+<figure id="fig-green-detection" markdown="span">
+  <img src="../img/green_detection.png" alt="Green Detection"/>
+  <figcaption markdown="span">
 (left) Example image from the Iran Open 2015. (right) Pixels
 classified as green are marked green; pixels with too low chroma marked
 red;
@@ -43,9 +43,7 @@ by a robot during the Iran Open 2015. The left image above is a representative i
 this sequence. 
 
 To analyze the coverage of the color space we calculate
-two color histograms over the whole image sequence. In the
-Figure [4.6](#fig:green-hist){reference-type="ref"
-reference="fig:green-hist"} (left) you can see the uv-histogram, which
+two color histograms over the whole image sequence. In [this figure](#fig-green-histogram) (left) you can see the uv-histogram, which
 is basically a projection of the yuv-space onto the uv-plane. The light
 green points indicate the frequency of a particular uv-value (the
 brighter the more). One can clearly recognize three different clusters:
@@ -53,18 +51,15 @@ white and gray colors in the center; green cluster oriented towards the
 origin; and a smaller cluster of blue pixels in the direction of the
 u-axis which originate from the boundaries around the field. For the
 second histogram we choose a projection plane along the y-axis and
-orthogonal to the uv-plane which is illustrated in the
-Figure [4.6](#fig:green-hist){reference-type="ref"
-reference="fig:green-hist"} (left) by the red line. This plane is chosen
+orthogonal to the uv-plane which is illustrated in [this figure](#fig-green-histogram) (left) by the red line. This plane is chosen
 in a way to illuminate the relation between the gray cluster in the
 center and the green cluster.
-Figure [4.6](#fig:green-hist){reference-type="ref"
-reference="fig:green-hist"} (middle) illustrates the resulting
+[This figure](#fig-green-histogram) (middle) illustrates the resulting
 histogram. Here we clearly see the gray and the green cluster.
 
-<figure>
-  <img src="../img/green_histogram.png"/>
-  <figcaption>
+<figure id="fig-green-histogram" markdown="span">
+  <img src="../img/green_histogram.png" alt="Green Detection"/>
+  <figcaption markdown="span">
 (left) UV-histogram for a log file taken
 at the Iran Open 2015. Red line illustrates the projection plane along
 the green region for the Y-Chroma histogram (middle); (middle)
@@ -93,16 +88,13 @@ noise reduction procedure of the camera.
 Based on these observations we can divide the classification in two
 steps: (1) separate the pixels which do not carry enough color
 information, i.e., these which are too close to the gray axis.
-Figure [4.6](#fig:green-hist){reference-type="ref"
-reference="fig:green-hist"} (middle) illustrates a simple segmentation
+[This figure](#fig-green-histogram) (middle) illustrates a simple segmentation
 of the gray pixels with a cone around the center axis illustrated by the
 red lines; (2) classify the color in the projection onto the uv-plane.
-Figure [4.6](#fig:green-hist){reference-type="ref"
-reference="fig:green-hist"} (right) shows the uv-histogram without the
+[This figure](#fig-green-histogram) (right) shows the uv-histogram without the
 gray pixels. Red lines illustrate the separated uv-segment which is
 classified as green. This way we ensure independence from brightness.
-The equation [\[eq:green\]](#eq:green){reference-type="ref"
-reference="eq:green"} illustrates the three conditions necessary for a
+The equation below illustrates the three conditions necessary for a
 pixel $(y,u,v)$ to be classified as green. The five parameter are
 $b_o\in[0,255]$ the back cut off threshold, $b_m, b_M\in [0,128]$ with
 $b_m<b_M$ the minimal and the maximal radius of the gray cone, and
@@ -124,18 +116,14 @@ The classification itself doesn't require an explicit calculation of
 histograms. At the current state it's a static classification depending
 on five parameters to define the separation regions for the gray and
 green colors. These parameters can be easily adjusted by inspecting the
-histograms as shown in the
-Figure [4.6](#fig:green-hist){reference-type="ref"
-reference="fig:green-hist"} and have proven to be quite robust to local
+histograms as shown in [this figure](#fig-green-histogram) and have proven to be quite robust to local
 light variation.
 
 The structure of the color space depends of course largely on the
 adjustments of the white balance. We suspect a deviation from a perfect
 white balance adjustment results in a tilt of the gray cluster towards
 blue region if it's to cool and towards red if it's too warm. The tilt
-towards blue can be seen in the
-Figure [4.6](#fig:green-hist){reference-type="ref"
-reference="fig:green-hist"} (middle). This might be a queue for an
+towards blue can be seen in [this figure](#fig-green-histogram) (middle). This might be a queue for an
 automatic white balance procedure which would ensure an optimal
 separation between colored and gray pixels. The green region shifts
 around the center depending on the general lighting conditions, color
@@ -148,9 +136,9 @@ to play outside.
 ## ScanLineEdgelDetector
 
 
-<figure>
-  <img src="../img/ScanLineEdgelDetector.png"/>
-  <figcaption>
+<figure id="fig-scanlineedgeldetector" markdown="span">
+  <img src="../img/ScanLineEdgelDetector.png" alt="ScanLineEdgelDetector"/>
+  <figcaption markdown="span">
 With top to down scanlines [green lines] the edges of possible
 field lines [black lines] including their orientation are detected
 (left) and the last field colored points are assumed as endpoints of the
@@ -173,9 +161,9 @@ With the field border points, estimated with the
 *ScanLineEdgelDetector*, we calculate for each image a polygon, which is
 representing the border of the field in the image.
 
-<figure>
-  <img src="../img/field_detector.png"/>
-  <figcaption>
+<figure id="fig-field-detector" markdown="span">
+  <img src="../img/field_detector.png" alt="FieldDetector"/>
+  <figcaption markdown="span">
 The endpoints provided by the ScanLineEdgelDetector (left) are used
 to calculate the field border (right).
 </figcaption>
@@ -187,10 +175,10 @@ This module clusters neighbouring line border points, detected by
 *ScanLineEdgelDetector*.
 
 
-<figure>
-  <img src="../img/line_graph_provider.png"/>
-  <figcaption>
-TODO: write a caption here
+<figure id="fig-line-graph-provider" markdown="span">
+  <img src="../img/line_graph_provider.png" alt="LineGraphProvider"/>
+  <figcaption markdown="span">
+Neighbouring line edgels, clustered by the *LineGraphProvider*.
 </figcaption>
 </figure>
 
@@ -226,18 +214,16 @@ This module is the first step of the goal post detection procedure. To
 detect the goal posts we scan along the horizontal scan lines parallel
 to the artificial horizon estimated in *ArtificialHorizonProvider*.
 Similar to the detection of the field line described in
-Section [4.2](#s:ScanLineEdgelDetector){reference-type="ref"
-reference="s:ScanLineEdgelDetector"} we detect edgels characterized by
+[ScanLineEdgelDetector](#scanlineedgeldetector) we detect edgels characterized by
 the jumps in the pixel brightness. These edgels are combined pairwise to
 goal features, which are essentially horizontal line segments with
 rising and falling brightness at the end points.
-Figure [4.8](#fig:GoalFeatureDetector){reference-type="ref"
-reference="fig:GoalFeatureDetector"} illustrates the scan lines as well
+[This figure](#fig-goal-feature-detector) illustrates the scan lines as well
 as detected edgels (left) and resulting goal post features (right).
 
-<figure>
-  <img src="../img/goal_feature_detector.png"/>
-  <figcaption>
+<figure id="fig-goal-feature-detector" markdown="span">
+  <img src="../img/goal_feature_detector.png" alt="GoalFeatureDetector"/>
+  <figcaption markdown="span">
 The scan lines [grey lines] above and below the estimated horizon
 are used to detect the goal post border points and the orientation of
 the corresponding edges [colored and black segments] (left). The
@@ -258,12 +244,11 @@ y coordinate) are checked against these features. Features of all scan
 lines, which are located underneath of each other, are collected into
 one cluster. Each of these clusters represents a possible goal post.
 
-<figure>
-  <img src="../img/goal_detector.png"/>
-  <figcaption>
+<figure id="fig-goal-detector" markdown="span">
+  <img src="../img/goal_detector.png" alt="GoalDetector"/>
+  <figcaption markdown="span">
 Goal features detected as described in
-[4.6](#s:GoalFeatureDetector){reference-type="ref"
-reference="s:GoalFeatureDetector"} are clustered to form candidates for
+[GoalFeatureDetector](#goalfeaturedetector) are clustered to form candidates for
 the goal posts (left). These candidates are evaluated regarding expected
 dimensions as well as their relation to the field. The candidates
 fulfilling all necessary criteria are selected as goal post percepts
@@ -275,16 +260,12 @@ From the features of a cluster, the orientation of the possible goal
 post is estimated and used to scan up and down along the estimated goal
 post. This is done to find the foot and the top point of that goal post.
 A goal post is seen as valid, if its foot point is inside of the field
-polygon as described in the
-Section [4.3](#s:FieldDetector){reference-type="ref"
-reference="s:FieldDetector"}. Using the kinematic chain the foot point
+polygon as described in [FieldDetector](#fielddetector). Using the kinematic chain the foot point
 is projected into the relative coordinates of the robot. Based on this
 estimated position the expected dimensions of the post are projected
 back into the image. To be accepted as a goal post percept a candidate
 cluster has to satisfy those dimensions, i.e., the deviation should not
-exceed certain thresholds. The
-Figure [4.10](#fig:GoalDetector){reference-type="ref"
-reference="fig:GoalDetector"} illustrates the clustering step and the
+exceed certain thresholds. [This figure](#fig-goal-detector) illustrates the clustering step and the
 evaluation of the candidate clusters. Although there seem to be a
 considerable amount of false features, both posts of the goal are
 detected correctly.
@@ -293,8 +274,7 @@ detected correctly.
 
 In 2015 the standard ball used in competitions changed to a black&white
 foam ball as illustrated in
-Figure [4.13](#fig:bw-ball){reference-type="ref"
-reference="fig:bw-ball"}. Detection of such a ball in the SPL setup
+[this figure](#fig-ball-examples). Detection of such a ball in the SPL setup
 poses a considerable challenge. In this section we describe our strategy
 for detecting a black&white ball in a single image and the lessons
 learned.
@@ -304,15 +284,15 @@ divided into two steps: finding a small set of suitable candidates for a
 ball by a fast heuristic algorithm, and classifying the candidates
 afterwards with a more precise method.
 
-<figure>
-  <img src="../img/ball_examples.png"/>
-  <figcaption>
+<figure id="fig-ball-examples" markdown="span">
+  <img src="../img/ball_examples.png" alt="Black&White Ball Detection"/>
+  <figcaption markdown="span">
 Examples of the black&white as seen by the
 robot.
 </figcaption>
 </figure>
 
-### Candidate Search -- Perspective Key Points Detection {#s:ball:candidate}
+### Candidate Search -- Perspective Key Points Detection
 
 Properties of the ball as an object that can be assumed as known include
 
@@ -376,14 +356,12 @@ Now we can formulate the measure for $c$ by
 $$V(c): = I(c) - (I(c_\delta) - I(c)) = 2\cdot I(c) - I(c_\delta)$$ 
 
 This measure function can be calculated very effectively using integral
-images. Figure [4.17](#fig:bw-patch-function){reference-type="ref"
-reference="fig:bw-patch-function"} (left) illustrates the measure
+images. [This figure](#fig-local-maxima-algorithm) (left) illustrates the measure
 function for the valid pixels of the image.
 
 ##### Finding the local maxima:
 To save resources the search is performed only within the estimated
-field region (cf. Section [4.3](#s:FieldDetector){reference-type="ref"
-reference="s:FieldDetector"}). For a given point $p = (i,j)$ in image we
+field region (cf. [FieldDetector](#fielddetector)). For a given point $p = (i,j)$ in image we
 estimate the radius $r_b(i,j)$ that the ball would have at this point in
 the image using the camera matrix. This estimated radius is used to
 calculate the measure function at this point:
@@ -391,9 +369,9 @@ $V(p):= V((i,j,r_b(i,j)))$. Currently we only consider points at which
 the ball would be completely inside the image. The following algorithm
 illustrates how the local maxima of this function are estimated:
 
-<figure>
-  <img src="../img/local_maxima_algorithm.png"/>
-  <figcaption>
+<figure id="fig-local-maxima-algorithm" markdown="span">
+  <img src="../img/local_maxima_algorithm.png" alt="Finding the local maxima"/>
+  <figcaption markdown="span">
 </figcaption>
 </figure>
 
@@ -407,15 +385,13 @@ estimated field region. The list of local maxima is also limited to 5
 elements - the list is kept sorted and any additional key points with
 lower value are discarded.
 
-Figure [4.17](#fig:bw-patch-function){reference-type="ref"
-reference="fig:bw-patch-function"} (right) and
-Figure [4.21](#fig:bw-patches){reference-type="ref"
-reference="fig:bw-patches"} illustrate the detected best 5 local maxima
+[This figure](#fig-local-maxima-algorithm) (right) and
+[this figure](#fig-patches) illustrate the detected best 5 local maxima
 of the measure function.
 
-<figure>
-  <img src="../img/key_points.png"/>
-  <figcaption>
+<figure id="fig-key-points" markdown="span">
+  <img src="../img/key_points.png" alt="Finding the local maxima"/>
+  <figcaption markdown="span">
   Illustration of the value function for finding the ball key points.
 Semitransparent overlay illustrates the searched area. Intensity of the
 red color shows the value
@@ -424,9 +400,9 @@ function.
 </figure>
 
 
-<figure>
-  <img src="../img/patches.png"/>
-  <figcaption>
+<figure id="fig-patches" markdown="span">
+  <img src="../img/patches.png" alt="Finding the local maxima"/>
+  <figcaption markdown="span">
   Illustration of detected key points in the situations where the ball
 is close to the robot or overlapping with the line.
 </figcaption>
@@ -451,22 +427,20 @@ Collecting sample data basically involves two steps: collecting images
 from game situations and labeling the ones containing the ball. This can
 be a very tedious and time consuming task. To simplify and accelerate
 the process we collect only the candidate patches calculated by the
-algorithm in Section [4.8.1](#s:ball:candidate){reference-type="ref"
-reference="s:ball:candidate"}. This allows to collect the data during a
+algorithm in [Candidate Search](#candidate-search-perspective-key-points-detection). This allows to collect the data during a
 competition game at full frame rate. This however produces a vast amount
 of data to be labeled. Because the patches are quite small (we
 experimented with sizes between $12px\times 12px$ and
 $24px\times 24px$), a large number of patches can be presented and
 reviewed at once.
-Figure [4.23](#fig:bw-ball-labeling){reference-type="ref"
-reference="fig:bw-ball-labeling"} illustrates two examples of the
+[This figure](#fig-old-label-tool) illustrates two examples of the
 labeling interface. Patches are presented in pages consisting of a
 $10\times10$ matrix. Labels can be applied or removed simply by clicking
 with the mouse at a particular patch.
 
-<figure>
-  <img src="../img/old_label_tool.png"/>
-  <figcaption>
+<figure id="fig-old-label-tool" markdown="span">
+  <img src="../img/old_label_tool.png" alt="Sample Data Generation"/>
+  <figcaption markdown="span">
   Examples of the labeling interface. Patches are presented in pages
 consisting of a $10\times10$ matrix. Labels are applied or removed by a
 mouse click at a particular
@@ -487,9 +461,9 @@ directly used by the ball detector. All corresponding functions can be
 found in the directory `Utils\MatlabDeepLearning`. Example of the
 resulting classification can be found in .
 
-<figure>
-  <img src="../img/detected_ball.png"/>
-  <figcaption>
+<figure id="fig-detected-ball" markdown="span">
+  <img src="../img/detected_ball.png" alt="Classification with Convolutional Neural Networks"/>
+  <figcaption markdown="span">
 Examples of the detected
 ball.
 </figcaption>

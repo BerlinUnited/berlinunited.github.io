@@ -51,9 +51,9 @@ model. While the step is executed the foot's 3D trajectory is calculated
 on demand and combined with the corresponding COM pose to finally
 determine the target joint configuration using inverse kinematics.
 
-<figure>
-  <img src="../img/walking_engine.png"/>
-  <figcaption>
+<figure id="fig-walking-engine" markdown="span">
+  <img src="../img/walking_engine.png" alt="Walk"/>
+  <figcaption markdown="span">
   Overview of the walking engine
 </figcaption>
 </figure>
@@ -127,7 +127,7 @@ linear inverted pendulum model with constant height. In each planning
 cycle of a step a target ZMP is added to the ZMP-buffer. The ZMP-buffer
 is used by the preview controller to calculate the target position,
 velocity and acceleration of the COM during a step. The following
-equation is used to determine the control vector [@Xu14Dissertation]:
+equation is used to determine the control vector ([Xu 2014](bibliography.md#ref-xu-2014)):
 
 $$u = -\underbrace{K_x x_k}_{state feedback} - K_I \underbrace{\sum_{i=0}^k (p_k - p_k^{ref})}_{accumulated ZMP error} - \underbrace{\begin{bmatrix} f_1, f_2, \ldots, f_N\end{bmatrix}}_{preview\, gain} \underbrace{\begin{bmatrix} p_{k+1}^{ref}\\ p_{k+2}^{ref}\\ \vdots \\ p_{k+N}^{ref}\end{bmatrix}}_{future ZMP}$$
 

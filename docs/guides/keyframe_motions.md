@@ -1,50 +1,55 @@
-# Keyframe Motions
+# Keyframe motions
 
-We use use keyframes for some motions. Most notably the get up motions. To describe the keyframes we have a custom format
-which is described in the next section.
+Some motions, most importantly standing up, are not calculated but played back from a list of poses. Each pose is a *keyframe*,
+and a *transition* says how long the robot takes from one keyframe to the next.
 
-TODO: alles muss hier überarbeitet werden
+The files end in `.mef` and are in the `motionnet` folder of a platform, for example `NaoTHSoccer/Config/platform/Nao/motionnet`.
 
-## Structure of the motion files (.mef)
-```
+## File format
+
+```text
 nao
 
-# Kommentar
-
-joint name 1
-joint name 2
+# a comment
+HeadYaw;
+HeadPitch;
 ...
 
-keyframe;id;x;y;24 joint values separated by semicolon
+keyframe;<id>;<x>;<y>;<one angle per joint>
+...
 
-transition;von_id;nach_id;Duration;String_Condition
-
-description_begin
-description_end
+transition;<from id>;<to id>;<duration>;<condition>
+...
 ```
-The first line has to be nao. The parser will discard all `*.mef` files that don't start with it. The next block lists
-all the joint names line by line. (TODO: do the names have to match joints.h???). 
 
-The block after that defines the keyframes. For that each line starts with the string keyframe then comes the id of this
-keyframe followed by xy values that are used for visualization in the motion editor and then the joint values for all 24 joints.
-The values must be in the same order as the listed joints above. 
+The parts must be in this order:
 
-The last block defines the timing between the keyframes. Each line here starts with the string transition followed by 
-two joint ID's. The first one is the start keyframe and the second the target keyframe. The last number in each transition line
-defines the time in ms the transition is allowed to take. After that we need a string condition which can either be `*` or `run`
+1. **`nao`** in the first line. Files without it are rejected.
+2. **Joint names**, one per line, each followed by a semicolon. The names must match those in `JointData`. Names the parser
+   doesn't know are skipped.
+3. **Keyframes.** `x` and `y` are only the position in the motion editor. The angles are in degrees and in the same order as the
+   joint names.
+4. **Transitions.** The duration is in milliseconds.
 
-TODO: BUT WHAT DOES THE CONDITION MEAN???
- 
-  
+The robot starts with the first keyframe in the file. It moves there at a limited speed, so this first step takes longer the further
+away the robot is.
 
-Dann kommen die 24 Gelenkwerte als Doublewerte ....außer der Wert wurde nicht,
-dann wird ein Stern gesetzt. Bei Stern wird die Varible "valid" auf false gesetzt,
-sonst auf true
+### Conditions
 
+After each keyframe the robot looks for a transition that starts there. The condition decides which one it takes:
 
+| Condition | Taken |
+| --- | --- |
+| `run` | While the behavior still requests this motion |
+| `stop` | As soon as the behavior requests another motion |
+| `*` | Always, unless a transition with a matching `run` or `stop` exists |
 
-## Keyframe Motion Editor
-TODO
+If no transition fits, the motion is finished.
 
-## How to develop key frame motions
-TODO
+A motion that should hold a pose has a `run` transition from the keyframe to itself. It ends when the behavior asks for something
+else.
+
+!!! gap "Missing content"
+    - How to use the motion editor
+    - How to develop and test a new motion without damaging the robot
+    - Whether and how we use keyframes on the K1

@@ -1,10 +1,28 @@
-# How to deploy Tensorflow Models on the Nao
+# Run a model on the NAO
 
+There are several ways to run a neural network on the NAO. This page describes how to build each of them.
 
-## Tensorflow inference with python
-The easiest method is just to use python similar to the way we train models.
+!!! warning "Only for the NAO"
+    We don't use TensorFlow on the Booster K1.
 
-??? "Compile Tensorflow for Nao"
+| Way | Good to know |
+| --- | --- |
+| [TensorFlow with Python](#tensorflow-with-python) | The easiest, because it works like in training |
+| [TensorFlow Lite, C API](#tensorflow-lite-with-the-c-api-v2150) | Only one library to copy |
+| [TensorFlow Lite, C++](#tensorflow-lite-with-c-v2150) | About 20 libraries to copy |
+| [TensorFlow Lite Micro](#tensorflow-lite-micro) | The model becomes part of the program |
+| [CompiledNN](#compilednn) | A library from B-Human |
+
+!!! gap "Missing content"
+    - Which of these we use now, and why
+    - Speed of each way on the NAO
+    - How to run a model on the K1
+
+## TensorFlow with Python
+
+Run the model with Python, just like in training. TensorFlow has to be compiled for the NAO first.
+
+??? example "Compile TensorFlow for the NAO"
       Since newer tensorflow versions can't run out of the box on the Nao you have to compile it yourself. The guide is adapted from 
       [the official docs](https://www.tensorflow.org/install/source). For faster compilation you can compile it on 
       another machine with the same architecture and extension set. It's important that the machine does not have AVX enabled.
@@ -26,16 +44,18 @@ The easiest method is just to use python similar to the way we train models.
 
          TMPDIR=/home/nao/projects/cachedir pip install --cache-dir=/home/nao/projects/cachedir --build /home/nao/projects/cachedir tensorflow-2.8.0-cp36-cp36m-linux_x86_64.whl
 
-      Those folders must be explicitely set, otherwise you might run into problems with not enough space in the /tmp/ folder.
+      Set these folders as shown. Otherwise `/tmp` can run out of space.
 
-      If there is any weird problems with bazel during compilation run: `bazel clean --expunge` and then do the configure
-      step and package building again.
+      If the build fails for no clear reason, run `bazel clean --expunge` and start again with `./configure`.
 
-Example inference code and the compiled pip package can be found at ... (TODO: expose the lib folder to the public)
+!!! gap "Missing content"
+    Link to example code and to the compiled package
 
-## Tensorflow-Lite on Nao with C++ (<= v2.6.3)
-We assume you have a Nao v6 set up with ubuntu on the nao as described elsewhere (TODO: insert link)
-2. build the tensorflow library directly on the nao robot:
+## TensorFlow Lite with C++, up to v2.6.3
+
+You need a NAO V6 with [our Ubuntu image](../setup/robot_setup.md#nao-v6).
+
+**1. Build the library on the robot:**
 
 ```bash
 git clone https://github.com/tensorflow/tensorflow.git tensorflow_src
@@ -46,16 +66,13 @@ git checkout 2.6.3
 ```
 
 !!! note
-    The only reason tensorflow 2.6.3 was choosen is that it can build with simple makefiles. We could not make the cmake stuff work.
-    It was possible to build newer versions on the nao. However using the library always got compile and linker 
-    problems as soon as we did not use cmake and the same folder structure as the examples.
+    We chose version 2.6.3 because it can be built with simple makefiles. Newer versions also build on the NAO, but using them led to
+    compiler and linker errors unless we used CMake and the folder structure of the examples.
 
-3. Create a main.cpp which holds the code for the inference on the tflite model. The code is adapted 
-from [label image example](https://github.com/tensorflow/tensorflow/blob/master/tensorflow/lite/examples/label_image/label_image.cc)
-from the official docs.
-??? "Example 1"
+**2. Write a `main.cpp` that runs the model.** This one is based on the [label image example](https://github.com/tensorflow/tensorflow/blob/master/tensorflow/lite/examples/label_image/label_image.cc)
+from TensorFlow.
 
-    Example main.cpp without quantization
+??? example "main.cpp without quantization"
 
         #include <cstdio>
         #include <iostream>
@@ -111,7 +128,10 @@ from the official docs.
           return 0;
         }
 
-## Tensorflow-Lite on Nao with C++ (v2.15.0)
+## TensorFlow Lite with C++, v2.15.0
+
+Build it on the robot:
+
 ```bash
 wget https://github.com/tensorflow/tensorflow/archive/refs/tags/v2.15.0.zip
 unzip v2.15.0.zip
@@ -124,7 +144,9 @@ cmake -DCMAKE_BUILD_TYPE=RELEASE -DTFLITE_ENABLE_MMAP=ON -DTFLITE_ENABLE_XNNPACK
 cmake --build . -j3
 ``` 
 
-These libs need to be copied to the `toolchain_nao_ubuntu\extern\lib` folder of the toolchain repositories.
+
+Copy these files to `toolchain_nao_ubuntu/extern/lib` in the toolchain repositories:
+
 ```txt
 libabsl_strings.so               libabsl_strings_internal.so         libabsl_base.so                  libabsl_symbolize.so            libpthreadpool.so
 libabsl_city.so                  libabsl_synchronization.so          libabsl_debugging_internal.so    libabsl_time.so                 libabsl_demangle_internal.so
@@ -133,13 +155,17 @@ libabsl_malloc_internal.so       libcpuinfo.so                       libabsl_raw
 libabsl_spinlock_wait.so         libfft2d_fftsg.so                   libabsl_stacktrace.so            libfft2d_fftsg2d.so          
 ```
 
-To make it easy we can just grep all the header files from the tensorflow lite directory like this
+Collect the header files:
+
 ```bash
 rsync -am --include='*.h' -f 'hide,! */' ../tensorflow-2.15.0/tensorflow/lite/ <my output path>/tensorflow/lite/
 ```
-Those header files need to be comitted to the toolchain repos in `toolchain_nao_ubuntu\extern\include`
+Commit them to the toolchain repositories in `toolchain_nao_ubuntu/extern/include`.
 
-## Tensorflow-Lite on Nao C API (v2.15.0)
+## TensorFlow Lite with the C API, v2.15.0
+
+Build it on the robot:
+
 ```bash
 wget https://github.com/tensorflow/tensorflow/archive/refs/tags/v2.15.0.zip
 unzip v2.15.0.zip
@@ -151,62 +177,68 @@ sudo apt install cmake git
 cmake -DCMAKE_BUILD_TYPE=RELEASE -DTFLITE_ENABLE_MMAP=ON -DTFLITE_ENABLE_XNNPACK=OFF -DSYSTEM_FARMHASH=OFF -DTFLITE_ENABLE_GPU=OFF -DTFLITE_ENABLE_NNAPI=OFF -DTFLITE_ENABLE_RUY=OFF -DBUILD_SHARED_LIBS=ON -DCMAKE_C_FLAGS="-ffast-math -funsafe-math-optimizations -march=silvermont -mtune=silvermont" -DCMAKE_CXX_FLAGS="-ffast-math -funsafe-math-optimizations -march=silvermont -mtune=silvermont" -DCMAKE_BUILD_RPATH="/home/nao/lib;." ../tensorflow-2.15.0/tensorflow/lite/c
 cmake --build . -j 2
 ```
-These libs need to be copied to the `toolchain_nao_ubuntu\extern\lib` folder of the toolchain repositories.
+
+Copy these files to `toolchain_nao_ubuntu/extern/lib` in the toolchain repositories:
+
 ```txt
 libtensorflowlite_c.so
 ```
-When building like this It will first compile tensorflow lite and all its dependencies as static libs and then link them together with the C Wrapper to `libtensorflowlite_c.so`. That way we don't need to copy any other libs.
+It already contains everything else it needs, so you don't have to copy other libraries.
 
-??? "Compile like HTWK" 
-      HTWK do not disable all the extras and use XNNPack functionalities in their code. To do something similar we can adapt the CMAKE command like this
+??? example "Compile it like HTWK"
+      HTWK keeps the optional parts and uses XNNPACK. To do the same, use this command:
+
       ```bash
       cmake -DCMAKE_C_FLAGS="-ffast-math -funsafe-math-optimizations -march=silvermont -mtune=silvermont" -DCMAKE_CXX_FLAGS="-ffast-math -funsafe-math-optimizations -march=silvermont -mtune=silvermont" -DCMAKE_BUILD_RPATH="/home/nao/lib;." ../tensorflow-2.15.0/tensorflow/lite/c
       ```
-      For reference: [https://github.com/NaoHTWK/HTWKVision/blob/master/tflite/README](https://github.com/NaoHTWK/HTWKVision/blob/master/tflite/README)
 
-      It might be interesting to compare the inference speed of our vanilla tflite implementation with the one HTWK is doing.
+      Source: [README of HTWK](https://github.com/NaoHTWK/HTWKVision/blob/master/tflite/README). We haven't compared the speed yet.
 
 
-## Tensorflow-Lite Micro 
-This was last tested with tensorflow v2.6.3
-Make sure python3, pip and the pillow package is installed on the Nao
+## TensorFlow Lite Micro
+
+Last tested with TensorFlow v2.6.3.
+
+Install Python and Pillow on the NAO:
+
 ```bash
 # this is needed during tflm compilation
-apt install python3, python3-pip python-is-python3
+apt install python3 python3-pip python-is-python3
 python -m pip install pillow
 ```
-Compile the tflm library:
+Compile the library:
+
 ```bash
 git clone https://github.com/tensorflow/tflite-micro.git tflm_src
 cd tflm_src
 make -f tensorflow/lite/micro/tools/make/Makefile microlite
 ```
-The compiled lib will be in tflm_src/tensorflow/lite/micro/tools/make/gen/linux_x86_64_default/lib/libtensorflow-microlite.a
+The result is `tflm_src/tensorflow/lite/micro/tools/make/gen/linux_x86_64_default/lib/libtensorflow-microlite.a`.
 
 ### Create a tflite file
-TODO explain exporter options
 
-### Convert a model for inference with tflite-micro
+!!! gap "Missing content"
+    How to export a model, and which options to use
+
+### Turn the model into code
+
 ```bash
 xxd -i cool_model.tflite > my_model.cc
 ```
-this will produce something like this:
-```bash
+The option `-i` writes the model as a C array:
+
+```cpp
 unsigned char cool_model_tflite[] = {
   0x18, 0x00, 0x00, 0x00, 0x54, 0x46, 0x4c, 0x33, 0x00, 0x00, 0x0e, 0x00,
   // <Lines omitted>
 };
 unsigned int cool_model_tflite_len = 18200;
 ```
-The `-i` in the xxd command tells it to output the hexdump in c include file style.
+### Run the model
 
-For creating cpp code for basic inference the hello world example from the tflite micro repo is good start.
-[tflm](https://github.com/tensorflow/tflite-micro/blob/main/tensorflow/lite/micro/examples/hello_world/hello_world_test.cc)
+The [hello world example](https://github.com/tensorflow/tflite-micro/blob/main/tensorflow/lite/micro/examples/hello_world/hello_world_test.cc) of TensorFlow Lite Micro is a good start.
 
-??? "Example 1"
-
-    Example main.cpp without quantization
-
+??? example "main.cpp without quantization"
 
             #include <math.h>
             #include <iostream>
@@ -250,10 +282,11 @@ For creating cpp code for basic inference the hello world example from the tflit
                    return 0;
             }
 
-??? "Example 2"
-    TODO: create an example with quantization
+!!! gap "Missing content"
+    An example with quantization
 
-Those examples can be compiled with:
+Compile the example:
+
 ```bash
 g++ main.cpp -std=c++11 \
 -L<path to folder where libtensorflow-microlite.lib is> \
@@ -262,20 +295,20 @@ g++ main.cpp -std=c++11 \
 -ltensorflow-microlite \
 -DTF_LITE_STATIC_MEMORY
 ```
-The last line is especially important. Without it you will get unpredictable behavior using this code.
+Don't leave out `-DTF_LITE_STATIC_MEMORY`. Without it, the program behaves unpredictably.
 
 ## CompiledNN
-CompiledNN is a library from B-Human. You can compile it on the Nao itself with:
+CompiledNN is a library from B-Human. Compile it on the NAO:
 
 ```bash
 git clone https://github.com/bhuman/CompiledNN.git
 cd CompiledNN
-mkdir 
+mkdir build && cd build
 cmake ..
 make
 make install
 ```
-??? "Example main.cpp"
+??? example "main.cpp"
 
             #include <CompiledNN/Model.h>
             #include <CompiledNN/CompiledNN.h>
@@ -331,7 +364,7 @@ make install
               return 0;
             }
 
-??? "Example compile command"
+??? example "Compile it"
 
             g++ main.cpp -std=c++14 \
             -L/usr/lib/x86_64-linux-gnu/hdf5/serial \

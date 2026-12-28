@@ -1,67 +1,41 @@
 # Sound
 
-## Tools
+Our robots listen for the whistle of the referee. This page shows where the code for it is and how to work with recordings.
 
-### Audacity  
-A tool for working with audio files
+## Our code
 
-* <https://www.audacityteam.org/>
-* <https://github.com/audacity>
-  
+| Part | Where | What it does |
+| --- | --- | --- |
+| `AudioRecorder` | [Header](https://github.com/BerlinUnited/NaoTH/blob/develop/Framework/Platforms/Source/DCM/NaoRobot/AudioRecorder.h), [source](https://github.com/BerlinUnited/NaoTH/blob/develop/Framework/Platforms/Source/DCM/NaoRobot/AudioRecorder.cpp), [test program](https://github.com/BerlinUnited/NaoTH/tree/develop/NaoTHSoccer/Test/Source/AudioRecorder) | Records from the microphones with PulseAudio (NAO) |
+| `AudioControl` | [Header](https://github.com/BerlinUnited/NaoTH/blob/develop/Framework/Commons/Source/Representations/Infrastructure/AudioControl.h) | Starts and stops the recording |
+| `AudioData` | [Header](https://github.com/BerlinUnited/NaoTH/blob/develop/Framework/Commons/Source/Representations/Infrastructure/AudioData.h), [message](https://github.com/BerlinUnited/NaoTH/blob/develop/Framework/Commons/Messages/AudioData.proto) | One block of recorded sound |
+| Whistle detection | [Modules](https://github.com/BerlinUnited/NaoTH/tree/develop/NaoTHSoccer/Source/Cognition/Modules/Perception/WhistleDetector) | Decides whether there was a whistle |
 
-### Pyroomacoustics  
-A software package aimed at the rapid development and testing of audio array processing algorithms. Can be used to simulate the behavior of sound in space.
+## Get recordings
 
-* <https://pypi.org/project/pyroomacoustics/>
-* <https://github.com/LCAV/pyroomacoustics>
-* <https://pyroomacoustics.readthedocs.io/en/pypi-release/pyroomacoustics.room.html>
+**From a game:** sound is only in a log if `logAudioData` was [switched on](../logging.md#game-log-and-image-log). Our
+[Python scripts](https://github.com/BerlinUnited/NaoTH/tree/develop/Utils/py/WhistleDetector) read it from the
+[logs](https://logs.naoth.de/).
 
-
-## Sound in Logfiles
-
-Logfies recorded by the robots during the game can be found here:
-* <https://logs.naoth.de/>
-
-* Python tools for working with recorded sounds in the logs
-   <https://github.com/BerlinUnited/NaoTH/tree/develop/Utils/py/WhistleDetector>
-
-
-## Code
-
-Audio data is recorded in the Logfiles in blocks. The format of the block can be found in the message `AudioData.proto` and the corresponding representation in `AudioData.h`.
-
-* <https://github.com/BerlinUnited/NaoTH/blob/develop/Framework/Commons/Messages/AudioData.proto>
-* <https://github.com/BerlinUnited/NaoTH/blob/develop/Framework/Commons/Source/Representations/Infrastructure/AudioData.h>
-
-The recording is controlled with the representation `AudioControl` in `AudioControl.h`: 
-
-* <https://github.com/BerlinUnited/NaoTH/blob/develop/Framework/Commons/Source/Representations/Infrastructure/AudioControl.h>
-
-We use pulse-audio to interact with the sound system of the robot. The corresponding interface is implemented in the `AudioRecorder`:
-
-* <https://github.com/BerlinUnited/NaoTH/blob/develop/Framework/Platforms/Source/DCM/NaoRobot/AudioRecorder.h>
-* <https://github.com/BerlinUnited/NaoTH/blob/develop/Framework/Platforms/Source/DCM/NaoRobot/AudioRecorder.cpp>
-
-The `AudioRecorder` can be tested independently with the following test platform
-
-* <https://github.com/BerlinUnited/NaoTH/tree/develop/NaoTHSoccer/Test/Source/AudioRecorder>
-
-The current modules for whistle detection can be found here:
-
-* <https://github.com/BerlinUnited/NaoTH/tree/develop/NaoTHSoccer/Source/Cognition/Modules/Perception/WhistleDetector>
-
-
-## Recording with PulseAudio
-
-### Recording RAW audio data
+**Directly on the robot:** record all four microphones with PulseAudio:
 
 ```sh
-    parecord -r --raw --format=s16le --rate=8000 --channel-map=rear-left,rear-right,front-left,front-right --channels=4 > test.raw
+parecord -r --raw --format=s16le --rate=8000 --channel-map=rear-left,rear-right,front-left,front-right --channels=4 > test.raw
 ```
 
-## References
+## Useful tools
 
-* [Akustische Ortung im Roboterfußball](https://www2.informatik.hu-berlin.de/~naoth/docs/theses/2022-masterthesis-duebel.pdf), Jakob Dübel, Masterthesis (German).
+- [Audacity](https://www.audacityteam.org/) opens, plots and edits recordings.
+- [Pyroomacoustics](https://pyroomacoustics.readthedocs.io/) simulates how sound spreads in a room, to test algorithms for several
+  microphones.
+
+!!! gap "Missing content"
+    - How the whistle detection works and how to tune it
+    - Which microphones the K1 has and how we record with them
+
+## Further reading
+
+* [Akustische Ortung im Roboterfußball](https://www2.informatik.hu-berlin.de/~naoth/docs/theses/2022-masterthesis-duebel.pdf), Jakob Dübel, Master's thesis (German).
     * Code (Internal): <https://scm.cms.hu-berlin.de/berlinunited/papers/2020-jakob-duebel-masterarbeit>
 * [Acoustic Communication between Two Robots Based on the NAO Robot System](https://hulks.de/_files/BA_Florian-Bergmann.pdf), Florian Bergmann, Bachelor Thesis.  
     * Includes hardware measurement of the NAO V5 (p. 7-10). Loudspeakers are usable between 600 Hz and 7000 Hz. Microphone measurement is unintelligible. Also states transfer bit-rate limit. For moving robots, the Doppler Effect has very small impact.
