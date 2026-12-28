@@ -51,7 +51,7 @@ Mixed Team Competition, as the team **B&B** together with **B-Human** from Breme
 The pandemic then interrupted the competitions. There was no RoboCup in 2020, and in 2021 it took place remotely with three challenges.
 We won 3rd place in the Obstacle Avoidance Challenge and reached 8th place overall. In 2022 we took a break to recover.
 
-In 2025 we reached the quarterfinals and 6th place overall.
+In 2025 we competed in the SPL with our NAOs, reached the quarterfinals and came 6th overall.
 
 ### From the NAO to the Booster K1
 
@@ -66,5 +66,4 @@ From 2027 on, we focus on the K1.
 All results are listed on our [awards page](https://naoth.de/pages/awards.html).
 
 !!! gap "Missing content"
-    - What happened in 2023 and 2024. The awards page has no entries for these years.
-    - Why we chose the K1, and what changed for our software
+    Why we chose the K1, and what changed for our software
