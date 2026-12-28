@@ -21,11 +21,10 @@ Humboldt** which was active in the Four Legged League of the RoboCup as a
 part of the **GermanTeam** until 2008. GermanTeam won the world
 championship three times during its existence.
 
-**NaoTH** participated yearly at the RoboCup competitions since the first
-SPL competition in 2008 in Suzhou. The most recent achievements include
-3rd place in the Outdoor Competition at the RoboCup world championship
-in 2016 and 2nd place in the Mixed Team Competition as part of the team
-**DoBerMan** at the RoboCup 2017.
+**NaoTH** has competed with the NAO since the first competition of the
+Standard Platform League (SPL) in 2008 in Suzhou, where we reached 4th
+place. In 2016 we won 3rd place in the Outdoor Competition at the RoboCup
+world championship in Leipzig.
 
 In 2010 and 2011 we also competed in the 3D Simulation league with the
 same code as used for the SPL. In the 3D Simulation, we won the German
@@ -45,8 +44,25 @@ achieved 2nd place in both years. In 2017 **NaoTH** won the 2nd place in
 the challenger shield and in 2018 reached the quarterfinals in the
 champions cup of the main competition.
 
-In 2019 we won the SPL Technical Challenge, and together with B-Human we won the Mixed Team Competition.
+In 2019 in Sydney we won the Technical Challenges of the SPL, with 1st places in the Open Research Challenge and the Directional
+Whistle Challenge. For the Open Research Challenge we presented a way to relax the joints so that they don't overheat. We also won the
+Mixed Team Competition, as the team **B&B** together with **B-Human** from Bremen.
+
+The pandemic then interrupted the competitions. There was no RoboCup in 2020, and in 2021 it took place remotely with three challenges.
+We won 3rd place in the Obstacle Avoidance Challenge and reached 8th place overall. In 2022 we took a break to recover.
+
+In 2025 we reached the quarterfinals and 6th place overall.
+
+### From the NAO to the Booster K1
+
+In 2026 we switched to a new robot, the **Booster K1**. It was a year with both robots: we still competed with our NAOs as well. At the
+RoboCup world championship in Incheon, South Korea, we played in the Small and the Middle Division of the Humanoid Soccer League and won
+3rd place in the Small Division. Our team member Anastasia Prisacaru received the Best Referee Award.
+
+From 2027 on, we focus on the K1.
+
+All results are listed on our [awards page](https://naoth.de/pages/awards.html).
 
 !!! gap "Missing content"
-    - Results since 2019
-    - The move from the NAO to the Booster K1
+    - What happened in 2023 and 2024. The awards page has no entries for these years.
+    - Why we chose the K1, and what changed for our software
