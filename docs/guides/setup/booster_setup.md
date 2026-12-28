@@ -13,11 +13,11 @@ The examples use the robot with the address `10.0.4.41`. Replace it with the add
 1. Clone the [linuxtoolchain](https://scm.cms.hu-berlin.de/berlinunited/tools/linuxtoolchain) and switch to the branch
    `booster_2027`.
 2. Run `./setup.sh`. If you only build for the K1, it is enough to install `premake5` when the script asks.
-3. Copy the generated `projectconfig.user.lua` to `NaoTHSoccer/Make`. It contains the path to your toolchain:
+   Answer `y` when it asks to extend `~/.profile` and `~/.bashrc`.
+3. Open a new terminal, so that `naoth-2020` finds the toolchain.
 
-    ```lua
-    NAOTH_TOOLCHAIN_BASE = "<toolchain_repo>"
-    ```
+??? tip "Without changing `~/.profile` and `~/.bashrc`"
+    Copy the generated `projectconfig.user.lua` to `NaoTHSoccer/Make`. It contains the path to your toolchain.
 
 ## 2. Build
 
