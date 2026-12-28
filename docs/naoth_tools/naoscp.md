@@ -5,6 +5,7 @@ described in the [team report](../teamreport/debugging.md#naoscp).
 
 !!! note "Only for the NAO"
     For the Booster K1, see [Set up and deploy to the K1](../guides/setup/booster_setup.md).
+    The branch `booster_2027` no longer builds the program for the NAO, so build it in the branch `develop`.
 
 ## Start NaoSCP
 

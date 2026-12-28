@@ -141,6 +141,10 @@ This builds the simulators.
 
 ### For the NAO
 
+!!! note "Not in `booster_2027`"
+    The branch `booster_2027` can only be built for the K1 and the simulators. For the NAO, use the branch `develop` of `naoth-2020`
+    and the branch `master` of the toolchain.
+
 There are two versions, depending on the operating system of the robot. On Windows, run the commands in Cygwin.
 
 === "Softbank image"
@@ -194,7 +198,7 @@ cd <naoth-2020>/NaoTHSoccer
 rm -r build
 
 cd Make
-bear -- ./compileGame.sh -j 12
+bear -- ./compileGame.sh -j 12   # for the K1: ./compileBooster.sh -j 12
 mv compile_commands.json <naoth-2020>
 ```
 
