@@ -64,6 +64,3 @@ competed in both divisions, and our team member Anastasia Prisacaru received the
 From 2027 on, we focus on the K1.
 
 All results are listed on our [awards page](https://naoth.de/pages/awards.html).
-
-!!! gap "Missing content"
-    Why we chose the K1, and what changed for our software
