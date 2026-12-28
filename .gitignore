@@ -1,12 +1,14 @@
 # ignore python and IDE stuff
 .idea/*
 venv/*
+.venv/
 .vscode/*
 .direnv
 .envrc
 
 # ignore build dir
 site/
+.cache/
 
 # ignore latex intermediate stuff
 docs/img-src/*.aux

@@ -3,28 +3,24 @@ berlinunited.github.io
 Code is mirrored from an internal repo
 
 
-This was tested with python 3.10
+The site is built with [Zensical](https://zensical.org/) and configured in `zensical.toml`.
 
-Create a virtual environment
+Install [uv](https://docs.astral.sh/uv/), then the dependencies
 ```bash
-python3 -m venv venv
-```
-
-First install the pip dependencies
-```bash
-python -m pip install -r requirements.txt
+uv sync
 ```
 
 ## Local Development
 To run the website locally run
 ```bash
-mkdocs serve
+uv run zensical serve
 ```
 
 ## Deployment
-To deploy the website to github pages run
+The GitLab CI deploys every push to the default branch. To deploy the website to github pages by hand run
 ```bash
-mkdocs gh-deploy
+uv run zensical build --clean
+uv run ghp-import --no-jekyll --push site
 ```
 
 This will modify the branch `gh-pages` and push it, which in turn we trigger github to show the new website. Sometimes
@@ -41,5 +37,5 @@ Host github.com
 ---
 ## Notes
 - Example for building own plugins: https://docs.abinit.org/theory/noncollinear/ This could be used to add bibtex support
-- Used theme: https://squidfunk.github.io/mkdocs-material/
-- Docs for mkdocs: https://www.mkdocs.org/
+- Docs for Zensical: https://zensical.org/docs/
+- Supported MkDocs plugins: https://zensical.org/docs/compatibility/mkdocs/plugins/ (plugins that are not listed there are ignored without a warning)

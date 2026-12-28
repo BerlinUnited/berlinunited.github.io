@@ -3,13 +3,16 @@ stages:
 
 publish_docs:
   stage: deploy 
-  image: python:3.12
+  image: python:3.11
   rules:
     - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
   script:
-    - python -m pip install -r requirements.txt
+    - python -m pip install uv
+    - uv sync --frozen
     - git config --global user.name "GitLab CI"
     - git config --global user.email "ci@example.com"
     - git remote set-url origin https://$DEPLOY_USER:$DEPLOY_TOKEN@scm.cms.hu-berlin.de/berlinunited/berlin-united-docs.git
     - git fetch origin gh-pages:gh-pages || true
-    - mkdocs gh-deploy
+    - uv run --frozen zensical build --clean
+    # docs/CNAME is part of the site, --no-jekyll makes GitHub Pages serve the files as they are
+    - uv run --frozen ghp-import --no-jekyll --push --message "Deployed $CI_COMMIT_SHORT_SHA with Zensical" site
