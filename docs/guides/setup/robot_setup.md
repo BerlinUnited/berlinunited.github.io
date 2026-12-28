@@ -18,7 +18,10 @@ For the Booster K1, see [Set up and deploy to the K1](booster_setup.md).
 
 4. Plug in the stick and press the chest button until its LED blinks blue. Flashing takes a few minutes.
 5. Set the robot upright on an even floor. If this is the first time, it stands up and calibrates its joints.
-6. Copy our libraries to the robot with [NaoSCP](../../naoth_tools/naoscp.md#initialize-a-robot).
+
+!!! warning "Our code no longer supports the NAO V5"
+    The scripts that prepared it for our code were removed in April 2026. NaoSCP can only
+    [initialize a NAO V6](../../naoth_tools/naoscp.md#initialize-a-robot).
 
 ## NAO V6
 
@@ -33,7 +36,6 @@ the network or [with a USB stick](../../naoth_tools/naoscp.md#write-to-stick). T
 
 !!! gap "Missing content"
     - How to use the network stick, which connects a robot to a WiFi
-    - What to do on the robot with the deploy stick
 
 ## Calibrate the joints
 
