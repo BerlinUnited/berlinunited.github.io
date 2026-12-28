@@ -55,9 +55,11 @@ In 2025 we reached the quarterfinals and 6th place overall.
 
 ### From the NAO to the Booster K1
 
-In 2026 we switched to a new robot, the **Booster K1**. It was a year with both robots: we still competed with our NAOs as well. At the
-RoboCup world championship in Incheon, South Korea, we played in the Small and the Middle Division of the Humanoid Soccer League and won
-3rd place in the Small Division. Our team member Anastasia Prisacaru received the Best Referee Award.
+In 2026 we switched to a new robot, the **Booster K1**. It was a year with both robots: in the Humanoid Soccer League, the K1 played in
+the Middle Division and our NAOs in the Small Division.
+
+At the German Open, we won 3rd place in the Small Division with the NAOs. At the RoboCup world championship in Incheon, South Korea, we
+competed in both divisions, and our team member Anastasia Prisacaru received the Best Referee Award.
 
 From 2027 on, we focus on the K1.
 
