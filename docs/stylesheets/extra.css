@@ -23,6 +23,11 @@
   --md-typeset-a-color: #7cc4e6;
 }
 
+/* Wider than the theme's 61rem. The sidebars keep their width, so the text gets all of it. */
+.md-grid {
+  max-width: 70rem;
+}
+
 /* Figures: diagrams are drawn for a white page, so keep one behind them in dark mode */
 .md-typeset figure {
   width: 100%;
