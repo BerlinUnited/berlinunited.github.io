@@ -1,7 +1,7 @@
 [project]
 name = "berlin-united-docs"
 version = "0.1.0"
-description = "Add your description here"
+description = "Docs for Berlin United Code"
 readme = "README.md"
 authors = [
     { name = "Stella Alice Schlotter", email = "stella.a.schlotter@gmail.com" }

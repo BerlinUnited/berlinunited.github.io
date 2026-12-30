@@ -1,5 +1,7 @@
 # Add a kick to the walk
 
+> This needs to be updated for the Booster and its RL Kick policy
+
 The robot can kick while it is walking. The path of the foot during such a kick is defined by a *kick step type*. This page shows how to
 add a new one.
 
