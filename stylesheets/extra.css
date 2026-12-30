@@ -1,7 +1,134 @@
-.md-sidebar--secondary{
-  visibility: hidden !important;
-  width: 0;
+/* Team colors, taken from the logo */
+:root {
+  --bu-blue: #0e4a67;
+  --bu-blue-dark: #0a3448;
+  --bu-gap: #b45f06;
+  --bu-icon-gap: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75zM20.7 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75z"/></svg>');
 }
-.md-grid {
-    max-width: 75rem;
+
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: var(--bu-blue);
+  --md-primary-fg-color--light: #2f7396;
+  --md-primary-fg-color--dark: var(--bu-blue-dark);
+  --md-accent-fg-color: #1583b5;
+  --md-typeset-a-color: #0f6a94;
+}
+
+[data-md-color-scheme="slate"] {
+  --bu-gap: #f0a04b;
+  --md-primary-fg-color: #7cc4e6;
+  --md-primary-fg-color--light: #a5d8f0;
+  --md-primary-fg-color--dark: #4d9cc2;
+  --md-accent-fg-color: #a5d8f0;
+  --md-typeset-a-color: #7cc4e6;
+}
+
+/* Figures: diagrams are drawn for a white page, so keep one behind them in dark mode */
+.md-typeset figure {
+  width: 100%;
+}
+.md-typeset figure img,
+.md-typeset p > img:only-child {
+  display: block;
+  margin-inline: auto;
+  max-height: 32rem;
+  width: auto;
+  border-radius: .3rem;
+}
+[data-md-color-scheme="slate"] .md-typeset figure img,
+[data-md-color-scheme="slate"] .md-typeset p > img:only-child {
+  background: #fff;
+}
+.md-typeset figcaption {
+  max-width: 34rem;
+  font-size: .7rem;
+  font-style: normal;
+  color: var(--md-default-fg-color--light);
+}
+.md-typeset .video-container iframe {
+  height: auto !important;
+  aspect-ratio: 16 / 9;
+  border-radius: .3rem;
+}
+
+/* !!! gap "Missing content" */
+.md-typeset .admonition.gap {
+  border-color: var(--bu-gap);
+  border-width: 1px;
+  border-style: dashed;
+  background: color-mix(in srgb, var(--bu-gap) 7%, transparent);
+}
+.md-typeset .gap > .admonition-title {
+  background: transparent;
+}
+.md-typeset .gap > .admonition-title::before {
+  background-color: var(--bu-gap);
+  -webkit-mask-image: var(--bu-icon-gap);
+  mask-image: var(--bu-icon-gap);
+}
+
+/* status: incomplete */
+.md-status--incomplete::after {
+  background-color: var(--bu-gap);
+  -webkit-mask-image: var(--bu-icon-gap);
+  mask-image: var(--bu-icon-gap);
+}
+
+/* Home page */
+.bu-hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 23rem;
+  margin-bottom: 2rem;
+  border-radius: .6rem;
+  overflow: hidden;
+  background: var(--bu-blue-dark);
+}
+.md-typeset .bu-hero p > img:only-child {
+  position: absolute;
+  max-height: none;
+  border-radius: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+}
+.bu-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(6 32 45 / .94) 0%, rgb(6 32 45 / .72) 30%, transparent 62%);
+}
+.bu-hero__text {
+  position: relative;
+  z-index: 1;
+  padding: 1.6rem 1.8rem;
+  color: #fff;
+}
+.md-typeset .bu-hero h1 {
+  margin: 0 0 .3rem;
+  color: #fff;
+  font-weight: 700;
+}
+.md-typeset .bu-hero p {
+  max-width: 32rem;
+  margin: 0;
+}
+.md-typeset .bu-hero .headerlink {
+  display: none;
+}
+@media (min-width: 45rem) {
+  .md-typeset .bu-hero ~ .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 44rem) {
+  .bu-hero {
+    min-height: 19rem;
+  }
+  .bu-hero__text {
+    padding: 1rem;
+  }
 }

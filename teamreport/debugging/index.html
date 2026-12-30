@@ -1,4 +1,6 @@
 
+
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
@@ -8,15 +10,22 @@
       
       
       
+        <link rel="canonical" href="https://docs.berlinunited.org/teamreport/debugging/">
       
-        <link rel="prev" href="../architecture_intro/">
       
       
-        <link rel="next" href="../vision/">
+      
+        <link rel="prev" href="../motion/">
+      
+      
+        <link rel="next" href="../bibliography/">
+      
+      
+        
       
       
       <link rel="icon" href="../../img/favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.23">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
@@ -24,10 +33,16 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.84d31ad4.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.537d608f.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
       
       
 
@@ -41,18 +56,17 @@
         
         
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
-        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
       
     
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
 
-    
     
     
   </head>
@@ -65,19 +79,16 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
-    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
     <div data-md-component="skip">
-      
-        
-        <a href="#debugging-and-tools" class="md-skip">
-          Skip to content
-        </a>
-      
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
     </div>
     <div data-md-component="announce">
       
@@ -92,12 +103,13 @@
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../.." title="Berlin United - Documentation" class="md-header__button md-logo" aria-label="Berlin United - Documentation" data-md-component="logo">
       
-  <img src="../../img/favicon.ico" alt="logo">
+  <img src="../../img/favicon.ico" alt="Berlin United - Documentation">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
       
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -122,20 +134,20 @@
     
     
     
-    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
     
       <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 6H7c-3.31 0-6 2.69-6 6s2.69 6 6 6h10c3.31 0 6-2.69 6-6s-2.69-6-6-6m0 10H7c-2.21 0-4-1.79-4-4s1.79-4 4-4h10c2.21 0 4 1.79 4 4s-1.79 4-4 4M7 9c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
       </label>
     
   
     
     
     
-    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="blue"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
     
       <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h10a5 5 0 0 0 5-5 5 5 0 0 0-5-5m0 8a3 3 0 0 1-3-3 3 3 0 0 1 3-3 3 3 0 0 1 3 3 3 3 0 0 1-3 3"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
       </label>
     
   
@@ -147,7 +159,23 @@
     
     
     
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
     
+    <div class="md-header__source">
+      
+    </div>
   </nav>
   
     
@@ -165,10 +193,7 @@
       <a href="../.." class="md-tabs__link">
         
   
-  
-    
-  
-  Welcome to Berlin United
+  Home
 
       </a>
     </li>
@@ -179,81 +204,153 @@
   
   
   
-    
-  
   
     
-    
-      <li class="md-tabs__item md-tabs__item--active">
-        <a href="../" class="md-tabs__link">
-          
-  
-  
-  Teamreport
-
-        </a>
-      </li>
-    
-  
-
       
-        
-  
-  
-  
-  
     
-    
-      <li class="md-tabs__item">
-        <a href="../../naoth_tools/rc/" class="md-tabs__link">
-          
-  
-  
-  Tooling
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../visual-analytics/vat_setup/" class="md-tabs__link">
-          
-  
-  
-  Visual Analytics
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
     
     
       <li class="md-tabs__item">
         <a href="../../guides/onboarding/" class="md-tabs__link">
           
   
-  
-  Guides
+  Getting started
 
         </a>
       </li>
     
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../guides/robot_handling/" class="md-tabs__link">
+          
+  
+  Robots
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+    
+    
+    
+      
+  
+  
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../guides/logging/" class="md-tabs__link">
+          
+  
+  Development
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+    
+    
+    
+      
+  
+  
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../naoth_tools/rc/" class="md-tabs__link">
+          
+  
+  Tools
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  Team report
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../contributing/" class="md-tabs__link">
+        
+  
+  Contributing
+
+      </a>
+    </li>
   
 
       
@@ -287,7 +384,7 @@
   <label class="md-nav__title" for="__drawer">
     <a href="../.." title="Berlin United - Documentation" class="md-nav__button md-logo" aria-label="Berlin United - Documentation" data-md-component="logo">
       
-  <img src="../../img/favicon.ico" alt="logo">
+  <img src="../../img/favicon.ico" alt="Berlin United - Documentation">
 
     </a>
     Berlin United - Documentation
@@ -307,9 +404,13 @@
   
   
   <span class="md-ellipsis">
-    Welcome to Berlin United
+    
+  
+  Home
+
     
   </span>
+  
   
 
       </a>
@@ -321,533 +422,251 @@
       
   
   
-    
   
   
-  
     
     
     
     
       
-        
-        
       
+        
       
     
     
-    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
         
           
-          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
-    Teamreport
+    
+  
+  Getting started
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_2">
-            <span class="md-nav__icon md-icon"></span>
-            Teamreport
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Getting started
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../" class="md-nav__link">
+      <a href="../../guides/onboarding/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Welcome
+    
+  
+  Join the team
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../introduction/" class="md-nav__link">
+      <a href="../../guides/setup/naoth_code_setup/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Introduction
+    
+  
+  Set up your computer
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../architecture_intro/" class="md-nav__link">
+      <a href="../../guides/setup/nao_config/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Architecture
+    
+  
+  Configuration files
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
+  
+  
   
   
     
-  
-  
-  
-    <li class="md-nav__item md-nav__item--active">
-      
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+    
+    
+    
       
       
         
       
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
       
-        <label class="md-nav__link md-nav__link--active" for="__toc">
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" >
+        
           
-  
-  
-  <span class="md-ellipsis">
-    Debugging and Tools
-    
-  </span>
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <a href="./" class="md-nav__link md-nav__link--active">
-        
-  
-  
-  <span class="md-ellipsis">
-    Debugging and Tools
-    
-  </span>
-  
-
-      </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#concepts" class="md-nav__link">
-    <span class="md-ellipsis">
-      Concepts
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#robotcontrol" class="md-nav__link">
-    <span class="md-ellipsis">
-      RobotControl
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="RobotControl">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#behavior-viewer" class="md-nav__link">
-    <span class="md-ellipsis">
-      Behavior Viewer
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#debug-requests" class="md-nav__link">
-    <span class="md-ellipsis">
-      Debug Requests
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#field-viewer" class="md-nav__link">
-    <span class="md-ellipsis">
-      Field Viewer
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#image-viewer" class="md-nav__link">
-    <span class="md-ellipsis">
-      Image Viewer
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#logfile-recorder" class="md-nav__link">
-    <span class="md-ellipsis">
-      Logfile Recorder
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#modify" class="md-nav__link">
-    <span class="md-ellipsis">
-      Modify
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#module-configuration-viewer" class="md-nav__link">
-    <span class="md-ellipsis">
-      Module Configuration Viewer
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#parameter-panel" class="md-nav__link">
-    <span class="md-ellipsis">
-      Parameter Panel
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#plot-2d" class="md-nav__link">
-    <span class="md-ellipsis">
-      Plot 2D
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#representation-inspector" class="md-nav__link">
-    <span class="md-ellipsis">
-      Representation Inspector
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#stopwatch-viewer" class="md-nav__link">
-    <span class="md-ellipsis">
-      Stopwatch Viewer
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#team-communication-viewer" class="md-nav__link">
-    <span class="md-ellipsis">
-      Team Communication Viewer
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#team-communication-logviewer" class="md-nav__link">
-    <span class="md-ellipsis">
-      Team Communication Logviewer
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#simspark" class="md-nav__link">
-    <span class="md-ellipsis">
-      Simspark
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#external-tools" class="md-nav__link">
-    <span class="md-ellipsis">
-      External Tools
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#robot-setup-and-deployment" class="md-nav__link">
-    <span class="md-ellipsis">
-      Robot Setup and Deployment
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Robot Setup and Deployment">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#deployment-procedure" class="md-nav__link">
-    <span class="md-ellipsis">
-      Deployment Procedure
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#naoscp" class="md-nav__link">
-    <span class="md-ellipsis">
-      NaoSCP
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#usb-flash-drive" class="md-nav__link">
-    <span class="md-ellipsis">
-      USB flash drive
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#logging" class="md-nav__link">
-    <span class="md-ellipsis">
-      Logging
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Logging">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#logfile-format" class="md-nav__link">
-    <span class="md-ellipsis">
-      Logfile Format
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#simulation" class="md-nav__link">
-    <span class="md-ellipsis">
-      Simulation
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
-      
-    </li>
-  
-
-              
+          <label class="md-nav__link" for="__nav_2_4" id="__nav_2_4_label" tabindex="0">
             
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How we work
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  How we work
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../vision/" class="md-nav__link">
+      <a href="../../guides/coding_guidelines/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Visual Perception
+    
+  
+  Coding guidelines
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../modeling/" class="md-nav__link">
+      <a href="../../guides/git-hooks/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Modeling
+    
+  
+  Git hooks
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
-              
                 
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../motion/" class="md-nav__link">
+              
+            </ul>
+          </nav>
         
-  
-  
-  <span class="md-ellipsis">
-    Motion Control
-    
-  </span>
-  
-
-      </a>
+      
     </li>
   
 
-              
-            
-              
                 
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../behavior/" class="md-nav__link">
+              
+            </ul>
+          </nav>
         
-  
-  
-  <span class="md-ellipsis">
-    Behavior
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../bibliography/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Bibliography
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
       
     </li>
   
@@ -864,6 +683,8 @@
     
     
       
+      
+        
       
     
     
@@ -879,230 +700,330 @@
   
   
   <span class="md-ellipsis">
-    Tooling
+    
+  
+  Robots
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3">
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Robots
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/robot_handling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Handle a robot
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--incomplete" title="This page is incomplete">
+    </span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Booster K1
+
+    
+  </span>
+  
+  
+
             <span class="md-nav__icon md-icon"></span>
-            Tooling
           </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Booster K1
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../naoth_tools/rc/" class="md-nav__link">
+      <a href="../../guides/setup/booster_setup/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    RobotControl
+    
+  
+  Set up and deploy to the K1
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../naoth_tools/naoscp/" class="md-nav__link">
+      <a href="../../guides/robots/Booster_K1_Hardware_Information/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    NaoSCP
+    
+  
+  K1 hardware
+
     
   </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--incomplete" title="This page is incomplete">
+    </span>
+  
+
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../naoth_tools/xabsleditor/" class="md-nav__link">
+      <a href="../../guides/reinforcement_learning/getting_started/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Xabsleditor
+    
+  
+  Train the K1 to walk
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
+                
               
-            
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
               
                 
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  NAO
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  NAO
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../naoth_tools/simspark/" class="md-nav__link">
+      <a href="../../guides/setup/robot_setup/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Simspark
+    
+  
+  Set up and deploy to the NAO
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../naoth_tools/webots/" class="md-nav__link">
+      <a href="../../guides/robots/known-robot-issues/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Webots
+    
+  
+  Known issues with the NAO
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
-              
                 
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../naoth_tools/gitlab-ci/" class="md-nav__link">
+              
+            </ul>
+          </nav>
         
-  
-  
-  <span class="md-ellipsis">
-    Gitlab CI
-    
-  </span>
-  
-
-      </a>
+      
     </li>
   
 
-              
-            
-              
                 
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../naoth_tools/lab-trackingsystem/" class="md-nav__link">
+              
+            </ul>
+          </nav>
         
-  
-  
-  <span class="md-ellipsis">
-    NaoTH Tracking System
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../robocup_tools/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    RoboCup Project
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../robocup_tools/game_recording/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Game Recording
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
       
     </li>
   
@@ -1119,6 +1040,8 @@
     
     
       
+      
+        
       
     
     
@@ -1134,92 +1057,645 @@
   
   
   <span class="md-ellipsis">
-    Visual Analytics
+    
+  
+  Development
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4">
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Development
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_1" id="__nav_4_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Logs
+
+    
+  </span>
+  
+  
+
             <span class="md-nav__icon md-icon"></span>
-            Visual Analytics
           </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_1">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Logs
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../visual-analytics/vat_setup/" class="md-nav__link">
+      <a href="../../guides/logging/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Developer Setup
+    
+  
+  How robots record logs
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../visual-analytics/logcrawler/" class="md-nav__link">
+      <a href="../../guides/working-with-logfiles/working-with-logfiles/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Logcrawler
+    
+  
+  Work with logs
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
+                
               
-            
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
               
                 
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Behavior
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Behavior
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../visual-analytics/logstructure/" class="md-nav__link">
+      <a href="../../guides/calibration/action_selection/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Log Structure
+    
+  
+  Tune the action selection
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
+                
               
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/obstacle_detection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Obstacles and path planning
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--incomplete" title="This page is incomplete">
+    </span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
             
-          </ul>
-        </nav>
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Motion
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Motion
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/keyframe_motions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Keyframe motions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/adding_kick_types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Add a kick to the walk
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Audio
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Audio
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/working-with-sound/working-with-sound/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sound
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Deep learning
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Deep learning
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/deeplearning/data_prep/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Prepare training data
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/deeplearning/training/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Train a model
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/deeplearning/deep_learning_deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Run a model on the NAO
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/other_teams/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Use code from other teams
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--incomplete" title="This page is incomplete">
+    </span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -1236,6 +1712,8 @@
     
     
       
+      
+        
       
     
     
@@ -1251,46 +1729,31 @@
   
   
   <span class="md-ellipsis">
-    Guides
+    
+  
+  Tools
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5">
-            <span class="md-nav__icon md-icon"></span>
-            Guides
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/onboarding/" class="md-nav__link">
         
-  
-  
-  <span class="md-ellipsis">
-    Joining the team
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
               
-            
+  
+  Tools
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1300,6 +1763,149 @@
     
     
       
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_1" id="__nav_5_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Robot tools
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_1">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Robot tools
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../naoth_tools/rc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  RobotControl
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../naoth_tools/xabsleditor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  XabslEditor
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../naoth_tools/naoscp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  NaoSCP
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
       
     
     
@@ -1315,100 +1921,102 @@
   
   
   <span class="md-ellipsis">
-    Setup
+    
+  
+  Simulators
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_2">
-            <span class="md-nav__icon md-icon"></span>
-            Setup
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Simulators
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../guides/setup/naoth_code_setup/" class="md-nav__link">
+      <a href="../../naoth_tools/simspark/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    NaoTH Development Setup
+    
+  
+  SimSpark
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../guides/setup/robot_setup/" class="md-nav__link">
+      <a href="../../naoth_tools/webots/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    NAO setup and deployment
+    
+  
+  Webots
+
     
   </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--incomplete" title="This page is incomplete">
+    </span>
+  
+
   
 
       </a>
     </li>
   
 
-              
-            
-              
                 
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/setup/nao_config/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Configuration Files
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1418,6 +2026,8 @@
     
     
       
+      
+        
       
     
     
@@ -1433,100 +2043,137 @@
   
   
   <span class="md-ellipsis">
-    Working With Robots
+    
+  
+  Recording
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_3">
-            <span class="md-nav__icon md-icon"></span>
-            Working With Robots
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Recording
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../guides/robot_handling/" class="md-nav__link">
+      <a href="../../robocup_tools/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Handling the Robot
+    
+  
+  Recording games
+
     
   </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--incomplete" title="This page is incomplete">
+    </span>
+  
+
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../guides/robots/known-robot-issues/" class="md-nav__link">
+      <a href="../../robocup_tools/game_recording/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Known Issues with Robots
+    
+  
+  Record a game on video
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../guides/reinforcement_learning/getting_started/" class="md-nav__link">
+      <a href="../../naoth_tools/lab-trackingsystem/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    RL for Booster Walking
+    
+  
+  Tracking system in the lab
+
     
   </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--incomplete" title="This page is incomplete">
+    </span>
+  
+
   
 
       </a>
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1536,6 +2183,8 @@
     
     
       
+      
+        
       
     
     
@@ -1551,193 +2200,148 @@
   
   
   <span class="md-ellipsis">
-    Calibrating Parameters
+    
+  
+  Servers and CI
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_4">
-            <span class="md-nav__icon md-icon"></span>
-            Calibrating Parameters
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Servers and CI
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../guides/calibration/action_selection/" class="md-nav__link">
+      <a href="../../naoth_tools/gitlab-ci/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Action Selection
+    
+  
+  GitLab CI
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../naoth_tools/k8s/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Kubernetes cluster
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--incomplete" title="This page is incomplete">
+    </span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../naoth_tools/nvidia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  NVIDIA driver on the lab servers
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--incomplete" title="This page is incomplete">
+    </span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
-              
                 
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/working-with-logfiles/working-with-logfiles/" class="md-nav__link">
+              
+            </ul>
+          </nav>
         
-  
-  
-  <span class="md-ellipsis">
-    Working with logfiles
-    
-  </span>
-  
-
-      </a>
+      
     </li>
   
 
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/working-with-sound/working-with-sound/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Sound
     
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
+      
+      
   
   
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/logging/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Logging
     
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/obstacle_detection/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Obstacle Detection and Pathplanning
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/keyframe_motions/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Keyframe Motions
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/other_teams/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Setup code from other teams
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
   
   
   
@@ -1746,211 +2350,651 @@
     
     
       
+        
+        
+      
+      
+        
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_11" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
         
           
-          <label class="md-nav__link" for="__nav_5_11" id="__nav_5_11_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
             
   
   
   <span class="md-ellipsis">
-    Code Conventions
+    
+  
+  Team report
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_11_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_11">
-            <span class="md-nav__icon md-icon"></span>
-            Code Conventions
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Team report
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../guides/coding_guidelines/" class="md-nav__link">
+      <a href="../" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Coding Guidelines
+    
+  
+  Team report
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../guides/git-hooks/" class="md-nav__link">
+      <a href="../introduction/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Git-Hooks
+    
+  
+  The team
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
-      
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture_intro/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Architecture
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
+    <li class="md-nav__item">
+      <a href="../vision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
     
+  
+  Visual Perception
+
     
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modeling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
     
+  
+  Modeling
+
     
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../behavior/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Behavior
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../motion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Motion Control
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
       
       
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
+      
       
         
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_12" >
-        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
           
-          <label class="md-nav__link" for="__nav_5_12" id="__nav_5_12_label" tabindex="0">
-            
   
   
   <span class="md-ellipsis">
-    Deep Learning
+    
+  
+  Debugging and Tools
+
     
   </span>
+  
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_12_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_12">
-            <span class="md-nav__icon md-icon"></span>
-            Deep Learning
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/deeplearning/training/" class="md-nav__link">
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
         
   
   
   <span class="md-ellipsis">
-    Training Deep Learning Models
+    
+  
+  Debugging and Tools
+
     
   </span>
+  
   
 
       </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/deeplearning/data_prep/" class="md-nav__link">
+      
         
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
-  <span class="md-ellipsis">
-    Data Prep for Deep Learning
+  
     
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#concepts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Concepts
+      </span>
+    </span>
+  </a>
   
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#robotcontrol" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        RobotControl
+      </span>
+    </span>
+  </a>
   
-    <li class="md-nav__item">
-      <a href="../../guides/deeplearning/deep_learning_deployment/" class="md-nav__link">
+    <nav class="md-nav" aria-label="RobotControl">
+      <ul class="md-nav__list">
         
+          <li class="md-nav__item">
+  <a href="#behavior-viewer" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Behavior Viewer
+      </span>
+    </span>
+  </a>
   
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#debug-requests" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Debug Requests
+      </span>
+    </span>
+  </a>
   
-  <span class="md-ellipsis">
-    How to deploy Tensorflow Models on the Nao
-    
-  </span>
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#field-viewer" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Field Viewer
+      </span>
+    </span>
+  </a>
   
-
-      </a>
-    </li>
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#image-viewer" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Image Viewer
+      </span>
+    </span>
+  </a>
   
-
-              
-            
-          </ul>
-        </nav>
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#logfile-recorder" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Logfile Recorder
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modify" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Modify
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#module-configuration-viewer" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Module Configuration Viewer
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parameter-panel" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Parameter Panel
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#plot-2d" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Plot 2D
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#representation-inspector" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Representation Inspector
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stopwatch-viewer" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Stopwatch Viewer
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#team-communication-viewer" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Team Communication Viewer
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#team-communication-logviewer" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Team Communication Logviewer
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#simspark" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Simspark
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#external-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        External Tools
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#robot-setup-and-deployment" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Robot Setup and Deployment
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Robot Setup and Deployment">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#deployment-procedure" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Deployment Procedure
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#naoscp" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        NaoSCP
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#usb-flash-drive" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        USB flash drive
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#logging" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Logging
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Logging">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#logfile-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Logfile Format
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#simulation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Simulation
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bibliography/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Bibliography
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
       
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Contributing
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -1965,10 +3009,24 @@
               
               <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
                 <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
                   <div class="md-sidebar__inner">
                     
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -1977,14 +3035,16 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
   <a href="#concepts" class="md-nav__link">
     <span class="md-ellipsis">
-      Concepts
+      <span class="md-typeset">
+        Concepts
+      </span>
     </span>
   </a>
   
@@ -1993,7 +3053,9 @@
         <li class="md-nav__item">
   <a href="#robotcontrol" class="md-nav__link">
     <span class="md-ellipsis">
-      RobotControl
+      <span class="md-typeset">
+        RobotControl
+      </span>
     </span>
   </a>
   
@@ -2003,7 +3065,9 @@
           <li class="md-nav__item">
   <a href="#behavior-viewer" class="md-nav__link">
     <span class="md-ellipsis">
-      Behavior Viewer
+      <span class="md-typeset">
+        Behavior Viewer
+      </span>
     </span>
   </a>
   
@@ -2012,7 +3076,9 @@
           <li class="md-nav__item">
   <a href="#debug-requests" class="md-nav__link">
     <span class="md-ellipsis">
-      Debug Requests
+      <span class="md-typeset">
+        Debug Requests
+      </span>
     </span>
   </a>
   
@@ -2021,7 +3087,9 @@
           <li class="md-nav__item">
   <a href="#field-viewer" class="md-nav__link">
     <span class="md-ellipsis">
-      Field Viewer
+      <span class="md-typeset">
+        Field Viewer
+      </span>
     </span>
   </a>
   
@@ -2030,7 +3098,9 @@
           <li class="md-nav__item">
   <a href="#image-viewer" class="md-nav__link">
     <span class="md-ellipsis">
-      Image Viewer
+      <span class="md-typeset">
+        Image Viewer
+      </span>
     </span>
   </a>
   
@@ -2039,7 +3109,9 @@
           <li class="md-nav__item">
   <a href="#logfile-recorder" class="md-nav__link">
     <span class="md-ellipsis">
-      Logfile Recorder
+      <span class="md-typeset">
+        Logfile Recorder
+      </span>
     </span>
   </a>
   
@@ -2048,7 +3120,9 @@
           <li class="md-nav__item">
   <a href="#modify" class="md-nav__link">
     <span class="md-ellipsis">
-      Modify
+      <span class="md-typeset">
+        Modify
+      </span>
     </span>
   </a>
   
@@ -2057,7 +3131,9 @@
           <li class="md-nav__item">
   <a href="#module-configuration-viewer" class="md-nav__link">
     <span class="md-ellipsis">
-      Module Configuration Viewer
+      <span class="md-typeset">
+        Module Configuration Viewer
+      </span>
     </span>
   </a>
   
@@ -2066,7 +3142,9 @@
           <li class="md-nav__item">
   <a href="#parameter-panel" class="md-nav__link">
     <span class="md-ellipsis">
-      Parameter Panel
+      <span class="md-typeset">
+        Parameter Panel
+      </span>
     </span>
   </a>
   
@@ -2075,7 +3153,9 @@
           <li class="md-nav__item">
   <a href="#plot-2d" class="md-nav__link">
     <span class="md-ellipsis">
-      Plot 2D
+      <span class="md-typeset">
+        Plot 2D
+      </span>
     </span>
   </a>
   
@@ -2084,7 +3164,9 @@
           <li class="md-nav__item">
   <a href="#representation-inspector" class="md-nav__link">
     <span class="md-ellipsis">
-      Representation Inspector
+      <span class="md-typeset">
+        Representation Inspector
+      </span>
     </span>
   </a>
   
@@ -2093,7 +3175,9 @@
           <li class="md-nav__item">
   <a href="#stopwatch-viewer" class="md-nav__link">
     <span class="md-ellipsis">
-      Stopwatch Viewer
+      <span class="md-typeset">
+        Stopwatch Viewer
+      </span>
     </span>
   </a>
   
@@ -2102,7 +3186,9 @@
           <li class="md-nav__item">
   <a href="#team-communication-viewer" class="md-nav__link">
     <span class="md-ellipsis">
-      Team Communication Viewer
+      <span class="md-typeset">
+        Team Communication Viewer
+      </span>
     </span>
   </a>
   
@@ -2111,7 +3197,9 @@
           <li class="md-nav__item">
   <a href="#team-communication-logviewer" class="md-nav__link">
     <span class="md-ellipsis">
-      Team Communication Logviewer
+      <span class="md-typeset">
+        Team Communication Logviewer
+      </span>
     </span>
   </a>
   
@@ -2120,7 +3208,9 @@
           <li class="md-nav__item">
   <a href="#simspark" class="md-nav__link">
     <span class="md-ellipsis">
-      Simspark
+      <span class="md-typeset">
+        Simspark
+      </span>
     </span>
   </a>
   
@@ -2129,7 +3219,9 @@
           <li class="md-nav__item">
   <a href="#external-tools" class="md-nav__link">
     <span class="md-ellipsis">
-      External Tools
+      <span class="md-typeset">
+        External Tools
+      </span>
     </span>
   </a>
   
@@ -2143,7 +3235,9 @@
         <li class="md-nav__item">
   <a href="#robot-setup-and-deployment" class="md-nav__link">
     <span class="md-ellipsis">
-      Robot Setup and Deployment
+      <span class="md-typeset">
+        Robot Setup and Deployment
+      </span>
     </span>
   </a>
   
@@ -2153,7 +3247,9 @@
           <li class="md-nav__item">
   <a href="#deployment-procedure" class="md-nav__link">
     <span class="md-ellipsis">
-      Deployment Procedure
+      <span class="md-typeset">
+        Deployment Procedure
+      </span>
     </span>
   </a>
   
@@ -2162,7 +3258,9 @@
           <li class="md-nav__item">
   <a href="#naoscp" class="md-nav__link">
     <span class="md-ellipsis">
-      NaoSCP
+      <span class="md-typeset">
+        NaoSCP
+      </span>
     </span>
   </a>
   
@@ -2171,7 +3269,9 @@
           <li class="md-nav__item">
   <a href="#usb-flash-drive" class="md-nav__link">
     <span class="md-ellipsis">
-      USB flash drive
+      <span class="md-typeset">
+        USB flash drive
+      </span>
     </span>
   </a>
   
@@ -2185,7 +3285,9 @@
         <li class="md-nav__item">
   <a href="#logging" class="md-nav__link">
     <span class="md-ellipsis">
-      Logging
+      <span class="md-typeset">
+        Logging
+      </span>
     </span>
   </a>
   
@@ -2195,7 +3297,9 @@
           <li class="md-nav__item">
   <a href="#logfile-format" class="md-nav__link">
     <span class="md-ellipsis">
-      Logfile Format
+      <span class="md-typeset">
+        Logfile Format
+      </span>
     </span>
   </a>
   
@@ -2209,7 +3313,9 @@
         <li class="md-nav__item">
   <a href="#simulation" class="md-nav__link">
     <span class="md-ellipsis">
-      Simulation
+      <span class="md-typeset">
+        Simulation
+      </span>
     </span>
   </a>
   
@@ -2225,26 +3331,79 @@
           
           
             <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    Team report
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
               <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
                 
                   
 
 
-
-<div><h1 id="debugging-and-tools">Debugging and Tools<a class="headerlink" href="#debugging-and-tools" title="Permanent link">¶</a></h1>
+<h1 id="debugging-and-tools">Debugging and Tools<a class="headerlink" href="#debugging-and-tools" title="Permanent link">&para;</a></h1>
 <p>In order to develop a complex software for a mobile robot, we require
-means for high-level debugging and monitoring (e. g., visualization of
+means for high-level debugging and monitoring (e. g., visualization of
 the robot's posture or its position on the field). Since we do not
 exactly know which kind of algorithms will be debugged, there are two
 aspects of high importance: accessibility at runtime and flexibility.
 The accessibility of the debug construct is realized based on our
 communication framework. Thus, they can be accessed at runtime by using
 visualization software like RobotControl, as shown in
-Figure <a href="#fig:robotcontrol">3.1</a>{reference-type="ref"
-reference="fig:robotcontrol"}.</p>
-<h2 id="concepts">Concepts<a class="headerlink" href="#concepts" title="Permanent link">¶</a></h2>
+<a href="#fig-robotcontrol2018">this figure</a>.</p>
+<h2 id="concepts">Concepts<a class="headerlink" href="#concepts" title="Permanent link">&para;</a></h2>
 <p>Some of the ideas were evolved from the
-GT-Architecture [@2007:RoboCup-TDP-GermanTeam]. The following list
+GT-Architecture (<a href="../bibliography/#ref-roefer-et-al-2007">Röfer et al. 2007</a>). The following list
 illustrates some of the debug concepts:</p>
 <p><strong>debug request:</strong> (activates/deactivates code parts),</p>
 <p><strong>modify:</strong> allows modification of a value (in particular local variables)</p>
@@ -2277,19 +3436,17 @@ variable can be changed later from RobotControl.</p>
 <p>In addition to these means for individual debugging, there are some more
 for general monitoring purposes: the whole content of the blackboard,
 the dependencies between the modules and representations, and execution
-times of each single module. The
-Figure <a href="#fig:robotcontrol">3.1</a>{reference-type="ref"
-reference="fig:robotcontrol"} illustrates visualizations of the debug
+times of each single module. <a href="#fig-robotcontrol2018">This figure</a> illustrates visualizations of the debug
 concepts. In particular a field view, 3D view, behavior tree, plot and
 the table of debug requests are shown.</p>
-<h2 id="robotcontrol">RobotControl<a class="headerlink" href="#robotcontrol" title="Permanent link">¶</a></h2>
+<h2 id="robotcontrol">RobotControl<a class="headerlink" href="#robotcontrol" title="Permanent link">&para;</a></h2>
 <p>The various debugging possibilities are organized in different dialogs.
-In this year we started to update the UI by switching to JavaFX for some
-dialogs. The following list consists of our most used RobotControl
+Some dialogs use JavaFX. The following list consists of our most used RobotControl
 Dialogs.</p>
-<figure>
-  <img src="../img/robotcontrol2018.png">
-  <figcaption>
+<figure id="fig-robotcontrol2018">
+  <img src="../../img/robotcontrol2018.png" alt="RobotControl"/>
+<br />
+<figcaption>
 The RobotControl program contains different dialogs. The 3DViewer (top
 left) is used to visualize the current state of the robot; the Value
 Plotter dialog (bottom left) plots some data; the Field Viewer dialog
@@ -2298,106 +3455,102 @@ shows the behavior tree; the Debug Request Center dialog (right) is for
 enabling/disabling debug requests.
 </figcaption>
 </figure>
-
-<h3 id="behavior-viewer">Behavior Viewer<a class="headerlink" href="#behavior-viewer" title="Permanent link">¶</a></h3>
-<figure>
-  <img src="../img/rc-dialogs/BehaviorViewer.png">
-  <figcaption>
+<h3 id="behavior-viewer">Behavior Viewer<a class="headerlink" href="#behavior-viewer" title="Permanent link">&para;</a></h3>
+<figure id="fig-behaviorviewer">
+  <img src="../../img/rc-dialogs/BehaviorViewer.png" alt="Behavior Viewer"/>
+<br />
+<figcaption>
 Shows the behavior tree for the current behavior. The compiled XABSL
 behavior needs to be sent to the robot first and then an agent can be
 selected to be executed. With 'Add Watch' you can track XABSL input and
 output symbols.
 </figcaption>
 </figure>
-
-<h3 class="unnumbered" id="debug-requests">Debug Requests<a class="headerlink" href="#debug-requests" title="Permanent link">¶</a></h3>
-<figure>
-  <img src="../img/rc-dialogs/DebugRequests.png">
-  <figcaption>
+<h3 id="debug-requests">Debug Requests<a class="headerlink" href="#debug-requests" title="Permanent link">&para;</a></h3>
+<figure id="fig-debugrequests">
+  <img src="../../img/rc-dialogs/DebugRequests.png" alt="Debug Requests"/>
+<br />
+<figcaption>
 (De-)activates the debug request code. Usually a debug request draws
 something on the field viewer or on the camera images. For further
 information about individual debug requests, have a look at the source
 code.
 </figcaption>
 </figure>
-
-<h3 id="field-viewer">Field Viewer<a class="headerlink" href="#field-viewer" title="Permanent link">¶</a></h3>
-<p><img alt="image" src="../../img/rc-dialogs/FieldViewer.png"></p>
+<h3 id="field-viewer">Field Viewer<a class="headerlink" href="#field-viewer" title="Permanent link">&para;</a></h3>
+<p><img alt="Field Viewer" src="../../img/rc-dialogs/FieldViewer.png" /></p>
 <p>There are views for different field sizes and a local view. Certain
 debug requests draw on these views. For example, you could draw the
 robots' positions on the field by activating the corresponding debug
 request.</p>
-<h3 id="image-viewer">Image Viewer<a class="headerlink" href="#image-viewer" title="Permanent link">¶</a></h3>
-<p><img alt="image" src="../../img/rc-dialogs/ImageViewer.png"></p>
+<h3 id="image-viewer">Image Viewer<a class="headerlink" href="#image-viewer" title="Permanent link">&para;</a></h3>
+<p><img alt="Image Viewer" src="../../img/rc-dialogs/ImageViewer.png" /></p>
 <p>Can show the top and bottom images. There are debug requests that draw
 on the camera images, if they are active.</p>
-<h3 id="logfile-recorder">Logfile Recorder<a class="headerlink" href="#logfile-recorder" title="Permanent link">¶</a></h3>
-<p><img alt="image" src="../../img/rc-dialogs/LogfileRecorder.png"></p>
+<h3 id="logfile-recorder">Logfile Recorder<a class="headerlink" href="#logfile-recorder" title="Permanent link">&para;</a></h3>
+<p><img alt="Logfile Recorder" src="../../img/rc-dialogs/LogfileRecorder.png" /></p>
 <p>Records a log file on a robot with manually selected representations.</p>
-<h3 id="modify">Modify<a class="headerlink" href="#modify" title="Permanent link">¶</a></h3>
-<p><img alt="image" src="../../img/rc-dialogs/Modify.png"></p>
+<h3 id="modify">Modify<a class="headerlink" href="#modify" title="Permanent link">&para;</a></h3>
+<p><img alt="Modify" src="../../img/rc-dialogs/Modify.png" /></p>
 <p>The Modify macro allows changing values of variables declared within
 this macro at runtime.</p>
-<h3 id="module-configuration-viewer">Module Configuration Viewer<a class="headerlink" href="#module-configuration-viewer" title="Permanent link">¶</a></h3>
-<p><img alt="image" src="../../img/rc-dialogs/ModuleConfigurationViewer.png"></p>
+<h3 id="module-configuration-viewer">Module Configuration Viewer<a class="headerlink" href="#module-configuration-viewer" title="Permanent link">&para;</a></h3>
+<p><img alt="Module Configuration Viewer" src="../../img/rc-dialogs/ModuleConfigurationViewer.png" /></p>
 <p>Shows which modules are currently (de-)activated. Also indicates, which
 other modules are required (left) and provided (right) by each module.</p>
-<h3 id="parameter-panel">Parameter Panel<a class="headerlink" href="#parameter-panel" title="Permanent link">¶</a></h3>
-<p><img alt="image" src="../../img/rc-dialogs/ParameterPanel.png"></p>
+<h3 id="parameter-panel">Parameter Panel<a class="headerlink" href="#parameter-panel" title="Permanent link">&para;</a></h3>
+<p><img alt="Parameter Panel" src="../../img/rc-dialogs/ParameterPanel.png" /></p>
 <p>Shows parameters defined in our configuration files. It is possible to
 change the values at runtime. The variables must be registered as
 parameters in the code.</p>
-<h3 id="plot-2d">Plot 2D<a class="headerlink" href="#plot-2d" title="Permanent link">¶</a></h3>
-<p><img alt="image" src="../../img/rc-dialogs/Plot2D.png"></p>
+<h3 id="plot-2d">Plot 2D<a class="headerlink" href="#plot-2d" title="Permanent link">&para;</a></h3>
+<p><img alt="Plot 2D" src="../../img/rc-dialogs/Plot2D.png" /></p>
 <p>Shows plots activated by plot debug requests.</p>
-<h3 id="representation-inspector">Representation Inspector<a class="headerlink" href="#representation-inspector" title="Permanent link">¶</a></h3>
-<p><img alt="image" src="../../img/rc-dialogs/RepresentationInspector.png"></p>
+<h3 id="representation-inspector">Representation Inspector<a class="headerlink" href="#representation-inspector" title="Permanent link">&para;</a></h3>
+<p><img alt="Representation Inspector" src="../../img/rc-dialogs/RepresentationInspector.png" /></p>
 <p>Shows the data that is written to the blackboard by each representation.</p>
-<h3 id="stopwatch-viewer">Stopwatch Viewer<a class="headerlink" href="#stopwatch-viewer" title="Permanent link">¶</a></h3>
-<p><img alt="image" src="../../img/rc-dialogs/StopwatchViewer2018.png"></p>
+<h3 id="stopwatch-viewer">Stopwatch Viewer<a class="headerlink" href="#stopwatch-viewer" title="Permanent link">&para;</a></h3>
+<p><img alt="Stopwatch Viewer" src="../../img/rc-dialogs/StopwatchViewer2018.png" /></p>
 <p>Shows the execution time for each module.</p>
-<h3 id="team-communication-viewer">Team Communication Viewer<a class="headerlink" href="#team-communication-viewer" title="Permanent link">¶</a></h3>
-<p><img alt="image" src="../../img/rc-dialogs/TeamCommViewer2018.png"></p>
+<h3 id="team-communication-viewer">Team Communication Viewer<a class="headerlink" href="#team-communication-viewer" title="Permanent link">&para;</a></h3>
+<p><img alt="Team Communication Viewer" src="../../img/rc-dialogs/TeamCommViewer2018.png" /></p>
 <p>Shows all connected robots and possible all of their provided status
 information via TeamComm (e.g. ip address, battery charge, temperature,
 etc.). This dialog is mainly used during competitions to get a quick
 overview of the robots health status, their communicated data (e.g.
 ball, whistle detection, etc.) and their role decisions. Positions of
 the robots, role decision and seen ball for each robot are visualized in
-the
-FieldViewer <a href="#rc:fieldviewer">[rc:fieldviewer]</a>{reference-type="ref"
-reference="rc:fieldviewer"}. It's also useful for debugging the team
+<a href="#field-viewer">Field Viewer</a>. It's also useful for debugging the team
 communication to get a general overview of the role decision and its
 transitions. This year, the dialog was re-implemented using JavaFX.</p>
-<h3 id="team-communication-logviewer">Team Communication Logviewer<a class="headerlink" href="#team-communication-logviewer" title="Permanent link">¶</a></h3>
-<p><img alt="image" src="../../img/rc-dialogs/TeamCommLogViewer2018.png"></p>
+<h3 id="team-communication-logviewer">Team Communication Logviewer<a class="headerlink" href="#team-communication-logviewer" title="Permanent link">&para;</a></h3>
+<p><img alt="Team Communication Logviewer" src="../../img/rc-dialogs/TeamCommLogViewer2018.png" /></p>
 <p>The <em>Team Communication Logviewer</em> allows to re-play team communication
 logfiles previously recorded with the <em>Team Communication Viewer</em>. It's
 also able to re-play logs from the GameController and export them as
 JSON.</p>
-<h3 id="simspark">Simspark<a class="headerlink" href="#simspark" title="Permanent link">¶</a></h3>
-<p><img alt="image" src="../../img/rc-dialogs/Simspark.png"></p>
+<h3 id="simspark">Simspark<a class="headerlink" href="#simspark" title="Permanent link">&para;</a></h3>
+<p><img alt="Simspark" src="../../img/rc-dialogs/Simspark.png" /></p>
 <p>This dialog shows the state of the connected simspark instance. It also
 provides some predefined commands and a textfield for user-defined
 commands to send to simspark. Furthermore it also provides the
 teamcommunication of the simulated robots for other dialogs in
 RobotControl (e.g. <em>Team Communication Viewer</em>).</p>
-<h3 id="external-tools">External Tools<a class="headerlink" href="#external-tools" title="Permanent link">¶</a></h3>
-<p><img alt="image" src="../../img/rc-dialogs/ExternalTools.png"></p>
+<h3 id="external-tools">External Tools<a class="headerlink" href="#external-tools" title="Permanent link">&para;</a></h3>
+<p><img alt="External Tools" src="../../img/rc-dialogs/ExternalTools.png" /></p>
 <p>Some "external tools" where modified in order to load them into
 RobotControl via reflection. Its convenient to have all needed tools in
 the application we're using most. Currently we have the NaoSCP tool (see
-<a href="#sec:naoscp" reference="sec:naoscp" reference-type="ref">3.3.2</a>
-NaoSCP), for the setup &amp; deployment of a robot, and a modified version
+<a href="#naoscp">NaoSCP</a>), for the setup &amp; deployment of a robot, and a modified version
 of RoboViz, for visualization of a SimSpark simulation, integrated in
 RobotControl.</p>
-<h2 id="robot-setup-and-deployment">Robot Setup and Deployment<a class="headerlink" href="#robot-setup-and-deployment" title="Permanent link">¶</a></h2>
+<h2 id="robot-setup-and-deployment">Robot Setup and Deployment<a class="headerlink" href="#robot-setup-and-deployment" title="Permanent link">&para;</a></h2>
 <p>In this section we give an overview over our deployment and robot setup
 procedure. Changing the configuration of the robot, e.g., deployment of
 the binary, network setup etc., is a critical point during both,
 development and competition. To minimize the chance of error we
 developed a set of procedures and tools.</p>
-<h3 id="deployment-procedure">Deployment Procedure<a class="headerlink" href="#deployment-procedure" title="Permanent link">¶</a></h3>
+<h3 id="deployment-procedure">Deployment Procedure<a class="headerlink" href="#deployment-procedure" title="Permanent link">&para;</a></h3>
 <p>Currently we have two different deployment procedures:</p>
 <ul>
 <li>
@@ -2430,7 +3583,7 @@ game and one needs to switch back to the binary from the last game.</p>
 different sounds. This way the state of the robot and the progress of
 the deployment can be easily monitored, this is especially helpful when
 setting up a whole team before a game.</p>
-<h3 id="naoscp">NaoSCP<a class="headerlink" href="#naoscp" title="Permanent link">¶</a></h3>
+<h3 id="naoscp">NaoSCP<a class="headerlink" href="#naoscp" title="Permanent link">&para;</a></h3>
 <p><em>NaoSCP</em> is a setup and deployment tool. It primarily has three tasks:
 (1) initialize a new robot, e.g., copy libraries and scripts, (2) set
 the network configuration and (3) deploy naoth binary and configurations
@@ -2439,7 +3592,10 @@ main aims for designing <em>NaoSCP</em> were simplification of the deployment
 process, ensured backup of deployed binaries and reduction of the chance
 of mistakes during setup in critical situations, e.g., before a game at
 the world championship.</p>
-<p><img alt="image" src="../../img/NaoSCP.png">
+<figure id="fig-naoscp">
+  <img src="../../img/NaoSCP.png" alt="NaoSCP"/>
+<br />
+<figcaption>
 NaoSCP user interface. The log panel on the right displays status of
 the deployment process. The left side contains the panels for the
 configuration of the deployment / setup process: <em>Network</em> configures
@@ -2447,11 +3603,12 @@ the network setup; <em>NaoTH</em> is used to adjust the configuration relevant
 for the deployed binary, e.g., player numbers. The buttons in the left
 bottom tool bar trigger particular deployment and setup actions like
 writing the network configuration to the robot or copying a new binary
-to a deployment USB flash drive. </p>
-<h4 id="usage-remarks">Usage Remarks<a class="headerlink" href="#usage-remarks" title="Permanent link">¶</a></h4>
+to a deployment USB flash drive.
+</figcaption>
+</figure>
+<h4 id="usage-remarks">Usage Remarks<a class="headerlink" href="#usage-remarks" title="Permanent link">&para;</a></h4>
 <p>The following describes the particular components of the NaoSCP user
-interface as illustrated in the
-Figure <a href="#fig:naoscp" reference="fig:naoscp" reference-type="ref">3.2</a>.</p>
+interface as illustrated in <a href="#fig-naoscp">this figure</a>.</p>
 <p><strong>Log Window</strong></p>
 <p>(right) shows information regarding the progress of the deployment
 process, e.g., copied files, connection errors and such.</p>
@@ -2482,7 +3639,7 @@ libs, configure the NaoQi modules, necessary starting scripts for
 binaries and for automatic mounting and running of USB flash drives.
 Additionally the network is configured and the binary is deployed
 like previously described;</p>
-<h3 id="usb-flash-drive">USB flash drive<a class="headerlink" href="#usb-flash-drive" title="Permanent link">¶</a></h3>
+<h3 id="usb-flash-drive">USB flash drive<a class="headerlink" href="#usb-flash-drive" title="Permanent link">&para;</a></h3>
 <p>A deployment flash drive can be created manually or (as described above)
 via the NaoSCP tool. As the minimum requirement there should be an
 executable shell script named \"'startBrainwashing.sh\"'. When the flash
@@ -2493,13 +3650,13 @@ particular binary and/or configuration files. The begin and end of the
 deployment procedure are indicated by different sounds. This way is
 preferred when deploying software on several robots, e.g., setting up a
 team before a game.</p>
-<h4 id="flash-drive-variants">Flash drive variants<a class="headerlink" href="#flash-drive-variants" title="Permanent link">¶</a></h4>
+<h4 id="flash-drive-variants">Flash drive variants<a class="headerlink" href="#flash-drive-variants" title="Permanent link">&para;</a></h4>
 <p>Currently we have different kinds of USB flash drives to accomplish
 different kinds of deployment or collection tasks.</p>
-<h5 id="deploying">Deploying<a class="headerlink" href="#deploying" title="Permanent link">¶</a></h5>
+<h5 id="deploying">Deploying<a class="headerlink" href="#deploying" title="Permanent link">&para;</a></h5>
 <p>As described above the deployment flash drive is used to copy new
 binaries and/or configuration files to the robot.</p>
-<h5 id="collecting-log-files">Collecting log files<a class="headerlink" href="#collecting-log-files" title="Permanent link">¶</a></h5>
+<h5 id="collecting-log-files">Collecting log files<a class="headerlink" href="#collecting-log-files" title="Permanent link">&para;</a></h5>
 <p>The \"'collect log files\"' flash drive is used to copy the recorded log
 file from the robot. This is primarily used after games to be able to
 analyze possible misbehavior of the robot. Otherwise, if the robot is
@@ -2510,11 +3667,11 @@ currently executed binary are collected and written to the
 of the robot/binary of the log file and giving a quick overview on later
 log file examination. Finally we're collecting all \"'heard\"' whistles
 for later fine-tuning of our whistledetector.</p>
-<h5 id="setting-network">Setting network<a class="headerlink" href="#setting-network" title="Permanent link">¶</a></h5>
+<h5 id="setting-network">Setting network<a class="headerlink" href="#setting-network" title="Permanent link">&para;</a></h5>
 <p>The network flash drive is used to set the network configuration of the
 robot (like IP address, etc.). Especially for the Wi-Fi configuration
 this method is useful to quickly set up all need robots before a game.</p>
-<h2 id="logging">Logging<a class="headerlink" href="#logging" title="Permanent link">¶</a></h2>
+<h2 id="logging">Logging<a class="headerlink" href="#logging" title="Permanent link">&para;</a></h2>
 <p>Analysis and evaluation of the algorithms running on the robot is a big
 challenge.</p>
 <p>Our team has a long history in logging (our logs from 2010 are still
@@ -2524,8 +3681,7 @@ games as well as tools for synchronizing these log files with videos of
 the game and analyzing them.</p>
 <p>A log file is recorded by a robot in its local file system, and is
 collected later through network or USB (cf.
-Section <a href="#s:usb_stick">3.3.3</a>{reference-type="ref"
-reference="s:usb_stick"}). Currently we use two different modes for
+<a href="#usb-flash-drive">USB flash drive</a>). Currently we use two different modes for
 recording such log files - automatic game log and log of manually
 selected representations.</p>
 <p>The game log is only recorded when the robot is in a <em>playing</em> state. It
@@ -2535,13 +3691,11 @@ additional information needed in a particular situation. For example
 during the RoboCup 2016 we recorded the best four ball candidate patches
 from each image in each frame to create a database of realistic samples
 for ball detection (cf.
-Section <a href="#s:ball:sample_generation">4.8.2.1</a>{reference-type="ref"
-reference="s:ball:sample_generation"}). The game logs recorded by
+<a href="../vision/#sample-data-generation">Sample Data Generation</a>). The game logs recorded by
 individual robots can be synchronized with the video of the game, which
 can be very useful to analyze and find bugs in the behavior patterns of
 the robot and ultimately in the team behavior.</p>
-<p>Figure <a href="#f:synchronisation_interface">3.3</a>{reference-type="ref"
-reference="f:synchronisation_interface"} illustrates the manual
+<p><a href="#fig-synchronization-tool">This figure</a> illustrates the manual
 synchronization interface. To simplify the synchronization procedure
 changes in the game state, e.g., from <em>ready</em> to <em>play</em>, are
 automatically extracted from the log file. The operator can select a
@@ -2551,43 +3705,43 @@ synchronization are often changes from <em>init</em> to <em>ready</em> - in the 
 one can clearly see when the robots receive the signal from the game
 controller and start to move.</p>
 <p>The manual logs can be configured and triggered through the according
-control dialog in the <em>RobotControl</em> as shown in the
-Section <a href="#s:robotcontrol">3.2</a>{reference-type="ref"
-reference="s:robotcontrol"}. This is used to record specific data for
+control dialog in the <em>RobotControl</em> as shown in <a href="#robotcontrol">RobotControl</a>. This is used to record specific data for
 debugging or analysis in isolated experiments. A good example are log
 files containing full images of particular situations for general image
 processing, which can be only recorded for a short period of time due to
 the large size.</p>
-<p><img alt="iamge" src="../../img/synchronization_tool.png">
+<figure id="fig-synchronization-tool">
+  <img src="../../img/synchronization_tool.png" alt="Logging"/>
+<br />
+<figcaption>
 Synchronization Interface for individual log files and videos of a
-game.</p>
-<h3 id="logfile-format">Logfile Format<a class="headerlink" href="#logfile-format" title="Permanent link">¶</a></h3>
-<p>As described in the
-Section <a href="#s:module_framework">2.3</a>{reference-type="ref"
-reference="s:module_framework"} the state of the robot is stored in
+game.
+</figcaption>
+</figure>
+<h3 id="logfile-format">Logfile Format<a class="headerlink" href="#logfile-format" title="Permanent link">&para;</a></h3>
+<p>As described in <a href="../architecture_intro/#module-framework">Module framework</a> the state of the robot is stored in
 <em>representations</em> on the <em>blackboard</em>. Any of these representations can
 be recorded to a log file if it has a designated serializer as described
-in Section <a href="#s:serialization">2.4</a>{reference-type="ref"
-reference="s:serialization"}. The format by which the representations
+in <a href="../architecture_intro/#serialization">Serialization</a>. The format by which the representations
 are stored in a logfile is pretty straight forward. Each representation
 is stored in a package of the following form:</p>
-<pre><code>&lt;frame number&gt;&lt;representation name&gt;&lt;size&gt;&lt;data&gt;
-</code></pre>
+<div class="highlight"><pre><span></span><code>&lt;frame number&gt;&lt;representation name&gt;&lt;size&gt;&lt;data&gt;
+</code></pre></div>
 <p>Where <code>&lt;frame number&gt;</code> is 4 byte long, <code>&lt;representation name&gt;</code> is a
 string terminated with a zero character <code>'\0'</code> and <code>&lt;size&gt;</code> is 4 bit
 long length of the following binary <code>&lt;data&gt;</code>. A logfile is simply a
 sequence of such packages. Important to note is that when several
 different representations are recorded in each frame they are written in
 the same way, so the final log looks something like this:</p>
-<pre><code>1 FrameInfo ...
+<div class="highlight"><pre><span></span><code>1 FrameInfo ...
 1 ImageTop ...
 1 CameraMatrix ...
 2 FrameInfo ...
 2 ImageTop ...
 2 CameraMatrix ...
 ...
-</code></pre>
-<h5 id="annotate-and-evaluate-logs">Annotate and Evaluate Logs<a class="headerlink" href="#annotate-and-evaluate-logs" title="Permanent link">¶</a></h5>
+</code></pre></div>
+<h5 id="annotate-and-evaluate-logs">Annotate and Evaluate Logs<a class="headerlink" href="#annotate-and-evaluate-logs" title="Permanent link">&para;</a></h5>
 <p>Annotation interface was created and used to annotate different kick
 actions executed by our robots in the videos recorded during the games
 at the RoboCup in 2015. The kick events were automatically extracted
@@ -2595,22 +3749,27 @@ from the log files recorded by the individual robots and aligned with
 the video. Thus the human annotator can simply click through the
 particular events and inspect them in a short time. The results were
 used to evaluate the performance of the kick decision algorithm and were
-published in [@RC-MellmannSchlotterBlum-16]. illustrates an example of a
+published in <a href="../bibliography/#ref-mellmann-et-al-2016">Mellmann et al. 2016</a>. The screenshot below shows a
 labeling session for the first half of the game with the team
 <em>NaoDevils</em> at the RoboCup 2015. The following two links lead to an
 online demo and to the public repository with the code of the labeling
-interface:<br>
+interface:<br />
 <a href="https://www2.informatik.hu-berlin.de/~naoth/videolabeling/index.php">https://www2.informatik.hu-berlin.de/~naoth/videolabeling/index.php</a>
 <a href="https://github.com/BerlinUnited/VideoLogLabeling">https://github.com/BerlinUnited/VideoLogLabeling</a></p>
-<p><img alt="image" src="../../img/labeling_screenshot.png">
+<figure id="fig-labeling-screenshot">
+  <img src="../../img/labeling_screenshot.png" alt="Annotate and Evaluate Logs"/>
+<br />
+<figcaption>
 Labeling interface used to annotate kick events regarding their
 quality. At the bottom are time lines for each of the robots. Different
 actions are represented by buttons on the time line with different
 colors. On the right the robots estimated state is visualized, i.e.,
 estimation of its position, ball model and obstacles. On the left are
 three categories of binary labels describing the quality of the
-action.</p>
-<h2 id="simulation">Simulation<a class="headerlink" href="#simulation" title="Permanent link">¶</a></h2>
+action.
+</figcaption>
+</figure>
+<h2 id="simulation">Simulation<a class="headerlink" href="#simulation" title="Permanent link">&para;</a></h2>
 <p>As a common experience, there are big gaps between simulation and
 reality in robotics, especially with regards to basic physics with
 consequences for low level skills in motion and perception. There are
@@ -2620,22 +3779,26 @@ and possibilities for methods and code transferring. Consequences can
 lead to better simulation tools, especially in the 3D Simulation League.
 At the moment, we use the SimSpark simulator from the 3D Simulation
 League with the common core of our program, see
-Figure <a href="#fig:spl-and-sim">3.6</a>{reference-type="ref"
-reference="fig:spl-and-sim"}. As already stated, therewith, we want to
+<a href="#fig-simulation">this figure</a>. As already stated, therewith, we want to
 foster the cooperation between the two leagues and to improve both of
 them.</p>
-<p><img alt="image" src="../../img/simulation.png" title="fig:">
+<figure id="fig-simulation">
+  <img src="../../img/simulation.png" alt="Simulation"/>
+<br />
+<figcaption>
 NAO robots run in Standard Platform League (left) and 3D Simulation
-League (right).</p>
+League (right).
+</figcaption>
+</figure>
 <p>When compared to real Nao robots, some devices are missing in the
 SimSpark, such as LEDs and sound speakers. On one hand, we extended the
 standard version of SimSpark by adding missing devices like camera,
 accelerometer, to simulate the real robot. On the other hand, we can use
 a virtual vision sensor which is used in 3D simulation league instead of
 our image processing module. This allows us to perform isolated
-experiments on low level (e. g., image processing) and also on high
-level (e. g., team behavior). Also we developed a common architecture
-[@Mellmann2010b], and published a simple framework allowing for an easy
+experiments on low level (e. g., image processing) and also on high
+level (e. g., team behavior). Also we developed a common architecture
+(<a href="../bibliography/#ref-mellmann-et-al-2010">Mellmann et al. 2010</a>), and published a simple framework allowing for an easy
 start in the Simulation 3D league.</p>
 <p>Our plan is to analyze data from sensors/actuators in simulation and
 from real robots at first and then to apply machine learning methods to
@@ -2650,18 +3813,20 @@ of real robot. Particularly, we plan to:</p>
     for simulation in SPL,</p>
 </li>
 <li>
-<p>transfer results from simulation to the real robot (e. g., team
+<p>transfer results from simulation to the real robot (e. g., team
     behavior, navigation with potential field).</p>
 </li>
 </ul>
 <p>So far, we have developed walking gaits through evolutionary techniques
-in a simulated environment [@rc-07-hein_et_al; @diplom-hein].
+in a simulated environment (<a href="../bibliography/#ref-hein-et-al-2007">Hein et al. 2007</a>; <a href="../bibliography/#ref-hein-2007">Hein 2007</a>).
 Reinforcement Learning was used for the development of dribbling skills
-in the 2D simulation [@Uc-Cetina09thesis], while Case Based Reasoning
+in the 2D simulation (<a href="../bibliography/#ref-uc-cetina-2009">Uc-Cetina 2009</a>), while Case Based Reasoning
 was used for strategic behavior
-[@BurkhardBerger07Cases; @berger-laemmel-wall-pass]. BDI-techniques have
-been investigated for behavior control, e. g., in
-[@diplom-berger; @hdb-bound-rat].</p></div>
+(<a href="../bibliography/#ref-burkhard-and-berger-2007">Burkhard and Berger 2007</a>; <a href="../bibliography/#ref-berger-and-laemmel-2007">Berger and Lämmel 2007</a>). BDI-techniques have
+been investigated for behavior control, e. g., in
+(<a href="../bibliography/#ref-berger-2006">Berger 2006</a>; <a href="../bibliography/#ref-burkhard-2005">Burkhard 2005</a>).</p>
+
+
 
 
 
@@ -2679,34 +3844,74 @@ been investigated for behavior control, e. g., in
             </div>
           
           
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
       </main>
       
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
-
-<!-- Footer -->
-<footer class="md-footer">
-
-  <!-- The base theme links to previous and/or next page, we omit that here. -->
-
-  <!-- Further information -->
+          
+          <a href="../motion/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Motion Control">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Motion Control
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../bibliography/" class="md-footer__link md-footer__link--next" aria-label="Next: Bibliography">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Bibliography
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
-
-      <!-- Copyright and theme information -->
-      <div class="md-footer-copyright">
-        
-        Made with
-        <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
-          Material for MkDocs
-        </a>
-        
-      </div>
-
-      <!-- Social links -->
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
       
+        
 <div class="md-social">
   
     
@@ -2717,7 +3922,7 @@ been investigated for behavior control, e. g., in
       
     
     <a href="https://twitter.com/naoteamhumboldt" target="_blank" rel="noopener" title="twitter.com" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M459.4 151.7c.3 4.5.3 9.1.3 13.6 0 138.7-105.6 298.6-298.6 298.6-59.5 0-114.7-17.2-161.1-47.1 8.4 1 16.6 1.3 25.3 1.3 49.1 0 94.2-16.6 130.3-44.8-46.1-1-84.8-31.2-98.1-72.8 6.5 1 13 1.6 19.8 1.6 9.4 0 18.8-1.3 27.6-3.6-48.1-9.7-84.1-52-84.1-103v-1.3c14 7.8 30.2 12.7 47.4 13.3-28.3-18.8-46.8-51-46.8-87.4 0-19.5 5.2-37.4 14.3-53C87.4 130.8 165 172.4 252.1 176.9c-1.6-7.8-2.6-15.9-2.6-24C249.5 95.1 296.3 48 354.4 48c30.2 0 57.5 12.7 76.7 33.1 23.7-4.5 46.5-13.3 66.6-25.3-7.8 24.4-24.4 44.8-46.1 57.8 21.1-2.3 41.6-8.1 60.4-16.2-14.3 20.8-32.2 39.3-52.6 54.3"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M459.4 151.7c.3 4.5.3 9.1.3 13.6 0 138.7-105.6 298.6-298.6 298.6-59.5 0-114.7-17.2-161.1-47.1 8.4 1 16.6 1.3 25.3 1.3 49.1 0 94.2-16.6 130.3-44.8-46.1-1-84.8-31.2-98.1-72.8 6.5 1 13 1.6 19.8 1.6 9.4 0 18.8-1.3 27.6-3.6-48.1-9.7-84.1-52-84.1-103v-1.3c14 7.8 30.2 12.7 47.4 13.3-28.3-18.8-46.8-51-46.8-87.4 0-19.5 5.2-37.4 14.3-53C87.4 130.8 165 172.4 252.1 176.9c-1.6-7.8-2.6-15.9-2.6-24C249.5 95.1 296.3 48 354.4 48c30.2 0 57.5 12.7 76.7 33.1 23.7-4.5 46.5-13.3 66.6-25.3-7.8 24.4-24.4 44.8-46.1 57.8 21.1-2.3 41.6-8.1 60.4-16.2-14.3 20.8-32.2 39.3-52.6 54.3"/></svg>
     </a>
   
     
@@ -2728,7 +3933,7 @@ been investigated for behavior control, e. g., in
       
     
     <a href="https://github.com/BerlinUnited" target="_blank" rel="noopener" title="github.com" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
     </a>
   
     
@@ -2739,7 +3944,7 @@ been investigated for behavior control, e. g., in
       
     
     <a href="https://www.youtube.com/user/teamhumboldt" target="_blank" rel="noopener" title="www.youtube.com" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M549.7 124.1c-6.2-23.7-24.8-42.3-48.3-48.6C458.9 64 288.1 64 288.1 64S117.3 64 74.7 75.5c-23.5 6.3-42 24.9-48.3 48.6C15 167 15 256.4 15 256.4s0 89.4 11.4 132.3c6.3 23.6 24.8 41.5 48.3 47.8C117.3 448 288.1 448 288.1 448s170.8 0 213.4-11.5c23.5-6.3 42-24.2 48.3-47.8 11.4-42.9 11.4-132.3 11.4-132.3s0-89.4-11.4-132.3zM232.2 337.6V175.2l142.7 81.2z"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M549.7 124.1c-6.2-23.7-24.8-42.3-48.3-48.6C458.9 64 288.1 64 288.1 64S117.3 64 74.7 75.5c-23.5 6.3-42 24.9-48.3 48.6C15 167 15 256.4 15 256.4s0 89.4 11.4 132.3c6.3 23.6 24.8 41.5 48.3 47.8C117.3 448 288.1 448 288.1 448s170.8 0 213.4-11.5c23.5-6.3 42-24.2 48.3-47.8 11.4-42.9 11.4-132.3 11.4-132.3s0-89.4-11.4-132.3zM232.2 337.6V175.2l142.7 81.2z"/></svg>
     </a>
   
     
@@ -2750,30 +3955,35 @@ been investigated for behavior control, e. g., in
       
     
     <a href="https://www.instagram.com/naoteamhumboldt" target="_blank" rel="noopener" title="www.instagram.com" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M224.3 141a115 115 0 1 0-.6 230 115 115 0 1 0 .6-230m-.6 40.4a74.6 74.6 0 1 1 .6 149.2 74.6 74.6 0 1 1-.6-149.2m93.4-45.1a26.8 26.8 0 1 1 53.6 0 26.8 26.8 0 1 1-53.6 0m129.7 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8M399 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M224.3 141a115 115 0 1 0-.6 230 115 115 0 1 0 .6-230m-.6 40.4a74.6 74.6 0 1 1 .6 149.2 74.6 74.6 0 1 1-.6-149.2m93.4-45.1a26.8 26.8 0 1 1 53.6 0 26.8 26.8 0 1 1-53.6 0m129.7 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8M399 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1"/></svg>
     </a>
   
 </div>
+      
     </div>
   </div>
 </footer>
       
     </div>
-    <div class="md-dialog" data-md-component="dialog">
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
     
     
       
-      <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "toc.follow"], "search": "../../assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.code.copy","content.tabs.link","navigation.footer","navigation.path","navigation.sections","navigation.tabs","navigation.tabs.sticky","navigation.top","search.highlight","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.f55a23d4.min.js"></script>
+      <script src="../../assets/javascripts/bundle.3509a7a6.min.js"></script>
+      
       
         <script src="../../javascripts/config.js"></script>
-      
-        <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
       
         <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
       

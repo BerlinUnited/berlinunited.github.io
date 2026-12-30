@@ -1,4 +1,6 @@
 
+
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
@@ -8,24 +10,39 @@
       
       
       
+        <link rel="canonical" href="https://docs.berlinunited.org/guides/deeplearning/deep_learning_deployment/">
       
-        <link rel="prev" href="../data_prep/">
       
+      
+      
+        <link rel="prev" href="../training/">
+      
+      
+        <link rel="next" href="../../other_teams/">
+      
+      
+        
       
       
       <link rel="icon" href="../../../img/favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.23">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
-        <title>How to deploy Tensorflow Models on the Nao - Berlin United - Documentation</title>
+        <title>Run a model on the NAO - Berlin United - Documentation</title>
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.84d31ad4.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.06af60db.min.css">
+      
+      <link rel="stylesheet" href="../../../assets/stylesheets/modern/main.537d608f.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
       
       
 
@@ -39,18 +56,17 @@
         
         
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
-        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
       
     
     
       <link rel="stylesheet" href="../../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
 
-    
     
     
   </head>
@@ -63,19 +79,16 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
-    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
     <div data-md-component="skip">
-      
-        
-        <a href="#how-to-deploy-tensorflow-models-on-the-nao" class="md-skip">
-          Skip to content
-        </a>
-      
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
     </div>
     <div data-md-component="announce">
       
@@ -90,12 +103,13 @@
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../../.." title="Berlin United - Documentation" class="md-header__button md-logo" aria-label="Berlin United - Documentation" data-md-component="logo">
       
-  <img src="../../../img/favicon.ico" alt="logo">
+  <img src="../../../img/favicon.ico" alt="Berlin United - Documentation">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
       
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -107,7 +121,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              How to deploy Tensorflow Models on the Nao
+              Run a model on the NAO
             
           </span>
         </div>
@@ -120,20 +134,20 @@
     
     
     
-    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
     
       <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 6H7c-3.31 0-6 2.69-6 6s2.69 6 6 6h10c3.31 0 6-2.69 6-6s-2.69-6-6-6m0 10H7c-2.21 0-4-1.79-4-4s1.79-4 4-4h10c2.21 0 4 1.79 4 4s-1.79 4-4 4M7 9c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
       </label>
     
   
     
     
     
-    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="blue"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
     
       <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h10a5 5 0 0 0 5-5 5 5 0 0 0-5-5m0 8a3 3 0 0 1-3-3 3 3 0 0 1 3-3 3 3 0 0 1 3 3 3 3 0 0 1-3 3"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
       </label>
     
   
@@ -145,7 +159,23 @@
     
     
     
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
     
+    <div class="md-header__source">
+      
+    </div>
   </nav>
   
     
@@ -163,10 +193,7 @@
       <a href="../../.." class="md-tabs__link">
         
   
-  
-    
-  
-  Welcome to Berlin United
+  Home
 
       </a>
     </li>
@@ -179,13 +206,15 @@
   
   
     
+      
+    
+    
     
       <li class="md-tabs__item">
-        <a href="../../../teamreport/" class="md-tabs__link">
+        <a href="../../onboarding/" class="md-tabs__link">
           
   
-  
-  Teamreport
+  Getting started
 
         </a>
       </li>
@@ -198,17 +227,93 @@
   
   
   
+    
+      
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../robot_handling/" class="md-tabs__link">
+          
+  
+  Robots
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+      
+    
+    
+    
+      
+  
+  
+  
+    
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../logging/" class="md-tabs__link">
+          
+  
+  Development
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+    
+    
+    
+      
+  
+  
+  
+  
+    
+      
+    
     
     
       <li class="md-tabs__item">
         <a href="../../../naoth_tools/rc/" class="md-tabs__link">
           
   
-  
-  Tooling
+  Tools
 
         </a>
       </li>
+    
+  
+
     
   
 
@@ -218,14 +323,16 @@
   
   
   
+    
+      
+    
     
     
       <li class="md-tabs__item">
-        <a href="../../../visual-analytics/vat_setup/" class="md-tabs__link">
+        <a href="../../../teamreport/" class="md-tabs__link">
           
   
-  
-  Visual Analytics
+  Team report
 
         </a>
       </li>
@@ -237,21 +344,15 @@
   
   
   
-    
   
+    <li class="md-tabs__item">
+      <a href="../../../contributing/" class="md-tabs__link">
+        
   
-    
-    
-      <li class="md-tabs__item md-tabs__item--active">
-        <a href="../../onboarding/" class="md-tabs__link">
-          
-  
-  
-  Guides
+  Contributing
 
-        </a>
-      </li>
-    
+      </a>
+    </li>
   
 
       
@@ -285,7 +386,7 @@
   <label class="md-nav__title" for="__drawer">
     <a href="../../.." title="Berlin United - Documentation" class="md-nav__button md-logo" aria-label="Berlin United - Documentation" data-md-component="logo">
       
-  <img src="../../../img/favicon.ico" alt="logo">
+  <img src="../../../img/favicon.ico" alt="Berlin United - Documentation">
 
     </a>
     Berlin United - Documentation
@@ -305,9 +406,13 @@
   
   
   <span class="md-ellipsis">
-    Welcome to Berlin United
+    
+  
+  Home
+
     
   </span>
+  
   
 
       </a>
@@ -326,6 +431,8 @@
     
     
       
+      
+        
       
     
     
@@ -341,230 +448,227 @@
   
   
   <span class="md-ellipsis">
-    Teamreport
+    
+  
+  Getting started
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2">
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Getting started
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../onboarding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Join the team
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../setup/naoth_code_setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Set up your computer
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../setup/nao_config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Configuration files
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4" id="__nav_2_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How we work
+
+    
+  </span>
+  
+  
+
             <span class="md-nav__icon md-icon"></span>
-            Teamreport
           </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  How we work
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../../teamreport/" class="md-nav__link">
+      <a href="../../coding_guidelines/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Welcome
+    
+  
+  Coding guidelines
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../../teamreport/introduction/" class="md-nav__link">
+      <a href="../../git-hooks/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Introduction
+    
+  
+  Git hooks
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
-              
                 
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../teamreport/architecture_intro/" class="md-nav__link">
+              
+            </ul>
+          </nav>
         
-  
-  
-  <span class="md-ellipsis">
-    Architecture
-    
-  </span>
-  
-
-      </a>
+      
     </li>
   
 
-              
-            
-              
                 
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../teamreport/debugging/" class="md-nav__link">
+              
+            </ul>
+          </nav>
         
-  
-  
-  <span class="md-ellipsis">
-    Debugging and Tools
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../teamreport/vision/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Visual Perception
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../teamreport/modeling/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Modeling
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../teamreport/motion/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Motion Control
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../teamreport/behavior/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Behavior
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../teamreport/bibliography/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Bibliography
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
       
     </li>
   
@@ -581,6 +685,8 @@
     
     
       
+      
+        
       
     
     
@@ -596,23 +702,1285 @@
   
   
   <span class="md-ellipsis">
-    Tooling
+    
+  
+  Robots
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3">
-            <span class="md-nav__icon md-icon"></span>
-            Tooling
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Robots
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../robot_handling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Handle a robot
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--incomplete" title="This page is incomplete">
+    </span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Booster K1
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Booster K1
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../setup/booster_setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Set up and deploy to the K1
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../robots/Booster_K1_Hardware_Information/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  K1 hardware
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--incomplete" title="This page is incomplete">
+    </span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reinforcement_learning/getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Train the K1 to walk
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  NAO
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  NAO
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../setup/robot_setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Set up and deploy to the NAO
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../robots/known-robot-issues/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Known issues with the NAO
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Development
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Development
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_1" id="__nav_4_1_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Logs
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_1">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Logs
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../logging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How robots record logs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../working-with-logfiles/working-with-logfiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Work with logs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Behavior
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Behavior
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../calibration/action_selection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tune the action selection
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obstacle_detection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Obstacles and path planning
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--incomplete" title="This page is incomplete">
+    </span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Motion
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Motion
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../keyframe_motions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Keyframe motions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adding_kick_types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Add a kick to the walk
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Audio
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Audio
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../working-with-sound/working-with-sound/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sound
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Deep learning
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_4_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Deep learning
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data_prep/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Prepare training data
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../training/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Train a model
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Run a model on the NAO
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Run a model on the NAO
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tensorflow-with-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        TensorFlow with Python
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tensorflow-lite-with-c-up-to-v263" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        TensorFlow Lite with C++, up to v2.6.3
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tensorflow-lite-with-c-v2150" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        TensorFlow Lite with C++, v2.15.0
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tensorflow-lite-with-the-c-api-v2150" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        TensorFlow Lite with the C API, v2.15.0
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tensorflow-lite-micro" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        TensorFlow Lite Micro
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="TensorFlow Lite Micro">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#create-a-tflite-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Create a tflite file
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#turn-the-model-into-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Turn the model into code
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#run-the-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Run the model
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#compilednn" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        CompiledNN
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../other_teams/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Use code from other teams
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--incomplete" title="This page is incomplete">
+    </span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tools
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Tools
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_1" id="__nav_5_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Robot tools
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_1">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Robot tools
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
   
   
   
@@ -623,42 +1991,23 @@
   
   
   <span class="md-ellipsis">
-    RobotControl
+    
+  
+  RobotControl
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../naoth_tools/naoscp/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    NaoSCP
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
+                  
   
   
   
@@ -669,164 +2018,59 @@
   
   
   <span class="md-ellipsis">
-    Xabsleditor
+    
+  
+  XabslEditor
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../../naoth_tools/simspark/" class="md-nav__link">
+      <a href="../../../naoth_tools/naoscp/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Simspark
+    
+  
+  NaoSCP
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
+                
               
-            
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
               
                 
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../naoth_tools/webots/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Webots
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../naoth_tools/gitlab-ci/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Gitlab CI
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../naoth_tools/lab-trackingsystem/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    NaoTH Tracking System
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../robocup_tools/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    RoboCup Project
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../robocup_tools/game_recording/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Game Recording
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
+                  
   
   
   
@@ -837,191 +2081,7 @@
     
       
       
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
         
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
-        
-          
-          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    Visual Analytics
-    
-  </span>
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4">
-            <span class="md-nav__icon md-icon"></span>
-            Visual Analytics
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../visual-analytics/vat_setup/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Developer Setup
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../visual-analytics/logcrawler/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Logcrawler
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../visual-analytics/logstructure/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Log Structure
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-    
-  
-  
-  
-    
-    
-    
-    
-      
-        
-        
-      
-      
-    
-    
-    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
-        
-          
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
-            
-  
-  
-  <span class="md-ellipsis">
-    Guides
-    
-  </span>
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_5">
-            <span class="md-nav__icon md-icon"></span>
-            Guides
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../onboarding/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Joining the team
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-      
       
     
     
@@ -1037,100 +2097,102 @@
   
   
   <span class="md-ellipsis">
-    Setup
+    
+  
+  Simulators
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_2">
-            <span class="md-nav__icon md-icon"></span>
-            Setup
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Simulators
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../setup/naoth_code_setup/" class="md-nav__link">
+      <a href="../../../naoth_tools/simspark/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    NaoTH Development Setup
+    
+  
+  SimSpark
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../setup/robot_setup/" class="md-nav__link">
+      <a href="../../../naoth_tools/webots/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    NAO setup and deployment
+    
+  
+  Webots
+
     
   </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--incomplete" title="This page is incomplete">
+    </span>
+  
+
   
 
       </a>
     </li>
   
 
-              
-            
-              
                 
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../setup/nao_config/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Configuration Files
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1140,6 +2202,8 @@
     
     
       
+      
+        
       
     
     
@@ -1155,100 +2219,137 @@
   
   
   <span class="md-ellipsis">
-    Working With Robots
+    
+  
+  Recording
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_3">
-            <span class="md-nav__icon md-icon"></span>
-            Working With Robots
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Recording
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../robot_handling/" class="md-nav__link">
+      <a href="../../../robocup_tools/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Handling the Robot
+    
+  
+  Recording games
+
     
   </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--incomplete" title="This page is incomplete">
+    </span>
+  
+
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../robots/known-robot-issues/" class="md-nav__link">
+      <a href="../../../robocup_tools/game_recording/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Known Issues with Robots
+    
+  
+  Record a game on video
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../reinforcement_learning/getting_started/" class="md-nav__link">
+      <a href="../../../naoth_tools/lab-trackingsystem/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    RL for Booster Walking
+    
+  
+  Tracking system in the lab
+
     
   </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--incomplete" title="This page is incomplete">
+    </span>
+  
+
   
 
       </a>
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1258,6 +2359,8 @@
     
     
       
+      
+        
       
     
     
@@ -1273,192 +2376,145 @@
   
   
   <span class="md-ellipsis">
-    Calibrating Parameters
+    
+  
+  Servers and CI
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_4">
-            <span class="md-nav__icon md-icon"></span>
-            Calibrating Parameters
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Servers and CI
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../calibration/action_selection/" class="md-nav__link">
+      <a href="../../../naoth_tools/gitlab-ci/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Action Selection
+    
+  
+  GitLab CI
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../naoth_tools/k8s/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Kubernetes cluster
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--incomplete" title="This page is incomplete">
+    </span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../naoth_tools/nvidia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  NVIDIA driver on the lab servers
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--incomplete" title="This page is incomplete">
+    </span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
-              
                 
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../working-with-logfiles/working-with-logfiles/" class="md-nav__link">
+              
+            </ul>
+          </nav>
         
-  
-  
-  <span class="md-ellipsis">
-    Working with logfiles
-    
-  </span>
-  
-
-      </a>
+      
     </li>
   
 
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../working-with-sound/working-with-sound/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Sound
     
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../logging/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Logging
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../obstacle_detection/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Obstacle Detection and Pathplanning
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../keyframe_motions/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Keyframe Motions
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../other_teams/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Setup code from other teams
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
+      
+      
   
   
   
@@ -1468,6 +2524,8 @@
     
     
       
+      
+        
       
     
     
@@ -1475,326 +2533,310 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_11" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
         
           
-          <label class="md-nav__link" for="__nav_5_11" id="__nav_5_11_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
-    Code Conventions
+    
+  
+  Team report
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_11_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_11">
-            <span class="md-nav__icon md-icon"></span>
-            Code Conventions
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Team report
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../coding_guidelines/" class="md-nav__link">
+      <a href="../../../teamreport/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Coding Guidelines
+    
+  
+  Team report
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../git-hooks/" class="md-nav__link">
+      <a href="../../../teamreport/introduction/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Git-Hooks
+    
+  
+  The team
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
+                
               
                 
-  
-  
-    
-  
-  
-  
-    
-    
-    
-    
-      
-      
-    
-    
-    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_12" checked>
-        
-          
-          <label class="md-nav__link" for="__nav_5_12" id="__nav_5_12_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    Deep Learning
-    
-  </span>
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_12_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_5_12">
-            <span class="md-nav__icon md-icon"></span>
-            Deep Learning
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../training/" class="md-nav__link">
+      <a href="../../../teamreport/architecture_intro/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Training Deep Learning Models
+    
+  
+  Architecture
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../data_prep/" class="md-nav__link">
+      <a href="../../../teamreport/vision/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Data Prep for Deep Learning
+    
+  
+  Visual Perception
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
-    
   
   
-  
-    <li class="md-nav__item md-nav__item--active">
-      
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
-      
-      
+    <li class="md-nav__item">
+      <a href="../../../teamreport/modeling/" class="md-nav__link">
         
-      
-      
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
   
   
   <span class="md-ellipsis">
-    How to deploy Tensorflow Models on the Nao
     
-  </span>
   
+  Modeling
 
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <a href="./" class="md-nav__link md-nav__link--active">
-        
-  
-  
-  <span class="md-ellipsis">
-    How to deploy Tensorflow Models on the Nao
     
   </span>
+  
   
 
       </a>
-      
-        
+    </li>
+  
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+                
+              
+                
+                  
   
   
   
+  
+    <li class="md-nav__item">
+      <a href="../../../teamreport/behavior/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
     
   
+  Behavior
+
+    
+  </span>
   
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#tensorflow-inference-with-python" class="md-nav__link">
-    <span class="md-ellipsis">
-      Tensorflow inference with python
-    </span>
-  </a>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#tensorflow-lite-on-nao-with-c-v263" class="md-nav__link">
-    <span class="md-ellipsis">
-      Tensorflow-Lite on Nao with C++ (&lt;= v2.6.3)
-    </span>
-  </a>
+
+      </a>
+    </li>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#tensorflow-lite-on-nao-with-c-v2150" class="md-nav__link">
-    <span class="md-ellipsis">
-      Tensorflow-Lite on Nao with C++ (v2.15.0)
-    </span>
-  </a>
+
+                
+              
+                
+                  
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#tensorflow-lite-on-nao-c-api-v2150" class="md-nav__link">
-    <span class="md-ellipsis">
-      Tensorflow-Lite on Nao C API (v2.15.0)
-    </span>
-  </a>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#tensorflow-lite-micro" class="md-nav__link">
-    <span class="md-ellipsis">
-      Tensorflow-Lite Micro
-    </span>
-  </a>
   
-    <nav class="md-nav" aria-label="Tensorflow-Lite Micro">
-      <ul class="md-nav__list">
+  
+    <li class="md-nav__item">
+      <a href="../../../teamreport/motion/" class="md-nav__link">
         
-          <li class="md-nav__item">
-  <a href="#create-a-tflite-file" class="md-nav__link">
-    <span class="md-ellipsis">
-      Create a tflite file
-    </span>
-  </a>
   
-</li>
+  
+  <span class="md-ellipsis">
+    
+  
+  Motion Control
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../teamreport/debugging/" class="md-nav__link">
         
-          <li class="md-nav__item">
-  <a href="#convert-a-model-for-inference-with-tflite-micro" class="md-nav__link">
-    <span class="md-ellipsis">
-      Convert a model for inference with tflite-micro
-    </span>
-  </a>
   
-</li>
+  
+  <span class="md-ellipsis">
+    
+  
+  Debugging and Tools
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../teamreport/bibliography/" class="md-nav__link">
         
-      </ul>
-    </nav>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#compilednn" class="md-nav__link">
-    <span class="md-ellipsis">
-      CompiledNN
-    </span>
-  </a>
   
-</li>
-      
-    </ul>
+  <span class="md-ellipsis">
+    
   
-</nav>
+  Bibliography
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
-          </ul>
-        </nav>
+    
       
-    </li>
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Contributing
+
+    
+  </span>
+  
   
 
-              
-            
-          </ul>
-        </nav>
-      
+      </a>
     </li>
   
 
@@ -1809,10 +2851,24 @@
               
               <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
                 <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
                   <div class="md-sidebar__inner">
                     
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -1821,41 +2877,49 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#tensorflow-inference-with-python" class="md-nav__link">
+  <a href="#tensorflow-with-python" class="md-nav__link">
     <span class="md-ellipsis">
-      Tensorflow inference with python
+      <span class="md-typeset">
+        TensorFlow with Python
+      </span>
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#tensorflow-lite-on-nao-with-c-v263" class="md-nav__link">
+  <a href="#tensorflow-lite-with-c-up-to-v263" class="md-nav__link">
     <span class="md-ellipsis">
-      Tensorflow-Lite on Nao with C++ (&lt;= v2.6.3)
+      <span class="md-typeset">
+        TensorFlow Lite with C++, up to v2.6.3
+      </span>
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#tensorflow-lite-on-nao-with-c-v2150" class="md-nav__link">
+  <a href="#tensorflow-lite-with-c-v2150" class="md-nav__link">
     <span class="md-ellipsis">
-      Tensorflow-Lite on Nao with C++ (v2.15.0)
+      <span class="md-typeset">
+        TensorFlow Lite with C++, v2.15.0
+      </span>
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#tensorflow-lite-on-nao-c-api-v2150" class="md-nav__link">
+  <a href="#tensorflow-lite-with-the-c-api-v2150" class="md-nav__link">
     <span class="md-ellipsis">
-      Tensorflow-Lite on Nao C API (v2.15.0)
+      <span class="md-typeset">
+        TensorFlow Lite with the C API, v2.15.0
+      </span>
     </span>
   </a>
   
@@ -1864,26 +2928,43 @@
         <li class="md-nav__item">
   <a href="#tensorflow-lite-micro" class="md-nav__link">
     <span class="md-ellipsis">
-      Tensorflow-Lite Micro
+      <span class="md-typeset">
+        TensorFlow Lite Micro
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Tensorflow-Lite Micro">
+    <nav class="md-nav" aria-label="TensorFlow Lite Micro">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#create-a-tflite-file" class="md-nav__link">
     <span class="md-ellipsis">
-      Create a tflite file
+      <span class="md-typeset">
+        Create a tflite file
+      </span>
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#convert-a-model-for-inference-with-tflite-micro" class="md-nav__link">
+  <a href="#turn-the-model-into-code" class="md-nav__link">
     <span class="md-ellipsis">
-      Convert a model for inference with tflite-micro
+      <span class="md-typeset">
+        Turn the model into code
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#run-the-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Run the model
+      </span>
     </span>
   </a>
   
@@ -1897,7 +2978,9 @@
         <li class="md-nav__item">
   <a href="#compilednn" class="md-nav__link">
     <span class="md-ellipsis">
-      CompiledNN
+      <span class="md-typeset">
+        CompiledNN
+      </span>
     </span>
   </a>
   
@@ -1913,21 +2996,151 @@
           
           
             <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../../.." class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+    
+    
+    
+      
+  
+  
+    
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../../logging/" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    Development
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+    
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../data_prep/" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    Deep learning
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
               <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
                 
                   
 
 
-
-<div><h1 id="how-to-deploy-tensorflow-models-on-the-nao">How to deploy Tensorflow Models on the Nao<a class="headerlink" href="#how-to-deploy-tensorflow-models-on-the-nao" title="Permanent link">¶</a></h1>
-<h2 id="tensorflow-inference-with-python">Tensorflow inference with python<a class="headerlink" href="#tensorflow-inference-with-python" title="Permanent link">¶</a></h2>
-<p>The easiest method is just to use python similar to the way we train models.</p>
-<details>
-<summary>Compile Tensorflow for Nao</summary>
+<h1 id="run-a-model-on-the-nao">Run a model on the NAO<a class="headerlink" href="#run-a-model-on-the-nao" title="Permanent link">&para;</a></h1>
+<p>There are several ways to run a neural network on the NAO. This page describes how to build each of them.</p>
+<div class="admonition warning">
+<p class="admonition-title">Only for the NAO</p>
+<p>We don't use TensorFlow on the Booster K1.</p>
+</div>
+<table>
+<thead>
+<tr>
+<th>Way</th>
+<th>Good to know</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#tensorflow-with-python">TensorFlow with Python</a></td>
+<td>The easiest, because it works like in training</td>
+</tr>
+<tr>
+<td><a href="#tensorflow-lite-with-the-c-api-v2150">TensorFlow Lite, C API</a></td>
+<td>Only one library to copy</td>
+</tr>
+<tr>
+<td><a href="#tensorflow-lite-with-c-v2150">TensorFlow Lite, C++</a></td>
+<td>About 20 libraries to copy</td>
+</tr>
+<tr>
+<td><a href="#tensorflow-lite-micro">TensorFlow Lite Micro</a></td>
+<td>The model becomes part of the program</td>
+</tr>
+<tr>
+<td><a href="#compilednn">CompiledNN</a></td>
+<td>A library from B-Human</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition gap">
+<p class="admonition-title">Missing content</p>
+<ul>
+<li>Which of these we use now, and why</li>
+<li>Speed of each way on the NAO</li>
+<li>How to run a model on the K1</li>
+</ul>
+</div>
+<h2 id="tensorflow-with-python">TensorFlow with Python<a class="headerlink" href="#tensorflow-with-python" title="Permanent link">&para;</a></h2>
+<p>Run the model with Python, just like in training. TensorFlow has to be compiled for the NAO first.</p>
+<details class="example">
+<summary>Compile TensorFlow for the NAO</summary>
 <p>Since newer tensorflow versions can't run out of the box on the Nao you have to compile it yourself. The guide is adapted from 
   <a href="https://www.tensorflow.org/install/source">the official docs</a>. For faster compilation you can compile it on 
   another machine with the same architecture and extension set. It's important that the machine does not have AVX enabled.</p>
-<pre><code> export PATH="$HOME/bin:$PATH"
+<div class="highlight"><pre><span></span><code> export PATH="$HOME/bin:$PATH"
  wget https://github.com/bazelbuild/bazelisk/releases/download/v1.11.0/bazelisk-linux-amd64
  mv bazelisk-linux-amd64 $HOME/bin/bazel
  chmod +x $HOME/bin/bazel
@@ -1939,18 +3152,20 @@
 
  bazel build --local_ram_resources=512 --local_cpu_resources=*.05 --config=opt //tensorflow/tools/pip_package:build_pip_package
  ./bazel-bin/tensorflow/tools/pip_package/build_pip_package ~/
-</code></pre>
+</code></pre></div>
 <p>Install pip package with:</p>
-<pre><code> TMPDIR=/home/nao/projects/cachedir pip install --cache-dir=/home/nao/projects/cachedir --build /home/nao/projects/cachedir tensorflow-2.8.0-cp36-cp36m-linux_x86_64.whl
-</code></pre>
-<p>Those folders must be explicitely set, otherwise you might run into problems with not enough space in the /tmp/ folder.</p>
-<p>If there is any weird problems with bazel during compilation run: <code>bazel clean --expunge</code> and then do the configure
-  step and package building again.</p>
+<div class="highlight"><pre><span></span><code> TMPDIR=/home/nao/projects/cachedir pip install --cache-dir=/home/nao/projects/cachedir --build /home/nao/projects/cachedir tensorflow-2.8.0-cp36-cp36m-linux_x86_64.whl
+</code></pre></div>
+<p>Set these folders as shown. Otherwise <code>/tmp</code> can run out of space.</p>
+<p>If the build fails for no clear reason, run <code>bazel clean --expunge</code> and start again with <code>./configure</code>.</p>
 </details>
-<p>Example inference code and the compiled pip package can be found at ... (TODO: expose the lib folder to the public)</p>
-<h2 id="tensorflow-lite-on-nao-with-c-v263">Tensorflow-Lite on Nao with C++ (&lt;= v2.6.3)<a class="headerlink" href="#tensorflow-lite-on-nao-with-c-v263" title="Permanent link">¶</a></h2>
-<p>We assume you have a Nao v6 set up with ubuntu on the nao as described elsewhere (TODO: insert link)
-2. build the tensorflow library directly on the nao robot:</p>
+<div class="admonition gap">
+<p class="admonition-title">Missing content</p>
+<p>Link to example code and to the compiled package</p>
+</div>
+<h2 id="tensorflow-lite-with-c-up-to-v263">TensorFlow Lite with C++, up to v2.6.3<a class="headerlink" href="#tensorflow-lite-with-c-up-to-v263" title="Permanent link">&para;</a></h2>
+<p>You need a NAO V6 with <a href="../../setup/robot_setup/#nao-v6">our Ubuntu image</a>.</p>
+<p><strong>1. Build the library on the robot:</strong></p>
 <div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/tensorflow/tensorflow.git<span class="w"> </span>tensorflow_src
 <span class="nb">cd</span><span class="w"> </span>tensorflow_src
 git<span class="w"> </span>checkout<span class="w"> </span><span class="m">2</span>.6.3
@@ -1959,19 +3174,14 @@ git<span class="w"> </span>checkout<span class="w"> </span><span class="m">2</sp
 </code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The only reason tensorflow 2.6.3 was choosen is that it can build with simple makefiles. We could not make the cmake stuff work.
-It was possible to build newer versions on the nao. However using the library always got compile and linker 
-problems as soon as we did not use cmake and the same folder structure as the examples.</p>
+<p>We chose version 2.6.3 because it can be built with simple makefiles. Newer versions also build on the NAO, but using them led to
+compiler and linker errors unless we used CMake and the folder structure of the examples.</p>
 </div>
-<ol>
-<li>Create a main.cpp which holds the code for the inference on the tflite model. The code is adapted 
-from <a href="https://github.com/tensorflow/tensorflow/blob/master/tensorflow/lite/examples/label_image/label_image.cc">label image example</a>
-from the official docs.</li>
-</ol>
-<details>
-<summary>Example 1</summary>
-<p>Example main.cpp without quantization</p>
-<pre><code>#include &lt;cstdio&gt;
+<p><strong>2. Write a <code>main.cpp</code> that runs the model.</strong> This one is based on the <a href="https://github.com/tensorflow/tensorflow/blob/master/tensorflow/lite/examples/label_image/label_image.cc">label image example</a>
+from TensorFlow.</p>
+<details class="example">
+<summary>main.cpp without quantization</summary>
+<div class="highlight"><pre><span></span><code>#include &lt;cstdio&gt;
 #include &lt;iostream&gt;
 
 #include "tensorflow/lite/interpreter.h"
@@ -2024,9 +3234,10 @@ int main(int argc, char* argv[]) {
 
   return 0;
 }
-</code></pre>
+</code></pre></div>
 </details>
-<h2 id="tensorflow-lite-on-nao-with-c-v2150">Tensorflow-Lite on Nao with C++ (v2.15.0)<a class="headerlink" href="#tensorflow-lite-on-nao-with-c-v2150" title="Permanent link">¶</a></h2>
+<h2 id="tensorflow-lite-with-c-v2150">TensorFlow Lite with C++, v2.15.0<a class="headerlink" href="#tensorflow-lite-with-c-v2150" title="Permanent link">&para;</a></h2>
+<p>Build it on the robot:</p>
 <div class="highlight"><pre><span></span><code>wget<span class="w"> </span>https://github.com/tensorflow/tensorflow/archive/refs/tags/v2.15.0.zip
 unzip<span class="w"> </span>v2.15.0.zip
 mkdir<span class="w"> </span>tf_build<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>tf_build
@@ -2037,19 +3248,20 @@ sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> <
 cmake<span class="w"> </span>-DCMAKE_BUILD_TYPE<span class="o">=</span>RELEASE<span class="w"> </span>-DTFLITE_ENABLE_MMAP<span class="o">=</span>ON<span class="w"> </span>-DTFLITE_ENABLE_XNNPACK<span class="o">=</span>OFF<span class="w"> </span>-DSYSTEM_FARMHASH<span class="o">=</span>OFF<span class="w"> </span>-DTFLITE_ENABLE_GPU<span class="o">=</span>OFF<span class="w"> </span>-DTFLITE_ENABLE_NNAPI<span class="o">=</span>OFF<span class="w"> </span>-DTFLITE_ENABLE_RUY<span class="o">=</span>OFF<span class="w"> </span>-DBUILD_SHARED_LIBS<span class="o">=</span>ON<span class="w"> </span>-DCMAKE_C_FLAGS<span class="o">=</span><span class="s2">"-ffast-math -funsafe-math-optimizations -march=silvermont -mtune=silvermont"</span><span class="w"> </span>-DCMAKE_CXX_FLAGS<span class="o">=</span><span class="s2">"-ffast-math -funsafe-math-optimizations -march=silvermont -mtune=silvermont"</span><span class="w"> </span>-DCMAKE_BUILD_RPATH<span class="o">=</span><span class="s2">"/home/nao/lib;."</span><span class="w"> </span>../tensorflow-2.15.0/tensorflow/lite
 cmake<span class="w"> </span>--build<span class="w"> </span>.<span class="w"> </span>-j3
 </code></pre></div>
-<p>These libs need to be copied to the <code>toolchain_nao_ubuntu\extern\lib</code> folder of the toolchain repositories.
-</p><div class="highlight"><pre><span></span><code>libabsl_strings.so               libabsl_strings_internal.so         libabsl_base.so                  libabsl_symbolize.so            libpthreadpool.so
+<p>Copy these files to <code>toolchain_nao_ubuntu/extern/lib</code> in the toolchain repositories:</p>
+<div class="highlight"><pre><span></span><code>libabsl_strings.so               libabsl_strings_internal.so         libabsl_base.so                  libabsl_symbolize.so            libpthreadpool.so
 libabsl_city.so                  libabsl_synchronization.so          libabsl_debugging_internal.so    libabsl_time.so                 libabsl_demangle_internal.so
 libabsl_time_zone.so             libabsl_hash.so                     libabsl_int128.so                libtensorflow-lite.so         libabsl_low_level_hash.so        
 libabsl_malloc_internal.so       libcpuinfo.so                       libabsl_raw_hash_set.so          libabsl_raw_logging_internal.so  libfarmhash.so                       
 libabsl_spinlock_wait.so         libfft2d_fftsg.so                   libabsl_stacktrace.so            libfft2d_fftsg2d.so          
 </code></pre></div>
-<p>To make it easy we can just grep all the header files from the tensorflow lite directory like this
-</p><div class="highlight"><pre><span></span><code>rsync<span class="w"> </span>-am<span class="w"> </span>--include<span class="o">=</span><span class="s1">'*.h'</span><span class="w"> </span>-f<span class="w"> </span><span class="s1">'hide,! */'</span><span class="w"> </span>../tensorflow-2.15.0/tensorflow/lite/<span class="w"> </span>&lt;my<span class="w"> </span>output<span class="w"> </span>path&gt;/tensorflow/lite/
+<p>Collect the header files:</p>
+<p><div class="highlight"><pre><span></span><code>rsync<span class="w"> </span>-am<span class="w"> </span>--include<span class="o">=</span><span class="s1">'*.h'</span><span class="w"> </span>-f<span class="w"> </span><span class="s1">'hide,! */'</span><span class="w"> </span>../tensorflow-2.15.0/tensorflow/lite/<span class="w"> </span>&lt;my<span class="w"> </span>output<span class="w"> </span>path&gt;/tensorflow/lite/
 </code></pre></div>
-Those header files need to be comitted to the toolchain repos in <code>toolchain_nao_ubuntu\extern\include</code>
-<h2 id="tensorflow-lite-on-nao-c-api-v2150">Tensorflow-Lite on Nao C API (v2.15.0)<a class="headerlink" href="#tensorflow-lite-on-nao-c-api-v2150" title="Permanent link">¶</a></h2>
-<p></p><div class="highlight"><pre><span></span><code>wget<span class="w"> </span>https://github.com/tensorflow/tensorflow/archive/refs/tags/v2.15.0.zip
+Commit them to the toolchain repositories in <code>toolchain_nao_ubuntu/extern/include</code>.</p>
+<h2 id="tensorflow-lite-with-the-c-api-v2150">TensorFlow Lite with the C API, v2.15.0<a class="headerlink" href="#tensorflow-lite-with-the-c-api-v2150" title="Permanent link">&para;</a></h2>
+<p>Build it on the robot:</p>
+<div class="highlight"><pre><span></span><code>wget<span class="w"> </span>https://github.com/tensorflow/tensorflow/archive/refs/tags/v2.15.0.zip
 unzip<span class="w"> </span>v2.15.0.zip
 mkdir<span class="w"> </span>tf_build<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>tf_build
 
@@ -2059,50 +3271,50 @@ sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> <
 cmake<span class="w"> </span>-DCMAKE_BUILD_TYPE<span class="o">=</span>RELEASE<span class="w"> </span>-DTFLITE_ENABLE_MMAP<span class="o">=</span>ON<span class="w"> </span>-DTFLITE_ENABLE_XNNPACK<span class="o">=</span>OFF<span class="w"> </span>-DSYSTEM_FARMHASH<span class="o">=</span>OFF<span class="w"> </span>-DTFLITE_ENABLE_GPU<span class="o">=</span>OFF<span class="w"> </span>-DTFLITE_ENABLE_NNAPI<span class="o">=</span>OFF<span class="w"> </span>-DTFLITE_ENABLE_RUY<span class="o">=</span>OFF<span class="w"> </span>-DBUILD_SHARED_LIBS<span class="o">=</span>ON<span class="w"> </span>-DCMAKE_C_FLAGS<span class="o">=</span><span class="s2">"-ffast-math -funsafe-math-optimizations -march=silvermont -mtune=silvermont"</span><span class="w"> </span>-DCMAKE_CXX_FLAGS<span class="o">=</span><span class="s2">"-ffast-math -funsafe-math-optimizations -march=silvermont -mtune=silvermont"</span><span class="w"> </span>-DCMAKE_BUILD_RPATH<span class="o">=</span><span class="s2">"/home/nao/lib;."</span><span class="w"> </span>../tensorflow-2.15.0/tensorflow/lite/c
 cmake<span class="w"> </span>--build<span class="w"> </span>.<span class="w"> </span>-j<span class="w"> </span><span class="m">2</span>
 </code></pre></div>
-These libs need to be copied to the <code>toolchain_nao_ubuntu\extern\lib</code> folder of the toolchain repositories.
-<div class="highlight"><pre><span></span><code>libtensorflowlite_c.so
+<p>Copy these files to <code>toolchain_nao_ubuntu/extern/lib</code> in the toolchain repositories:</p>
+<p><div class="highlight"><pre><span></span><code>libtensorflowlite_c.so
 </code></pre></div>
-When building like this It will first compile tensorflow lite and all its dependencies as static libs and then link them together with the C Wrapper to <code>libtensorflowlite_c.so</code>. That way we don't need to copy any other libs.
-<details>
-<summary>Compile like HTWK</summary>
-<p>HTWK do not disable all the extras and use XNNPack functionalities in their code. To do something similar we can adapt the CMAKE command like this
-  </p><div class="highlight"><pre><span></span><code>cmake<span class="w"> </span>-DCMAKE_C_FLAGS<span class="o">=</span><span class="s2">"-ffast-math -funsafe-math-optimizations -march=silvermont -mtune=silvermont"</span><span class="w"> </span>-DCMAKE_CXX_FLAGS<span class="o">=</span><span class="s2">"-ffast-math -funsafe-math-optimizations -march=silvermont -mtune=silvermont"</span><span class="w"> </span>-DCMAKE_BUILD_RPATH<span class="o">=</span><span class="s2">"/home/nao/lib;."</span><span class="w"> </span>../tensorflow-2.15.0/tensorflow/lite/c
+It already contains everything else it needs, so you don't have to copy other libraries.</p>
+<details class="example">
+<summary>Compile it like HTWK</summary>
+<p>HTWK keeps the optional parts and uses XNNPACK. To do the same, use this command:</p>
+<div class="highlight"><pre><span></span><code>cmake<span class="w"> </span>-DCMAKE_C_FLAGS<span class="o">=</span><span class="s2">"-ffast-math -funsafe-math-optimizations -march=silvermont -mtune=silvermont"</span><span class="w"> </span>-DCMAKE_CXX_FLAGS<span class="o">=</span><span class="s2">"-ffast-math -funsafe-math-optimizations -march=silvermont -mtune=silvermont"</span><span class="w"> </span>-DCMAKE_BUILD_RPATH<span class="o">=</span><span class="s2">"/home/nao/lib;."</span><span class="w"> </span>../tensorflow-2.15.0/tensorflow/lite/c
 </code></pre></div>
-  For reference: <a href="https://github.com/NaoHTWK/HTWKVision/blob/master/tflite/README">https://github.com/NaoHTWK/HTWKVision/blob/master/tflite/README</a>
-<p>It might be interesting to compare the inference speed of our vanilla tflite implementation with the one HTWK is doing.</p>
+<p>Source: <a href="https://github.com/NaoHTWK/HTWKVision/blob/master/tflite/README">README of HTWK</a>. We haven't compared the speed yet.</p>
 </details>
-<h2 id="tensorflow-lite-micro">Tensorflow-Lite Micro<a class="headerlink" href="#tensorflow-lite-micro" title="Permanent link">¶</a></h2>
-<p>This was last tested with tensorflow v2.6.3
-Make sure python3, pip and the pillow package is installed on the Nao
-</p><div class="highlight"><pre><span></span><code><span class="c1"># this is needed during tflm compilation</span>
-apt<span class="w"> </span>install<span class="w"> </span>python3,<span class="w"> </span>python3-pip<span class="w"> </span>python-is-python3
+<h2 id="tensorflow-lite-micro">TensorFlow Lite Micro<a class="headerlink" href="#tensorflow-lite-micro" title="Permanent link">&para;</a></h2>
+<p>Last tested with TensorFlow v2.6.3.</p>
+<p>Install Python and Pillow on the NAO:</p>
+<p><div class="highlight"><pre><span></span><code><span class="c1"># this is needed during tflm compilation</span>
+apt<span class="w"> </span>install<span class="w"> </span>python3<span class="w"> </span>python3-pip<span class="w"> </span>python-is-python3
 python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>pillow
 </code></pre></div>
-Compile the tflm library:
-<div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/tensorflow/tflite-micro.git<span class="w"> </span>tflm_src
+Compile the library:</p>
+<p><div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/tensorflow/tflite-micro.git<span class="w"> </span>tflm_src
 <span class="nb">cd</span><span class="w"> </span>tflm_src
 make<span class="w"> </span>-f<span class="w"> </span>tensorflow/lite/micro/tools/make/Makefile<span class="w"> </span>microlite
 </code></pre></div>
-The compiled lib will be in tflm_src/tensorflow/lite/micro/tools/make/gen/linux_x86_64_default/lib/libtensorflow-microlite.a
-<h3 id="create-a-tflite-file">Create a tflite file<a class="headerlink" href="#create-a-tflite-file" title="Permanent link">¶</a></h3>
-<p>TODO explain exporter options</p>
-<h3 id="convert-a-model-for-inference-with-tflite-micro">Convert a model for inference with tflite-micro<a class="headerlink" href="#convert-a-model-for-inference-with-tflite-micro" title="Permanent link">¶</a></h3>
-<p></p><div class="highlight"><pre><span></span><code>xxd<span class="w"> </span>-i<span class="w"> </span>cool_model.tflite<span class="w"> </span>&gt;<span class="w"> </span>my_model.cc
+The result is <code>tflm_src/tensorflow/lite/micro/tools/make/gen/linux_x86_64_default/lib/libtensorflow-microlite.a</code>.</p>
+<h3 id="create-a-tflite-file">Create a tflite file<a class="headerlink" href="#create-a-tflite-file" title="Permanent link">&para;</a></h3>
+<div class="admonition gap">
+<p class="admonition-title">Missing content</p>
+<p>How to export a model, and which options to use</p>
+</div>
+<h3 id="turn-the-model-into-code">Turn the model into code<a class="headerlink" href="#turn-the-model-into-code" title="Permanent link">&para;</a></h3>
+<p><div class="highlight"><pre><span></span><code>xxd<span class="w"> </span>-i<span class="w"> </span>cool_model.tflite<span class="w"> </span>&gt;<span class="w"> </span>my_model.cc
 </code></pre></div>
-this will produce something like this:
-<div class="highlight"><pre><span></span><code>unsigned<span class="w"> </span>char<span class="w"> </span>cool_model_tflite<span class="o">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">{</span>
-<span class="w">  </span>0x18,<span class="w"> </span>0x00,<span class="w"> </span>0x00,<span class="w"> </span>0x00,<span class="w"> </span>0x54,<span class="w"> </span>0x46,<span class="w"> </span>0x4c,<span class="w"> </span>0x33,<span class="w"> </span>0x00,<span class="w"> </span>0x00,<span class="w"> </span>0x0e,<span class="w"> </span>0x00,
-<span class="w">  </span>//<span class="w"> </span>&lt;Lines<span class="w"> </span>omitted&gt;
-<span class="o">}</span><span class="p">;</span>
-unsigned<span class="w"> </span>int<span class="w"> </span><span class="nv">cool_model_tflite_len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">18200</span><span class="p">;</span>
+The option <code>-i</code> writes the model as a C array:</p>
+<div class="highlight"><pre><span></span><code><span class="kt">unsigned</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">cool_model_tflite</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="mh">0x18</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="mh">0x54</span><span class="p">,</span><span class="w"> </span><span class="mh">0x46</span><span class="p">,</span><span class="w"> </span><span class="mh">0x4c</span><span class="p">,</span><span class="w"> </span><span class="mh">0x33</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="mh">0x0e</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span>
+<span class="w">  </span><span class="c1">// &lt;Lines omitted&gt;</span>
+<span class="p">};</span>
+<span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">cool_model_tflite_len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">18200</span><span class="p">;</span>
 </code></pre></div>
-The <code>-i</code> in the xxd command tells it to output the hexdump in c include file style.
-<p>For creating cpp code for basic inference the hello world example from the tflite micro repo is good start.
-<a href="https://github.com/tensorflow/tflite-micro/blob/main/tensorflow/lite/micro/examples/hello_world/hello_world_test.cc">tflm</a></p>
-<details>
-<summary>Example 1</summary>
-<p>Example main.cpp without quantization</p>
-<pre><code>    #include &lt;math.h&gt;
+<h3 id="run-the-model">Run the model<a class="headerlink" href="#run-the-model" title="Permanent link">&para;</a></h3>
+<p>The <a href="https://github.com/tensorflow/tflite-micro/blob/main/tensorflow/lite/micro/examples/hello_world/hello_world_test.cc">hello world example</a> of TensorFlow Lite Micro is a good start.</p>
+<details class="example">
+<summary>main.cpp without quantization</summary>
+<div class="highlight"><pre><span></span><code>    #include &lt;math.h&gt;
     #include &lt;iostream&gt;
     #include "tensorflow/lite/micro/all_ops_resolver.h"
     #include "my_model.cc"
@@ -2143,33 +3355,33 @@ The <code>-i</code> in the xxd command tells it to output the hexdump in c inclu
 
            return 0;
     }
-</code></pre>
+</code></pre></div>
 </details>
-<details>
-<summary>Example 2</summary>
-<p>TODO: create an example with quantization</p>
-</details>
-<p>Those examples can be compiled with:
-</p><div class="highlight"><pre><span></span><code>g++<span class="w"> </span>main.cpp<span class="w"> </span>-std<span class="o">=</span>c++11<span class="w"> </span><span class="se">\</span>
+<div class="admonition gap">
+<p class="admonition-title">Missing content</p>
+<p>An example with quantization</p>
+</div>
+<p>Compile the example:</p>
+<p><div class="highlight"><pre><span></span><code>g++<span class="w"> </span>main.cpp<span class="w"> </span>-std<span class="o">=</span>c++11<span class="w"> </span><span class="se">\</span>
 -L&lt;path<span class="w"> </span>to<span class="w"> </span>folder<span class="w"> </span>where<span class="w"> </span>libtensorflow-microlite.lib<span class="w"> </span>is&gt;<span class="w"> </span><span class="se">\</span>
 -I&lt;path<span class="w"> </span>to<span class="w"> </span>tflm<span class="w"> </span>repo&gt;<span class="w"> </span><span class="se">\</span>
 -I&lt;path<span class="w"> </span>to<span class="w"> </span>flatbuffers<span class="w"> </span>include<span class="w"> </span>folder&gt;<span class="w"> </span><span class="se">\</span>
 -ltensorflow-microlite<span class="w"> </span><span class="se">\</span>
 -DTF_LITE_STATIC_MEMORY
 </code></pre></div>
-The last line is especially important. Without it you will get unpredictable behavior using this code.
-<h2 id="compilednn">CompiledNN<a class="headerlink" href="#compilednn" title="Permanent link">¶</a></h2>
-<p>CompiledNN is a library from B-Human. You can compile it on the Nao itself with:</p>
+Don't leave out <code>-DTF_LITE_STATIC_MEMORY</code>. Without it, the program behaves unpredictably.</p>
+<h2 id="compilednn">CompiledNN<a class="headerlink" href="#compilednn" title="Permanent link">&para;</a></h2>
+<p>CompiledNN is a library from B-Human. Compile it on the NAO:</p>
 <div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/bhuman/CompiledNN.git
 <span class="nb">cd</span><span class="w"> </span>CompiledNN
-mkdir<span class="w"> </span>
+mkdir<span class="w"> </span>build<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>build
 cmake<span class="w"> </span>..
 make
 make<span class="w"> </span>install
 </code></pre></div>
-<details>
-<summary>Example main.cpp</summary>
-<pre><code>    #include &lt;CompiledNN/Model.h&gt;
+<details class="example">
+<summary>main.cpp</summary>
+<div class="highlight"><pre><span></span><code>    #include &lt;CompiledNN/Model.h&gt;
     #include &lt;CompiledNN/CompiledNN.h&gt;
     #include &lt;iostream&gt;
     #include &lt;chrono&gt;
@@ -2222,15 +3434,17 @@ make<span class="w"> </span>install
       std::cout &lt;&lt; nn.output(0)[0] &lt;&lt; std::endl;
       return 0;
     }
-</code></pre>
+</code></pre></div>
 </details>
-<details>
-<summary>Example compile command</summary>
-<pre><code>    g++ main.cpp -std=c++14 \
+<details class="example">
+<summary>Compile it</summary>
+<div class="highlight"><pre><span></span><code>    g++ main.cpp -std=c++14 \
     -L/usr/lib/x86_64-linux-gnu/hdf5/serial \
     -lCompiledNN -lprotobuf -lhdf5 -lrt -O3
-</code></pre>
-</details></div>
+</code></pre></div>
+</details>
+
+
 
 
 
@@ -2248,34 +3462,74 @@ make<span class="w"> </span>install
             </div>
           
           
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
       </main>
       
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
-
-<!-- Footer -->
-<footer class="md-footer">
-
-  <!-- The base theme links to previous and/or next page, we omit that here. -->
-
-  <!-- Further information -->
+          
+          <a href="../training/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Train a model">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Train a model
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../other_teams/" class="md-footer__link md-footer__link--next" aria-label="Next: Use code from other teams">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Use code from other teams
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
-
-      <!-- Copyright and theme information -->
-      <div class="md-footer-copyright">
-        
-        Made with
-        <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
-          Material for MkDocs
-        </a>
-        
-      </div>
-
-      <!-- Social links -->
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
       
+        
 <div class="md-social">
   
     
@@ -2286,7 +3540,7 @@ make<span class="w"> </span>install
       
     
     <a href="https://twitter.com/naoteamhumboldt" target="_blank" rel="noopener" title="twitter.com" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M459.4 151.7c.3 4.5.3 9.1.3 13.6 0 138.7-105.6 298.6-298.6 298.6-59.5 0-114.7-17.2-161.1-47.1 8.4 1 16.6 1.3 25.3 1.3 49.1 0 94.2-16.6 130.3-44.8-46.1-1-84.8-31.2-98.1-72.8 6.5 1 13 1.6 19.8 1.6 9.4 0 18.8-1.3 27.6-3.6-48.1-9.7-84.1-52-84.1-103v-1.3c14 7.8 30.2 12.7 47.4 13.3-28.3-18.8-46.8-51-46.8-87.4 0-19.5 5.2-37.4 14.3-53C87.4 130.8 165 172.4 252.1 176.9c-1.6-7.8-2.6-15.9-2.6-24C249.5 95.1 296.3 48 354.4 48c30.2 0 57.5 12.7 76.7 33.1 23.7-4.5 46.5-13.3 66.6-25.3-7.8 24.4-24.4 44.8-46.1 57.8 21.1-2.3 41.6-8.1 60.4-16.2-14.3 20.8-32.2 39.3-52.6 54.3"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M459.4 151.7c.3 4.5.3 9.1.3 13.6 0 138.7-105.6 298.6-298.6 298.6-59.5 0-114.7-17.2-161.1-47.1 8.4 1 16.6 1.3 25.3 1.3 49.1 0 94.2-16.6 130.3-44.8-46.1-1-84.8-31.2-98.1-72.8 6.5 1 13 1.6 19.8 1.6 9.4 0 18.8-1.3 27.6-3.6-48.1-9.7-84.1-52-84.1-103v-1.3c14 7.8 30.2 12.7 47.4 13.3-28.3-18.8-46.8-51-46.8-87.4 0-19.5 5.2-37.4 14.3-53C87.4 130.8 165 172.4 252.1 176.9c-1.6-7.8-2.6-15.9-2.6-24C249.5 95.1 296.3 48 354.4 48c30.2 0 57.5 12.7 76.7 33.1 23.7-4.5 46.5-13.3 66.6-25.3-7.8 24.4-24.4 44.8-46.1 57.8 21.1-2.3 41.6-8.1 60.4-16.2-14.3 20.8-32.2 39.3-52.6 54.3"/></svg>
     </a>
   
     
@@ -2297,7 +3551,7 @@ make<span class="w"> </span>install
       
     
     <a href="https://github.com/BerlinUnited" target="_blank" rel="noopener" title="github.com" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
     </a>
   
     
@@ -2308,7 +3562,7 @@ make<span class="w"> </span>install
       
     
     <a href="https://www.youtube.com/user/teamhumboldt" target="_blank" rel="noopener" title="www.youtube.com" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M549.7 124.1c-6.2-23.7-24.8-42.3-48.3-48.6C458.9 64 288.1 64 288.1 64S117.3 64 74.7 75.5c-23.5 6.3-42 24.9-48.3 48.6C15 167 15 256.4 15 256.4s0 89.4 11.4 132.3c6.3 23.6 24.8 41.5 48.3 47.8C117.3 448 288.1 448 288.1 448s170.8 0 213.4-11.5c23.5-6.3 42-24.2 48.3-47.8 11.4-42.9 11.4-132.3 11.4-132.3s0-89.4-11.4-132.3zM232.2 337.6V175.2l142.7 81.2z"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M549.7 124.1c-6.2-23.7-24.8-42.3-48.3-48.6C458.9 64 288.1 64 288.1 64S117.3 64 74.7 75.5c-23.5 6.3-42 24.9-48.3 48.6C15 167 15 256.4 15 256.4s0 89.4 11.4 132.3c6.3 23.6 24.8 41.5 48.3 47.8C117.3 448 288.1 448 288.1 448s170.8 0 213.4-11.5c23.5-6.3 42-24.2 48.3-47.8 11.4-42.9 11.4-132.3 11.4-132.3s0-89.4-11.4-132.3zM232.2 337.6V175.2l142.7 81.2z"/></svg>
     </a>
   
     
@@ -2319,30 +3573,35 @@ make<span class="w"> </span>install
       
     
     <a href="https://www.instagram.com/naoteamhumboldt" target="_blank" rel="noopener" title="www.instagram.com" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M224.3 141a115 115 0 1 0-.6 230 115 115 0 1 0 .6-230m-.6 40.4a74.6 74.6 0 1 1 .6 149.2 74.6 74.6 0 1 1-.6-149.2m93.4-45.1a26.8 26.8 0 1 1 53.6 0 26.8 26.8 0 1 1-53.6 0m129.7 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8M399 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M224.3 141a115 115 0 1 0-.6 230 115 115 0 1 0 .6-230m-.6 40.4a74.6 74.6 0 1 1 .6 149.2 74.6 74.6 0 1 1-.6-149.2m93.4-45.1a26.8 26.8 0 1 1 53.6 0 26.8 26.8 0 1 1-53.6 0m129.7 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8M399 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1"/></svg>
     </a>
   
 </div>
+      
     </div>
   </div>
 </footer>
       
     </div>
-    <div class="md-dialog" data-md-component="dialog">
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
     
     
       
-      <script id="__config" type="application/json">{"base": "../../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "toc.follow"], "search": "../../../assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../../..","features":["content.code.copy","content.tabs.link","navigation.footer","navigation.path","navigation.sections","navigation.tabs","navigation.tabs.sticky","navigation.top","search.highlight","toc.follow"],"redirect":null,"search":"../../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.f55a23d4.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.3509a7a6.min.js"></script>
+      
       
         <script src="../../../javascripts/config.js"></script>
-      
-        <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
       
         <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
       

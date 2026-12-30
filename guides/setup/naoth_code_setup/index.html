@@ -1,4 +1,6 @@
 
+
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
@@ -8,26 +10,39 @@
       
       
       
+        <link rel="canonical" href="https://docs.berlinunited.org/guides/setup/naoth_code_setup/">
+      
+      
+      
       
         <link rel="prev" href="../../onboarding/">
       
       
-        <link rel="next" href="../robot_setup/">
+        <link rel="next" href="../nao_config/">
+      
+      
+        
       
       
       <link rel="icon" href="../../../img/favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.23">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
-        <title>NaoTH Development Setup - Berlin United - Documentation</title>
+        <title>Set up your computer - Berlin United - Documentation</title>
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.84d31ad4.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.06af60db.min.css">
+      
+      <link rel="stylesheet" href="../../../assets/stylesheets/modern/main.537d608f.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
       
       
 
@@ -41,18 +56,17 @@
         
         
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
-        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
       
     
     
       <link rel="stylesheet" href="../../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
 
-    
     
     
   </head>
@@ -65,19 +79,16 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
-    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
     <div data-md-component="skip">
-      
-        
-        <a href="#naoth-development-setup" class="md-skip">
-          Skip to content
-        </a>
-      
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
     </div>
     <div data-md-component="announce">
       
@@ -92,12 +103,13 @@
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../../.." title="Berlin United - Documentation" class="md-header__button md-logo" aria-label="Berlin United - Documentation" data-md-component="logo">
       
-  <img src="../../../img/favicon.ico" alt="logo">
+  <img src="../../../img/favicon.ico" alt="Berlin United - Documentation">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
       
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -109,7 +121,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              NaoTH Development Setup
+              Set up your computer
             
           </span>
         </div>
@@ -122,20 +134,20 @@
     
     
     
-    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
     
       <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 6H7c-3.31 0-6 2.69-6 6s2.69 6 6 6h10c3.31 0 6-2.69 6-6s-2.69-6-6-6m0 10H7c-2.21 0-4-1.79-4-4s1.79-4 4-4h10c2.21 0 4 1.79 4 4s-1.79 4-4 4M7 9c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
       </label>
     
   
     
     
     
-    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="blue"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
     
       <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h10a5 5 0 0 0 5-5 5 5 0 0 0-5-5m0 8a3 3 0 0 1-3-3 3 3 0 0 1 3-3 3 3 0 0 1 3 3 3 3 0 0 1-3 3"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
       </label>
     
   
@@ -147,7 +159,23 @@
     
     
     
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
     
+    <div class="md-header__source">
+      
+    </div>
   </nav>
   
     
@@ -165,10 +193,7 @@
       <a href="../../.." class="md-tabs__link">
         
   
-  
-    
-  
-  Welcome to Berlin United
+  Home
 
       </a>
     </li>
@@ -179,81 +204,153 @@
   
   
   
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../../teamreport/" class="md-tabs__link">
-          
-  
-  
-  Teamreport
-
-        </a>
-      </li>
     
   
-
+  
+    
       
-        
-  
-  
-  
-  
     
-    
-      <li class="md-tabs__item">
-        <a href="../../../naoth_tools/rc/" class="md-tabs__link">
-          
-  
-  
-  Tooling
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../../visual-analytics/vat_setup/" class="md-tabs__link">
-          
-  
-  
-  Visual Analytics
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-    
-  
-  
     
     
       <li class="md-tabs__item md-tabs__item--active">
         <a href="../../onboarding/" class="md-tabs__link">
           
   
-  
-  Guides
+  Getting started
 
         </a>
       </li>
     
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../robot_handling/" class="md-tabs__link">
+          
+  
+  Robots
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+    
+    
+    
+      
+  
+  
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../logging/" class="md-tabs__link">
+          
+  
+  Development
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+    
+    
+    
+      
+  
+  
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../naoth_tools/rc/" class="md-tabs__link">
+          
+  
+  Tools
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../teamreport/" class="md-tabs__link">
+          
+  
+  Team report
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../contributing/" class="md-tabs__link">
+        
+  
+  Contributing
+
+      </a>
+    </li>
   
 
       
@@ -287,7 +384,7 @@
   <label class="md-nav__title" for="__drawer">
     <a href="../../.." title="Berlin United - Documentation" class="md-nav__button md-logo" aria-label="Berlin United - Documentation" data-md-component="logo">
       
-  <img src="../../../img/favicon.ico" alt="logo">
+  <img src="../../../img/favicon.ico" alt="Berlin United - Documentation">
 
     </a>
     Berlin United - Documentation
@@ -307,639 +404,16 @@
   
   
   <span class="md-ellipsis">
-    Welcome to Berlin United
+    
+  
+  Home
+
     
   </span>
+  
   
 
       </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-    
-    
-      
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
-        
-          
-          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    Teamreport
-    
-  </span>
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2">
-            <span class="md-nav__icon md-icon"></span>
-            Teamreport
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../teamreport/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Welcome
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../teamreport/introduction/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Introduction
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../teamreport/architecture_intro/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Architecture
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../teamreport/debugging/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Debugging and Tools
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../teamreport/vision/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Visual Perception
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../teamreport/modeling/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Modeling
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../teamreport/motion/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Motion Control
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../teamreport/behavior/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Behavior
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../teamreport/bibliography/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Bibliography
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-    
-    
-      
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
-        
-          
-          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    Tooling
-    
-  </span>
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3">
-            <span class="md-nav__icon md-icon"></span>
-            Tooling
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../naoth_tools/rc/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    RobotControl
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../naoth_tools/naoscp/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    NaoSCP
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../naoth_tools/xabsleditor/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Xabsleditor
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../naoth_tools/simspark/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Simspark
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../naoth_tools/webots/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Webots
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../naoth_tools/gitlab-ci/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Gitlab CI
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../naoth_tools/lab-trackingsystem/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    NaoTH Tracking System
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../robocup_tools/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    RoboCup Project
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../robocup_tools/game_recording/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Game Recording
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-    
-    
-      
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
-        
-          
-          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    Visual Analytics
-    
-  </span>
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4">
-            <span class="md-nav__icon md-icon"></span>
-            Visual Analytics
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../visual-analytics/vat_setup/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Developer Setup
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../visual-analytics/logcrawler/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Logcrawler
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../visual-analytics/logstructure/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Log Structure
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
     </li>
   
 
@@ -960,6 +434,8 @@
         
         
       
+      
+        
       
     
     
@@ -967,31 +443,39 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
             
   
   
   <span class="md-ellipsis">
-    Guides
+    
+  
+  Getting started
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_5">
-            <span class="md-nav__icon md-icon"></span>
-            Guides
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Getting started
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1002,62 +486,23 @@
   
   
   <span class="md-ellipsis">
-    Joining the team
+    
+  
+  Join the team
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
-  
-  
-    
-  
-  
-  
-    
-    
-    
-    
-      
-      
-    
-    
-    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" checked>
-        
-          
-          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    Setup
-    
-  </span>
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_5_2">
-            <span class="md-nav__icon md-icon"></span>
-            Setup
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
+                  
   
   
     
@@ -1066,7 +511,7 @@
   
     <li class="md-nav__item md-nav__item--active">
       
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
       
       
         
@@ -1077,29 +522,38 @@
   
   
   <span class="md-ellipsis">
-    NaoTH Development Setup
+    
+  
+  Set up your computer
+
     
   </span>
+  
   
 
           <span class="md-nav__icon md-icon"></span>
         </label>
       
-      <a href="./" class="md-nav__link md-nav__link--active">
+      <a href="././" class="md-nav__link md-nav__link--active">
         
   
   
   <span class="md-ellipsis">
-    NaoTH Development Setup
+    
+  
+  Set up your computer
+
     
   </span>
+  
   
 
       </a>
       
         
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -1108,32 +562,44 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#smartgit" class="md-nav__link">
+  <a href="#install-the-software" class="md-nav__link">
     <span class="md-ellipsis">
-      SmartGit
+      <span class="md-typeset">
+        Install the software
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Install the software">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#optional-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Optional tools
+      </span>
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#prerequisites" class="md-nav__link">
-    <span class="md-ellipsis">
-      Prerequisites
-    </span>
-  </a>
+        
+      </ul>
+    </nav>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#toolchain-setup" class="md-nav__link">
+  <a href="#set-up-the-toolchain" class="md-nav__link">
     <span class="md-ellipsis">
-      Toolchain Setup
+      <span class="md-typeset">
+        Set up the toolchain
+      </span>
     </span>
   </a>
   
@@ -1142,35 +608,88 @@
         <li class="md-nav__item">
   <a href="#clone-and-build" class="md-nav__link">
     <span class="md-ellipsis">
-      Clone and build
+      <span class="md-typeset">
+        Clone and build
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Clone and build">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#for-your-computer" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        For your computer
+      </span>
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#additional-tools-for-development" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#for-the-nao" class="md-nav__link">
     <span class="md-ellipsis">
-      Additional tools for development
+      <span class="md-typeset">
+        For the NAO
+      </span>
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#set-up-the-other-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Set up the other tools
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Set up the other tools">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#code-completion-in-vs-code-on-linux" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Code completion in VS Code on Linux
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
         <li class="md-nav__item">
   <a href="#known-issues" class="md-nav__link">
     <span class="md-ellipsis">
-      Known Issues
+      <span class="md-typeset">
+        Known issues
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Known Issues">
+    <nav class="md-nav" aria-label="Known issues">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#premake" class="md-nav__link">
     <span class="md-ellipsis">
-      Premake
+      <span class="md-typeset">
+        Premake
+      </span>
     </span>
   </a>
   
@@ -1179,7 +698,9 @@
           <li class="md-nav__item">
   <a href="#java" class="md-nav__link">
     <span class="md-ellipsis">
-      Java
+      <span class="md-typeset">
+        Java
+      </span>
     </span>
   </a>
   
@@ -1188,7 +709,9 @@
           <li class="md-nav__item">
   <a href="#netbeans" class="md-nav__link">
     <span class="md-ellipsis">
-      Netbeans
+      <span class="md-typeset">
+        NetBeans
+      </span>
     </span>
   </a>
   
@@ -1206,33 +729,10 @@
     </li>
   
 
-              
-            
+                
               
                 
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../robot_setup/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    NAO setup and deployment
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
+                  
   
   
   
@@ -1243,27 +743,148 @@
   
   
   <span class="md-ellipsis">
-    Configuration Files
+    
+  
+  Configuration files
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
+                
               
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4" id="__nav_2_4_label" tabindex="">
             
-          </ul>
-        </nav>
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How we work
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  How we work
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../coding_guidelines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Coding guidelines
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../git-hooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Git hooks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
-              
                 
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
   
   
   
@@ -1273,6 +894,1351 @@
     
     
       
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Robots
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Robots
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../robot_handling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Handle a robot
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--incomplete" title="This page is incomplete">
+    </span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Booster K1
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Booster K1
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../booster_setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Set up and deploy to the K1
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../robots/Booster_K1_Hardware_Information/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  K1 hardware
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--incomplete" title="This page is incomplete">
+    </span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reinforcement_learning/getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Train the K1 to walk
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  NAO
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  NAO
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../robot_setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Set up and deploy to the NAO
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../robots/known-robot-issues/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Known issues with the NAO
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Development
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Development
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_1" id="__nav_4_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Logs
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_1">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Logs
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../logging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How robots record logs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../working-with-logfiles/working-with-logfiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Work with logs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Behavior
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Behavior
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../calibration/action_selection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tune the action selection
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../obstacle_detection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Obstacles and path planning
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--incomplete" title="This page is incomplete">
+    </span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Motion
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Motion
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../keyframe_motions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Keyframe motions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adding_kick_types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Add a kick to the walk
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Audio
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Audio
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../working-with-sound/working-with-sound/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sound
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Deep learning
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Deep learning
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deeplearning/data_prep/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Prepare training data
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deeplearning/training/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Train a model
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deeplearning/deep_learning_deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Run a model on the NAO
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../other_teams/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Use code from other teams
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--incomplete" title="This page is incomplete">
+    </span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tools
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Tools
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_1" id="__nav_5_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Robot tools
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_1">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Robot tools
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../naoth_tools/rc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  RobotControl
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../naoth_tools/xabsleditor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  XabslEditor
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../naoth_tools/naoscp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  NaoSCP
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Simulators
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Simulators
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../naoth_tools/simspark/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  SimSpark
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../naoth_tools/webots/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Webots
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--incomplete" title="This page is incomplete">
+    </span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
       
     
     
@@ -1288,100 +2254,137 @@
   
   
   <span class="md-ellipsis">
-    Working With Robots
+    
+  
+  Recording
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_3">
-            <span class="md-nav__icon md-icon"></span>
-            Working With Robots
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Recording
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../robot_handling/" class="md-nav__link">
+      <a href="../../../robocup_tools/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Handling the Robot
+    
+  
+  Recording games
+
     
   </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--incomplete" title="This page is incomplete">
+    </span>
+  
+
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../robots/known-robot-issues/" class="md-nav__link">
+      <a href="../../../robocup_tools/game_recording/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Known Issues with Robots
+    
+  
+  Record a game on video
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../reinforcement_learning/getting_started/" class="md-nav__link">
+      <a href="../../../naoth_tools/lab-trackingsystem/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    RL for Booster Walking
+    
+  
+  Tracking system in the lab
+
     
   </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--incomplete" title="This page is incomplete">
+    </span>
+  
+
   
 
       </a>
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1391,6 +2394,8 @@
     
     
       
+      
+        
       
     
     
@@ -1406,192 +2411,145 @@
   
   
   <span class="md-ellipsis">
-    Calibrating Parameters
+    
+  
+  Servers and CI
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_4">
-            <span class="md-nav__icon md-icon"></span>
-            Calibrating Parameters
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Servers and CI
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../calibration/action_selection/" class="md-nav__link">
+      <a href="../../../naoth_tools/gitlab-ci/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Action Selection
+    
+  
+  GitLab CI
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../naoth_tools/k8s/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Kubernetes cluster
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--incomplete" title="This page is incomplete">
+    </span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../naoth_tools/nvidia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  NVIDIA driver on the lab servers
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--incomplete" title="This page is incomplete">
+    </span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
-              
                 
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../working-with-logfiles/working-with-logfiles/" class="md-nav__link">
+              
+            </ul>
+          </nav>
         
-  
-  
-  <span class="md-ellipsis">
-    Working with logfiles
-    
-  </span>
-  
-
-      </a>
+      
     </li>
   
 
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../working-with-sound/working-with-sound/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Sound
     
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../logging/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Logging
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../obstacle_detection/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Obstacle Detection and Pathplanning
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../keyframe_motions/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Keyframe Motions
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../other_teams/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    Setup code from other teams
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
+      
+      
   
   
   
@@ -1601,6 +2559,8 @@
     
     
       
+      
+        
       
     
     
@@ -1608,204 +2568,310 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_11" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
         
           
-          <label class="md-nav__link" for="__nav_5_11" id="__nav_5_11_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
             
   
   
   <span class="md-ellipsis">
-    Code Conventions
+    
+  
+  Team report
+
     
   </span>
+  
   
 
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_11_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_11">
-            <span class="md-nav__icon md-icon"></span>
-            Code Conventions
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Team report
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../coding_guidelines/" class="md-nav__link">
+      <a href="../../../teamreport/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Coding Guidelines
+    
+  
+  Team report
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../git-hooks/" class="md-nav__link">
+      <a href="../../../teamreport/introduction/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Git-Hooks
+    
+  
+  The team
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
+                
               
                 
-  
-  
-  
-  
-    
-    
-    
-    
-      
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_12" >
-        
-          
-          <label class="md-nav__link" for="__nav_5_12" id="__nav_5_12_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    Deep Learning
-    
-  </span>
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_12_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_12">
-            <span class="md-nav__icon md-icon"></span>
-            Deep Learning
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../deeplearning/training/" class="md-nav__link">
+      <a href="../../../teamreport/architecture_intro/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Training Deep Learning Models
+    
+  
+  Architecture
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../deeplearning/data_prep/" class="md-nav__link">
+      <a href="../../../teamreport/vision/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Data Prep for Deep Learning
+    
+  
+  Visual Perception
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../deeplearning/deep_learning_deployment/" class="md-nav__link">
+      <a href="../../../teamreport/modeling/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    How to deploy Tensorflow Models on the Nao
+    
+  
+  Modeling
+
     
   </span>
+  
   
 
       </a>
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../teamreport/behavior/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Behavior
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../teamreport/motion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Motion Control
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../teamreport/debugging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Debugging and Tools
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../teamreport/bibliography/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Bibliography
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
-          </ul>
-        </nav>
+    
       
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Contributing
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -1820,10 +2886,24 @@
               
               <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
                 <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
                   <div class="md-sidebar__inner">
                     
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -1832,32 +2912,44 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#smartgit" class="md-nav__link">
+  <a href="#install-the-software" class="md-nav__link">
     <span class="md-ellipsis">
-      SmartGit
+      <span class="md-typeset">
+        Install the software
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Install the software">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#optional-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Optional tools
+      </span>
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#prerequisites" class="md-nav__link">
-    <span class="md-ellipsis">
-      Prerequisites
-    </span>
-  </a>
+        
+      </ul>
+    </nav>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#toolchain-setup" class="md-nav__link">
+  <a href="#set-up-the-toolchain" class="md-nav__link">
     <span class="md-ellipsis">
-      Toolchain Setup
+      <span class="md-typeset">
+        Set up the toolchain
+      </span>
     </span>
   </a>
   
@@ -1866,35 +2958,88 @@
         <li class="md-nav__item">
   <a href="#clone-and-build" class="md-nav__link">
     <span class="md-ellipsis">
-      Clone and build
+      <span class="md-typeset">
+        Clone and build
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Clone and build">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#for-your-computer" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        For your computer
+      </span>
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#additional-tools-for-development" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#for-the-nao" class="md-nav__link">
     <span class="md-ellipsis">
-      Additional tools for development
+      <span class="md-typeset">
+        For the NAO
+      </span>
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#set-up-the-other-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Set up the other tools
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Set up the other tools">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#code-completion-in-vs-code-on-linux" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Code completion in VS Code on Linux
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
         <li class="md-nav__item">
   <a href="#known-issues" class="md-nav__link">
     <span class="md-ellipsis">
-      Known Issues
+      <span class="md-typeset">
+        Known issues
+      </span>
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Known Issues">
+    <nav class="md-nav" aria-label="Known issues">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#premake" class="md-nav__link">
     <span class="md-ellipsis">
-      Premake
+      <span class="md-typeset">
+        Premake
+      </span>
     </span>
   </a>
   
@@ -1903,7 +3048,9 @@
           <li class="md-nav__item">
   <a href="#java" class="md-nav__link">
     <span class="md-ellipsis">
-      Java
+      <span class="md-typeset">
+        Java
+      </span>
     </span>
   </a>
   
@@ -1912,7 +3059,9 @@
           <li class="md-nav__item">
   <a href="#netbeans" class="md-nav__link">
     <span class="md-ellipsis">
-      Netbeans
+      <span class="md-typeset">
+        NetBeans
+      </span>
     </span>
   </a>
   
@@ -1933,362 +3082,342 @@
           
           
             <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../../.." class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../../onboarding/" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    Getting started
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
               <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
                 
                   
 
 
-
-<div><h1 id="naoth-development-setup">NaoTH Development Setup<a class="headerlink" href="#naoth-development-setup" title="Permanent link">¶</a></h1>
-<h2 id="smartgit">SmartGit<a class="headerlink" href="#smartgit" title="Permanent link">¶</a></h2>
-<p>SmartGit is a git-client used by our team. It can be used for free for non-profit and academic projects.</p>
-<ul>
-<li>Download SmartGit:<ul>
-<li><a href="https://www.syntevo.com/smartgit/">https://www.syntevo.com/smartgit/</a></li>
-</ul>
-</li>
-<li>Register an academic license: (e.g., use your university email address)<ul>
-<li><a href="https://www.syntevo.com/register-non-commercial/#academic">https://www.syntevo.com/register-non-commercial/#academic</a></li>
-</ul>
-</li>
-</ul>
-<h2 id="prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">¶</a></h2>
-<p>You need to install a bunch of software before being able to develop code for the NAO robot.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">Linux</label><label for="__tabbed_1_2">Windows</label></div>
-<div class="tabbed-content">
-<div class="tabbed-block">
-<p>In Linux you need the following dependencies: cmake, gcc and g++ compiler, zlib, qtcreator, git, gettext, java, netbeans, libreadline-dev.</p>
-<details>
-<summary>NOTE: Cmake 4.x seems to raise compiler error, use 3.x</summary>
-<ul>
-<li>download latest 3.x release: <a href="https://cmake.org/download/">https://cmake.org/download/</a></li>
-<li>check the PATH environment variable, if it contains <code>~/.local/bin</code><ul>
-<li><code>echo $PATH | grep ".local/bin"</code></li>
-<li>it should be before the system paths</li>
-</ul>
-</li>
-<li>install  or copy it to <code>~/.local/</code></li>
-</ul>
-</details>
+<h1 id="set-up-your-computer">Set up your computer<a class="headerlink" href="#set-up-your-computer" title="Permanent link">&para;</a></h1>
+<p>Install what you need to build our code, run it in a simulator and copy it to a robot.</p>
 <div class="admonition note">
-<p class="admonition-title">Note</p>
-<ul>
-<li><code>gettext</code> is needed for compiling glib  </li>
-<li><code>libreadline-dev</code> is needed for our LUA experiments.  </li>
-<li>We currently supported openjdk version is 21 (LTS). Other versions migth work but are not guaranteed to.</li>
-<li>For the VideoAnalyzer-Dialog in RobotControl it is potentially necessary to install <code>ffmpeg-compat-55</code> package (Arch) see
-    <a href="https://wiki.archlinux.org/index.php/java#JavaFX.27s_MediaPlayer_constructor_throws_an_exception">here</a></li>
-</ul>
+<p class="admonition-title">NAO or Booster K1?</p>
+<p>This page describes the setup for the NAO and the simulators. To build for the K1, install the packages under
+<a href="#install-the-software">Install the software</a>, then continue with <a href="../booster_setup/">Set up and deploy to the K1</a>.</p>
 </div>
-<p>You can install them in Ubuntu with this:
-</p><div class="highlight"><pre><span></span><code><span class="c1"># java: currently supported openjdk version is 21 (LTS).</span>
-<span class="c1"># Other versions migth work but are not guaranteed to.</span>
-sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>default-jdk<span class="w"> </span>openjfx<span class="w"> </span>netbeans
-
-<span class="c1"># c++ compile</span>
-sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>build-essential<span class="w"> </span>cmake<span class="w"> </span>-y
-<span class="c1"># c++ cross-compilation (for robots)</span>
-sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>clang<span class="w"> </span>llvm<span class="w"> </span>lld<span class="w"> </span>-y
-<span class="c1"># c++ essential libs</span>
-sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>zlib1g-dev<span class="w"> </span>uuid-dev<span class="w"> </span>-y
-<span class="c1"># libreadline-dev is needed for our LUA experiments</span>
-sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>libreadline-dev<span class="w"> </span>-y
-<span class="c1"># code versioning control</span>
-sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>git
-<span class="c1"># needed for compiling glib</span>
-sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>gettext<span class="w"> </span>-y
-<span class="c1"># for archives in the toolchain repo</span>
-sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>unzip<span class="w"> </span>-y
-<span class="c1"># for creating an ubuntu image for the nao</span>
-sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>pigz<span class="w"> </span>debootstrap<span class="w"> </span>-y
-</code></pre></div>
-<details>
-<summary>Optional Step (Cmake GUI)</summary>
-<p>You may want to install the cmake GUI for easier development. For example with <code>apt install cmake-curses-gui</code> after
-installation run ccmake instead of cmake.</p>
-<p>You can also use the QT GUI by installing <code>sudo apt install cmake-qt-gui</code> and running cmake-gui after.</p>
-</details>
-<details>
-<summary>Optional Step (Clang setup)</summary>
-<p>If you want to use clang instead of gcc you need to install the <code>clang</code>, <code>llvm</code> and <code>lld</code> packages. 
-The following snippets are specific for Ubuntu-20.04. For other operating systems they need to be modified.</p>
-<p>In Ubuntu 26.04 clang-21 is installed with the above command however our code does not compile with clang-21. 
-Therefore we need to install clang-17 and set the symlinks for clang, clang++ and llvm-ar to clang-17, clang++-17 and llvm-ar-17 respectively. 
-This can be done like this:
-</p><div class="highlight"><pre><span></span><code>sudo ln -sf /usr/bin/clang-17 /usr/bin/clang
-sudo ln -sf /usr/bin/clang++-17 /usr/bin/clang++
-sudo ln -sf /usr/bin/llvm-ar-17 /usr/bin/llvm-ar
-</code></pre></div>
-<p>```
-This documentation is taken from <a href="https://apt.llvm.org/">https://apt.llvm.org/</a></p>
-</details>
-<details>
-<summary>Optional Step (QtCreator)</summary>
-<p>If you want to use QtCreator as code editor, install
-</p><div class="highlight"><pre><span></span><code>sudo apt install qtcreator qt4-qmake libqt4-dev 
-</code></pre></div>
-You can use your favorite code editor (VSCode, Kate, ...) instead.
-</details>
-</div>
-<div class="tabbed-block">
-<p><strong>Visual Studio</strong><br>
-  - Install Microsoft Visual Studio 2019 Community Edition from <a href="https://visualstudio.microsoft.com/vs/community/">https://visualstudio.microsoft.com/vs/community/</a> </p>
-<ul>
-<li><strong>Note:</strong> The project is optimized for VS2019 it is therefore recommended to use it.</li>
-<li><strong>Configure:</strong> After a fresh installation you should adjust following configurations<ul>
-<li>change tab size and indent size to 2 and enable "Insert Spaces" here  <code>Tools-&gt;Options-&gt;Text Editor-&gt;C++-&gt;Tabs</code></li>
-<li>enable the "Build"-toolbar (right klick on the top toolbar) </li>
-</ul>
-</li>
-</ul>
-<p><strong>Cygwin</strong>  </p>
-<ul>
-<li>Get <a href="http://www.cygwin.com">cygwin</a></li>
-<li>Install cygwin, for example to <code>C:\cygwin</code>  <ul>
-<li><strong>Required</strong>: Select the package <em>make</em> for installation</li>
-<li><strong>Required</strong>: Install the <em>mintty: Terminal emulator with native Windows look and feel</em> shell package.  </li>
-<li><strong>Optional</strong>: To add mintty to the windows context menu you have to install the cygwin chere package and execute 
-  <code>chere -i -t mintty -s bash</code> in  a cygwin console with admin privileges. You are now able to right click and open a mintty bash console in any folder.</li>
-</ul>
-</li>
-</ul>
-<p><strong>Java</strong><br>
-Install Java JDK 21 from https://learn.microsoft.com/de-de/java/openjdk/download#openjdk-21</p>
-<p><strong>NetBeans</strong>  </p>
-<ul>
-<li>Get <a href="https://netbeans.apache.org/front/main/download/">NetBeans</a> and install it. Currently we tested our setup with Netbeans 21.</li>
-<li><strong>Important</strong>: Make sure that your Java Path is properly set before installing, otherwise it won't work!  </li>
-</ul>
-<p><strong>Clang</strong></p>
-<p>You can use clang for cross compiling for the NAO. For that install a recent LLVM version from <a href="https://github.com/llvm/llvm-project/releases">here</a>. 
-For example choose <a href="https://github.com/llvm/llvm-project/releases/download/llvmorg-14.0.6/LLVM-14.0.6-win64.exe">LLVM-14.0.6-win64.exe</a></p>
-</div>
-</div>
-</div>
-<h2 id="toolchain-setup">Toolchain Setup<a class="headerlink" href="#toolchain-setup" title="Permanent link">¶</a></h2>
-<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked id="__tabbed_2_1" name="__tabbed_2" type="radio"><input id="__tabbed_2_2" name="__tabbed_2" type="radio"><div class="tabbed-labels"><label for="__tabbed_2_1">Linux</label><label for="__tabbed_2_2">Windows</label></div>
+<p>On Windows you can also use WSL. Then follow the steps for Linux.</p>
+<h2 id="install-the-software">Install the software<a class="headerlink" href="#install-the-software" title="Permanent link">&para;</a></h2>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Linux</label><label for="__tabbed_1_2">Windows</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<p>Clone the toolchain repo either from our <a href="https://scm.cms.hu-berlin.de/berlinunited/tools/linuxtoolchain">internal gitlab</a> (active development):
-</p><div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>--depth<span class="w"> </span><span class="m">1</span><span class="w"> </span>https://scm.cms.hu-berlin.de/berlinunited/tools/linuxtoolchain<span class="w"> </span>toolchain
+<p>On Ubuntu:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># RobotControl, NaoSCP and XabslEditor</span>
+sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>openjdk-21-jdk<span class="w"> </span>openjfx
+
+<span class="c1"># compiler and build tools</span>
+sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>build-essential<span class="w"> </span>cmake<span class="w"> </span>git<span class="w"> </span>gettext<span class="w"> </span>unzip
+
+<span class="c1"># cross compiler for the robots</span>
+sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>clang<span class="w"> </span>llvm<span class="w"> </span>lld
+
+<span class="c1"># libraries. libreadline is only needed for our Lua experiments</span>
+sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>zlib1g-dev<span class="w"> </span>uuid-dev<span class="w"> </span>libreadline-dev
+
+<span class="c1"># only needed to build the Ubuntu image for the NAO</span>
+sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>pigz<span class="w"> </span>debootstrap
 </code></pre></div>
-or <a href="https://github.com/BerlinUnited/linuxtoolchain">public github</a> repo (yearly release):
-<div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>--depth<span class="w"> </span><span class="m">1</span><span class="w"> </span>https://github.com/BerlinUnited/linuxtoolchain<span class="w"> </span>toolchain
-</code></pre></div>
-This will clone the latest version to the <code>toolchain</code> directory. If you want the full git history, omit the <code>--depth 1</code> argument.
-<details>
-<summary>Speed up compilation</summary>
-<p>You can speed up the compilation of the toolchain by setting the <code>MAKEFLAGS</code> environment variable:
-</p><div class="highlight"><pre><span></span><code>export MAKEFLAGS="-j $(nproc)"
-</code></pre></div>
-This is also useful for the project compilation, since it utilizes all available CPUs. 
-Therefore, the above line have to be added to the <code>~/.profile</code> and/or <code>~./.bashrc</code> file.  
+<details class="warning">
+<summary>CMake 4 doesn't work</summary>
+<p>Some of our libraries can't be built with CMake 4. Check your version with <code>cmake --version</code>. If it is too new:</p>
+<ol>
+<li>Download the latest <a href="https://cmake.org/download/">CMake 3</a> and install it to <code>~/.local</code>.</li>
+<li>Make sure that <code>~/.local/bin</code> comes before the system folders in your <code>PATH</code>.</li>
+</ol>
 </details>
-<p>After cloning, execute <code>CMAKE_BUILD_PARALLEL_LEVEL=12 ./setup.sh -j 12</code> to compile and install the required libraries.</p>
-<p><strong>Note</strong>: If you want to use the default path configuration in <code>~/.profile</code> and/or <code>~/.bashrc</code> you have to restart your computer because this file is only read by the login shell and/or your session/window manager during start up.</p>
-<p>! Now copy the (newly generated) file projectconfig.user.lua to /path/to/NaoTHSoccer/Make/.</p>
-<p>TODO: add missing parts here</p>
-<p>TODO: how to compile NaoSmal??? You need the naoqi toolchain in AL_DIR</p>
+<details class="warning">
+<summary>Clang 21 doesn't work with the NAO code (Ubuntu 26.04)</summary>
+<p>Install clang 17 and make it the default:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ln<span class="w"> </span>-sf<span class="w"> </span>/usr/bin/clang-17<span class="w"> </span>/usr/bin/clang
+sudo<span class="w"> </span>ln<span class="w"> </span>-sf<span class="w"> </span>/usr/bin/clang++-17<span class="w"> </span>/usr/bin/clang++
+sudo<span class="w"> </span>ln<span class="w"> </span>-sf<span class="w"> </span>/usr/bin/llvm-ar-17<span class="w"> </span>/usr/bin/llvm-ar
+</code></pre></div>
+<p>You find older versions of clang at <a href="https://apt.llvm.org/">apt.llvm.org</a>.</p>
+<p>The branch <code>booster_2027</code> for the K1 is the exception: it is built with clang 21.</p>
+</details>
 </div>
 <div class="tabbed-block">
-<p>Clone the toolchain repo from either our <a href="https://scm.cms.hu-berlin.de/berlinunited/tools/windowstoolchain">internal gitlab</a>
-or <a href="https://github.com/BerlinUnited/windowstoolchain">public github</a>. In this docu to the path of the cloned repo is called
-<code>&lt;NaoTH-Projekt/toolchain&gt;</code> Obviously on your system the path looks different.</p>
-<p>Both repos are synced but the development only happens in the internal repo.</p>
-<p>Inside <code>&lt;NaoTH-Projekt/NaoTHToolchain&gt;</code> run <code>setup.bat</code> as admin.</p>
-<p>This script will generate <code>projectconfig.user.lua</code> which must be copied <code>&lt;NaoTH-Projekt/Naoth-2020&gt;/NaoTHSoccer/Make</code>.
-This is later used for configuring the compile step if needed.</p>
-<p>TODO: how to compile NaoSmal??? You need the naoqi toolchain in AL_DIR</p>
-</div>
-</div>
-</div>
-<h2 id="clone-and-build">Clone and build<a class="headerlink" href="#clone-and-build" title="Permanent link">¶</a></h2>
-<p>To work with the project, checkout the git repo:
-</p><div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>&lt;url<span class="w"> </span>of<span class="w"> </span>this<span class="w"> </span>repo&gt;<span class="w"> </span>&lt;NaoTH-Projekt/Naoth-2020&gt;
+<ol>
+<li><strong>Visual Studio:</strong> install <a href="https://visualstudio.microsoft.com/vs/community/">Visual Studio 2019 Community</a>. Our project is set up
+   for this version. Afterwards:<ul>
+<li>Set the tab and indent size and turn on <strong>Insert spaces</strong> under <em>Tools → Options → Text Editor → C++ → Tabs</em>.</li>
+<li>Turn on the <strong>Build</strong> toolbar with a right click on the toolbar at the top.</li>
+</ul>
+</li>
+<li><strong>Cygwin:</strong> install <a href="http://www.cygwin.com">Cygwin</a> with the packages <code>make</code> and <code>mintty</code>.</li>
+<li><strong>Java:</strong> install <a href="https://learn.microsoft.com/de-de/java/openjdk/download#openjdk-21">JDK 21</a>.</li>
+<li><strong>Clang</strong> (only to build for the NAO with our Ubuntu image): install <a href="https://github.com/llvm/llvm-project/releases">LLVM</a>, for
+   example <a href="https://github.com/llvm/llvm-project/releases/download/llvmorg-14.0.6/LLVM-14.0.6-win64.exe">version 14.0.6</a>.</li>
+</ol>
+<details class="tip">
+<summary>Open Cygwin with a right click on a folder</summary>
+<p>Install the Cygwin package <code>chere</code> and run this in a Cygwin console with admin rights:</p>
+<div class="highlight"><pre><span></span><code>chere<span class="w"> </span>-i<span class="w"> </span>-t<span class="w"> </span>mintty<span class="w"> </span>-s<span class="w"> </span>bash
 </code></pre></div>
-where <code>&lt;NaoTH-Projekt/Naoth-2020&gt;</code> is the desired path to the repository on your machine.
-<div class="tabbed-set tabbed-alternate" data-tabs="3:4"><input checked id="__tabbed_3_1" name="__tabbed_3" type="radio"><input id="__tabbed_3_2" name="__tabbed_3" type="radio"><input id="__tabbed_3_3" name="__tabbed_3" type="radio"><input id="__tabbed_3_4" name="__tabbed_3" type="radio"><div class="tabbed-labels"><label for="__tabbed_3_1">Linux</label><label for="__tabbed_3_2">Linux Crosscompilation</label><label for="__tabbed_3_3">Windows</label><label for="__tabbed_3_4">Windows Crosscompilation</label></div>
+</details>
+</div>
+</div>
+</div>
+<h3 id="optional-tools">Optional tools<a class="headerlink" href="#optional-tools" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Git client:</strong> many of us use <a href="https://www.syntevo.com/smartgit/">SmartGit</a>. It is free for
+  <a href="https://www.syntevo.com/register-non-commercial/#academic">academic use</a>.</li>
+<li><strong>Editor:</strong> use the one you like, for example VS Code or Qt Creator.</li>
+<li><strong>NetBeans:</strong> only needed to change the user interface of our Java tools. Install Java first. We tested
+  <a href="https://netbeans.apache.org/front/main/download/">NetBeans 21</a>.</li>
+<li><strong>CMake with a user interface:</strong> <code>cmake-curses-gui</code> or <code>cmake-qt-gui</code> on Ubuntu.</li>
+</ul>
+<h2 id="set-up-the-toolchain">Set up the toolchain<a class="headerlink" href="#set-up-the-toolchain" title="Permanent link">&para;</a></h2>
+<p>The toolchain contains the libraries and compilers for our code.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Linux</label><label for="__tabbed_2_2">Windows</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <ol>
-<li>TODO</li>
+<li>
+<p>Clone it from our <a href="https://scm.cms.hu-berlin.de/berlinunited/tools/linuxtoolchain">GitLab</a>, where we develop:</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>--depth<span class="w"> </span><span class="m">1</span><span class="w"> </span>https://scm.cms.hu-berlin.de/berlinunited/tools/linuxtoolchain<span class="w"> </span>toolchain
+</code></pre></div>
+<p>Without access, use the yearly release on <a href="https://github.com/BerlinUnited/linuxtoolchain">GitHub</a>.</p>
+</li>
+<li>
+<p>Build the libraries. Change <code>12</code> to the number of your CPU cores:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>toolchain
+<span class="nv">CMAKE_BUILD_PARALLEL_LEVEL</span><span class="o">=</span><span class="m">12</span><span class="w"> </span>./setup.sh<span class="w"> </span>-j<span class="w"> </span><span class="m">12</span>
+</code></pre></div>
+</li>
+<li>
+<p>Restart your computer, so that the changes to your <code>PATH</code> take effect.</p>
+</li>
 </ol>
 </div>
 <div class="tabbed-block">
-<p>There are two ways to compile the naoth source code for the NAO. First you can target the softbank provided
-image for the NAO or use clang and target the self build Ubuntu image.</p>
-<h4 id="softbank-image">Softbank Image<a class="headerlink" href="#softbank-image" title="Permanent link">¶</a></h4>
-<p>In order to build the naoth binary go to <code>&lt;NaoTH-Projekt&gt;/Naoth-2020/NaoTHSoccer/Make</code> and run <code>./compileGame.sh -j 4</code></p>
-<h4 id="clang">Clang<a class="headerlink" href="#clang" title="Permanent link">¶</a></h4>
-<p>To tell premake to use the ubuntu toolchain you need to change two lines in <code>&lt;NaoTH-Projekt&gt;/Naoth-2020/NaoTHSoccer/Make/projectconfig.user.lua</code></p>
-<p>(If <code>&lt;NaoTH-Projekt&gt;/Naoth-2020/NaoTHSoccer/Make/projectconfig.user.lua</code> does not exist, you did not do section setup toolchain correctly).</p>
-<div class="highlight"><pre><span></span><code><span class="nv">NAO_CTC</span><span class="o">=</span><span class="s2">"&lt;NaoTH-Projekt/NaoTHToolchain&gt;/toolchain_nao_ubuntu/"</span>
+<ol>
+<li>Clone the <code>windowstoolchain</code> from our <a href="https://scm.cms.hu-berlin.de/berlinunited/tools/windowstoolchain">GitLab</a>, where we develop,
+   or from <a href="https://github.com/BerlinUnited/windowstoolchain">GitHub</a>.</li>
+<li>Run <code>setup.bat</code> in this folder as admin.</li>
+</ol>
+</div>
+</div>
+</div>
+<p>The script creates the file <code>projectconfig.user.lua</code>. You need it in the next step.</p>
+<div class="admonition gap">
+<p class="admonition-title">Missing content</p>
+<p>How to compile NaoSMAL. It needs the NAOqi toolchain in <code>AL_DIR</code>.</p>
+</div>
+<h2 id="clone-and-build">Clone and build<a class="headerlink" href="#clone-and-build" title="Permanent link">&para;</a></h2>
+<ol>
+<li>
+<p>Clone the code. We call this folder <code>&lt;naoth-2020&gt;</code> everywhere in this documentation.</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://scm.cms.hu-berlin.de/berlinunited/naoth-2020.git
+</code></pre></div>
+</li>
+<li>
+<p>Copy <code>projectconfig.user.lua</code> from the toolchain to <code>&lt;naoth-2020&gt;/NaoTHSoccer/Make</code>.</p>
+</li>
+<li>Build it for your computer or for a robot.</li>
+</ol>
+<h3 id="for-your-computer">For your computer<a class="headerlink" href="#for-your-computer" title="Permanent link">&para;</a></h3>
+<p>This builds the simulators.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Linux</label><label for="__tabbed_3_2">Windows</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>&lt;naoth-2020&gt;/NaoTHSoccer/Make
+./compile_linux_native.sh<span class="w"> </span>-j<span class="w"> </span><span class="m">4</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<ol>
+<li>Run <code>generate-vs2019.bat</code> in <code>&lt;naoth-2020&gt;/NaoTHSoccer/Make</code>.</li>
+<li>Open <code>NaoTHSoccer.sln</code> in <code>&lt;naoth-2020&gt;/NaoTHSoccer/build/vs2019</code>.</li>
+<li>Right-click a project and choose <strong>Build</strong>.</li>
+</ol>
+</div>
+</div>
+</div>
+<h3 id="for-the-nao">For the NAO<a class="headerlink" href="#for-the-nao" title="Permanent link">&para;</a></h3>
+<div class="admonition note">
+<p class="admonition-title">Not in <code>booster_2027</code></p>
+<p>The branch <code>booster_2027</code> can only be built for the K1 and the simulators. For the NAO, use the branch <code>develop</code> of <code>naoth-2020</code>
+and the branch <code>master</code> of the toolchain.</p>
+</div>
+<p>There are two versions, depending on the operating system of the robot. On Windows, run the commands in Cygwin.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">Softbank image</label><label for="__tabbed_4_2">Our Ubuntu image</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>&lt;naoth-2020&gt;/NaoTHSoccer/Make
+./compileGame.sh<span class="w"> </span>-j<span class="w"> </span><span class="m">4</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<ol>
+<li>
+<p>Change these lines in <code>projectconfig.user.lua</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="nv">NAO_CTC</span><span class="o">=</span><span class="s2">"&lt;toolchain&gt;/toolchain_nao_ubuntu/"</span>
 <span class="kr">if</span><span class="w"> </span><span class="nv">PLATFORM</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"Nao"</span><span class="w"> </span><span class="kr">then</span>
 <span class="w">    </span><span class="nv">_OPTIONS</span><span class="p">[</span><span class="s2">"crosscompiler"</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"clang"</span>
 <span class="kr">end</span>
 </code></pre></div>
-<p>In order to build the naoth binary go to <code>&lt;NaoTH-Projekt&gt;/Naoth-2020/NaoTHSoccer/Make</code> and run <code>./compileGame.sh -j 4</code></p>
-<p>TODO: mention lolaadaptor and naosmal compilation</p>
-</div>
-<div class="tabbed-block">
-<p>Go to the <code>&lt;NaoTH-Projekt/Naoth-2020&gt;/NaoTHSoccer/Make</code> directory and execute <code>generate-vs2019.bat</code> to 
-create Visual Studio 2019 project files <code>&lt;NaoTH-Projekt/Naoth-2020&gt;/NaoTHSoccer/build/vs2019</code></p>
-<p>Open the NaoTHSoccer.sln file with Visual Studio and you have all the projects loaded that are needed for compilation.
-You can now build each project by right clicking on it and then clicking on build.</p>
-</div>
-<div class="tabbed-block">
-<p>There are two ways to compile the naoth source code for the NAO. First you can use cygwin and target the softbank provided
-image for the NAO or use clang and target the self build Ubuntu image.</p>
-<h4 id="cygwin-softbank-image">Cygwin + Softbank Image<a class="headerlink" href="#cygwin-softbank-image" title="Permanent link">¶</a></h4>
-<p>You need to have cygwin installed as described above in the prerequisites section.</p>
-<p>In order to build the naoth binary go to <code>&lt;NaoTH-Projekt&gt;/Naoth-2020/NaoTHSoccer/Make</code>, open the mintty bash console in
-this folder via the context menu and run <code>./compileGame.sh -j 4</code></p>
-<h4 id="clang-ubuntu-image">Clang + Ubuntu Image<a class="headerlink" href="#clang-ubuntu-image" title="Permanent link">¶</a></h4>
-<p>You need to have cygwin and LLVM installed as described above in the prerequisites section.</p>
-<p>To tell premake to use the ubuntu toolchain you need to change two lines <code>&lt;NaoTH-Projekt&gt;/Naoth-2020/NaoTHSoccer/Make/projectconfig.user.lua</code>  </p>
-<ul>
-<li>NAO_CTC=<naoth-projekt naothtoolchain>/toolchain_nao_ubuntu  </naoth-projekt></li>
-<li>_OPTIONS["crosscompiler"] = "clang"</li>
-</ul>
-<p>In order to build the naoth binary go to <code>&lt;NaoTH-Projekt&gt;/Naoth-2020/NaoTHSoccer/Make</code>, open the mintty bash console in
-this folder via the context menu and run <code>./compileGame.sh -j 4</code></p>
-<p>TODO: mention lolaadaptor and naosmal compilation</p>
-</div>
-</div>
-</div>
-<hr>
-<p>For development inside WSL follow the linux instructions.</p>
-<h2 id="additional-tools-for-development">Additional tools for development<a class="headerlink" href="#additional-tools-for-development" title="Permanent link">¶</a></h2>
-<p>We use different tools with our project:</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked id="__tabbed_4_1" name="__tabbed_4" type="radio"><input id="__tabbed_4_2" name="__tabbed_4" type="radio"><div class="tabbed-labels"><label for="__tabbed_4_1">Linux</label><label for="__tabbed_4_2">Windows</label></div>
-<div class="tabbed-content">
-<div class="tabbed-block">
-<p><strong>Clangd LSP for NaoTHSoccer</strong>
-Use this if you do not want to install the proprietary Microsoft C++ plugin for VS Code(ium) or you do not use VS at all.</p>
-<p>! Only works on Linux+Mac, as <a href="https://github.com/rizsotto/Bear">Bear</a> does not work on Windows. On Windows, use VS for now.</p>
-<ol>
-<li>Install <a href="https://github.com/rizsotto/Bear">Bear</a> e.g. <code>sudo apt install bear</code></li>
-<li>! Delete the build/ directory !</li>
-<li>cd Make/</li>
-<li><code>bear -- ./compileGame.sh -j 12</code></li>
-<li><code>mv compile_commands.json /path/to/naoth-2020</code></li>
+</li>
+<li>
+<p>Build with clang:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>&lt;naoth-2020&gt;/NaoTHSoccer/Make
+./compileGame.sh<span class="w"> </span>-j<span class="w"> </span><span class="m">4</span>
+</code></pre></div>
+</li>
 </ol>
-<p><strong>XabslEditor</strong><br>
-We have a dedicated editor for editing and compiling the robots behavior written in xabsl.</p>
-<ul>
-<li>clone: <code>git clone https://github.com/BerlinUnited/xabsleditor.git</code>  </li>
-<li>load the Netbeans project from <code>xabsleditor</code> and run the application  </li>
-<li>manual (after the project was loaded once with netbeans):  <ul>
-<li>change dir <code>cd xabsleditor</code>  </li>
-<li>compile: <code>./gradlew clean build</code></li>
-<li>run: <code>./gradlew run</code> or <code>./dist/xabsleditor</code> or <code>java -jar dist/lib/xabsleditor-1.2.jar</code>  </li>
-</ul>
-</li>
-</ul>
-<p><strong>RobotControl</strong>  </p>
-<ul>
-<li>For controlling, modify and analyze the nao robot</li>
-<li>load the Netbeans project <code>RobotControl</code> and run the application<ul>
-<li>File-&gt;Import Project <code>&lt;ProjectDir&gt;</code>/RobotControl</li>
-</ul>
-</li>
-<li>manual:<ul>
-<li>compile: <code>./gradlew clean build</code></li>
-<li>run: <code>./gradlew run</code> or <code>./dist/robotcontrol</code> or <code>java -jar dist/lib/RobotControl.jar</code></li>
-</ul>
-</li>
-</ul>
-<p><strong>NaoSCP</strong><br>
-  See NaoSCP Documentation</p>
-<p><strong>Simspark</strong>  </p>
-<ul>
-<li>to run a simulated version of our naoth project  </li>
-<li>check the <a href="Simspark-Linux-Setup">Simspark Setup Guide </a> for installation instructions  </li>
-</ul>
-<p><strong>Python</strong>
-  For working with logfiles we have a set of python scripts in the <code>utils/py</code> folder. The basic functionality is inside a the naoth python package which you can install with pip:    </p>
-<ul>
-<li>run <code>python3 -m pip install -e naoth</code> in the <code>&lt;repository&gt;/Utils/py</code> this will install protobuf as well </li>
-</ul>
-</div>
-<div class="tabbed-block">
-<p><strong>XabslEditor</strong><br>
-We have a dedicated editor for editing and compiling the robots behavior written in xabsl.</p>
-<ul>
-<li>clone: <code>git clone https://github.com/BerlinUnited/xabsleditor.git</code>  </li>
-<li>load the Netbeans project from <code>xabsleditor</code> and run the application  </li>
-<li>manual (after the project was loaded once with netbeans):  <ul>
-<li>change dir <code>cd xabsleditor</code>  </li>
-<li>compile: <code>./gradlew.bat clean build</code>  </li>
-<li>run: <code>./gradlew.bat run</code> or <code>./dist/xabsleditor.bat</code> or <code>java -jar dist/lib/xabsleditor-1.2.jar</code>  </li>
-</ul>
-</li>
-</ul>
-<p><strong>RobotControl</strong>  </p>
-<ul>
-<li>For controlling, modify and analyze the nao robot</li>
-<li>load the Netbeans project <code>RobotControl</code> and run the application<ul>
-<li>File-&gt;Import Project <code>&lt;ProjectDir&gt;</code>/RobotControl</li>
-</ul>
-</li>
-<li>manual:<ul>
-<li>compile: <code>./gradlew.bat clean build</code></li>
-<li>run: <code>./gradlew.bat run</code> or <code>./dist/robotcontrol.bat</code> or <code>java -jar dist/lib/RobotControl.jar</code></li>
-</ul>
-</li>
-</ul>
-<p><strong>NaoSCP</strong><br>
-  See NaoSCP Documentation</p>
-<p><strong>Simspark</strong>  </p>
-<ul>
-<li>to run a simulated version of our naoth project  </li>
-<li>check the <a href="Simspark-Windows-Setup">Simspark Setup Guide </a> for installation instructions  </li>
-</ul>
-<p><strong>Python</strong> <br>
-  For working with logfiles we have a set of python scripts in the <code>utils/py</code> folder. The basic functionality is inside a the naoth python package which you can install with pip:    </p>
-<ul>
-<li>run <code>pip install -e naoth</code> in the <code>&lt;repository&gt;/Utils/py</code> this will install protobuf as well </li>
-</ul>
 </div>
 </div>
 </div>
-<h2 id="known-issues">Known Issues<a class="headerlink" href="#known-issues" title="Permanent link">¶</a></h2>
-<h3 id="premake">Premake<a class="headerlink" href="#premake" title="Permanent link">¶</a></h3>
-<p><strong>Premake5 is not found</strong>  </p>
-<ul>
-<li>can happen if your PATH is exceeding the 1024 character limit if PATH is set with setup.bat</li>
-<li>Solution add it manualy to the Path. Note that trying to append to PATH with the setup.bat script can delete the 
-    last characters until the string that should be appended fits. In this case other paths are corrupted and don't work anymore.</li>
-</ul>
-<h3 id="java">Java<a class="headerlink" href="#java" title="Permanent link">¶</a></h3>
-<p><strong>RobotControlGUI, NaoSCP and the XabslEditor don't scale correctly for high resolution displays</strong></p>
-<ul>
-<li>to fix this install java jdk 11+</li>
-<li>OR pass a scaling flag to the app: <code>GDK_SCALE=1.5 ./gradlew run</code></li>
-</ul>
-<p><strong>RobotControl Dialogs can't be created/opened</strong></p>
-<p>The Java Platform Module System might isolate components too much.
-  You can try to add following options to the <code>java</code> command when starting RobotControl:
-  </p><div class="highlight"><pre><span></span><code>--add-opens<span class="w"> </span>java.desktop/javax.swing<span class="o">=</span>ALL-UNNAMED
+<div class="admonition gap">
+<p class="admonition-title">Missing content</p>
+<p>How to compile the LoLA adaptor and NaoSMAL</p>
+</div>
+<h2 id="set-up-the-other-tools">Set up the other tools<a class="headerlink" href="#set-up-the-other-tools" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../../naoth_tools/rc/">RobotControl</a></td>
+<td>Watching and debugging a robot</td>
+</tr>
+<tr>
+<td><a href="../../../naoth_tools/xabsleditor/">XabslEditor</a></td>
+<td>Editing the behavior</td>
+</tr>
+<tr>
+<td><a href="../../../naoth_tools/naoscp/">NaoSCP</a></td>
+<td>Copying our program to a NAO</td>
+</tr>
+<tr>
+<td><a href="../../../naoth_tools/simspark/">SimSpark</a></td>
+<td>Simulating robots</td>
+</tr>
+<tr>
+<td><a href="../../working-with-logfiles/working-with-logfiles/#read-a-log-with-python">Python package</a></td>
+<td>Reading logs</td>
+</tr>
+</tbody>
+</table>
+<h3 id="code-completion-in-vs-code-on-linux">Code completion in VS Code on Linux<a class="headerlink" href="#code-completion-in-vs-code-on-linux" title="Permanent link">&para;</a></h3>
+<p><a href="https://github.com/rizsotto/Bear">Bear</a> records how our code is compiled, so that <code>clangd</code> can understand it. You then don't need the C++
+extension from Microsoft.</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>bear
+<span class="nb">cd</span><span class="w"> </span>&lt;naoth-2020&gt;/NaoTHSoccer
+
+<span class="c1"># everything has to be compiled again</span>
+rm<span class="w"> </span>-r<span class="w"> </span>build
+
+<span class="nb">cd</span><span class="w"> </span>Make
+bear<span class="w"> </span>--<span class="w"> </span>./compileGame.sh<span class="w"> </span>-j<span class="w"> </span><span class="m">12</span><span class="w">   </span><span class="c1"># for the K1: ./compileBooster.sh -j 12</span>
+mv<span class="w"> </span>compile_commands.json<span class="w"> </span>&lt;naoth-2020&gt;
+</code></pre></div>
+<h2 id="known-issues">Known issues<a class="headerlink" href="#known-issues" title="Permanent link">&para;</a></h2>
+<h3 id="premake">Premake<a class="headerlink" href="#premake" title="Permanent link">&para;</a></h3>
+<dl>
+<dt><strong><code>premake5</code> is not found (Windows)</strong></dt>
+<dd>
+<p>This happens if your <code>PATH</code> is longer than 1024 characters. <code>setup.bat</code> then cuts off the end, which can also break other programs.
+Add the folder of premake to the <code>PATH</code> by hand.</p>
+</dd>
+</dl>
+<h3 id="java">Java<a class="headerlink" href="#java" title="Permanent link">&para;</a></h3>
+<dl>
+<dt><strong>Our tools look too small on a high-resolution display</strong></dt>
+<dd>
+<p>Set a scale when you start them: <code>GDK_SCALE=1.5 ./gradlew run</code></p>
+</dd>
+<dt><strong>A window is just a grey box</strong></dt>
+<dd>
+<p>Set <code>_JAVA_AWT_WM_NONREPARENTING=1</code>. We saw this on Arch Linux with the window manager niri and Java 17.</p>
+</dd>
+<dt><strong>RobotControl can't open a dialog</strong></dt>
+<dd>
+<p>Add these options to the <code>java</code> command. We saw this on Arch Linux with Java 17.</p>
+<div class="highlight"><pre><span></span><code>--add-opens<span class="w"> </span>java.desktop/javax.swing<span class="o">=</span>ALL-UNNAMED
 --add-opens<span class="w"> </span>java.desktop/javax.swing.plaf.basic<span class="o">=</span>ALL-UNNAMED
 </code></pre></div>
-  This was observed on Arch Linux using <code>java-openjdk17</code>.
-<p><strong>The application window is just a grey box</strong></p>
-<p>On systems using a wayland compositor it might be required to define the environment variable <code>_JAVA_AWT_WM_NONREPARENTING=1</code>.
-  This was observed on Arch Linux using <code>niri</code>-WM and <code>java-openjdk17</code>.</p>
-<p><strong>Local Java installation</strong></p>
-<p>If you don't want to install Java system wide you can use a local Java directory by setting the environment variable <code>JAVA_HOME=&lt;path to your local installation&gt;</code>.
-  You can obtain Java from e.g. <a href="https://adoptium.net">adoptium.net</a> (Adoptium is from Eclipse Foundation).</p>
-<h3 id="netbeans">Netbeans<a class="headerlink" href="#netbeans" title="Permanent link">¶</a></h3>
-<p><strong>Netbeans is not found in apt repo when installing on linux</strong>
-Netbeans is not included in all <code>apt</code> repos. if you have Flatpak installed try:
-</p><div class="highlight"><pre><span></span><code>flatpak install netbeans
+</dd>
+<dt><strong>The Video Analyzer in RobotControl doesn't work (Arch Linux)</strong></dt>
+<dd>
+<p>You may need the package <code>ffmpeg-compat-55</code>. See the
+<a href="https://wiki.archlinux.org/index.php/java#JavaFX.27s_MediaPlayer_constructor_throws_an_exception">Arch wiki</a>.</p>
+</dd>
+</dl>
+<h3 id="netbeans">NetBeans<a class="headerlink" href="#netbeans" title="Permanent link">&para;</a></h3>
+<dl>
+<dt><strong><code>apt</code> doesn't find NetBeans</strong></dt>
+<dd>
+<p>Not every version of Ubuntu includes it. Try Flatpak: <code>flatpak install netbeans</code></p>
+</dd>
+<dt><strong>NetBeans doesn't find Java</strong></dt>
+<dd>
+<p><img alt="Error message of NetBeans" src="../../../img/build/netbeans_issue.png" /></p>
+<p>Set <code>netbeans_jdkhome</code> in the file <code>netbeans.conf</code>. On Windows, for example, this file is in
+<code>C:/Program Files/NetBeans-12.0/netbeans/etc</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="na">netbeans_jdkhome</span><span class="o">=</span><span class="s">"C:\Program Files\Java\&lt;jdk folder&gt;"</span>
 </code></pre></div>
-<p><strong>Netbeans does not find java:</strong><br>
-<img alt="image" src="../../../img/build/netbeans_issue.png"></p>
-<p>Solution: Edit the netbeans.conf file. It's located inside the install directory. For example 
-<code>C:/Program Files/NetBeans-12.0/netbeans/etc/netbeans.conf</code>. Set <code>netbeans_jdkhome</code> to the java jdk dir. 
-For example: <code>netbeans_jdkhome="C:\Program Files\Java\jdk1.8.0_271"</code></p></div>
+</dd>
+</dl>
+
+
 
 
 
@@ -2306,34 +3435,74 @@ For example: <code>netbeans_jdkhome="C:\Program Files\Java\jdk1.8.0_271"</code><
             </div>
           
           
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
         
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
       </main>
       
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
-
-<!-- Footer -->
-<footer class="md-footer">
-
-  <!-- The base theme links to previous and/or next page, we omit that here. -->
-
-  <!-- Further information -->
+          
+          <a href="../../onboarding/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Join the team">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Join the team
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../nao_config/" class="md-footer__link md-footer__link--next" aria-label="Next: Configuration files">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Configuration files
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
-
-      <!-- Copyright and theme information -->
-      <div class="md-footer-copyright">
-        
-        Made with
-        <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
-          Material for MkDocs
-        </a>
-        
-      </div>
-
-      <!-- Social links -->
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
       
+        
 <div class="md-social">
   
     
@@ -2344,7 +3513,7 @@ For example: <code>netbeans_jdkhome="C:\Program Files\Java\jdk1.8.0_271"</code><
       
     
     <a href="https://twitter.com/naoteamhumboldt" target="_blank" rel="noopener" title="twitter.com" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M459.4 151.7c.3 4.5.3 9.1.3 13.6 0 138.7-105.6 298.6-298.6 298.6-59.5 0-114.7-17.2-161.1-47.1 8.4 1 16.6 1.3 25.3 1.3 49.1 0 94.2-16.6 130.3-44.8-46.1-1-84.8-31.2-98.1-72.8 6.5 1 13 1.6 19.8 1.6 9.4 0 18.8-1.3 27.6-3.6-48.1-9.7-84.1-52-84.1-103v-1.3c14 7.8 30.2 12.7 47.4 13.3-28.3-18.8-46.8-51-46.8-87.4 0-19.5 5.2-37.4 14.3-53C87.4 130.8 165 172.4 252.1 176.9c-1.6-7.8-2.6-15.9-2.6-24C249.5 95.1 296.3 48 354.4 48c30.2 0 57.5 12.7 76.7 33.1 23.7-4.5 46.5-13.3 66.6-25.3-7.8 24.4-24.4 44.8-46.1 57.8 21.1-2.3 41.6-8.1 60.4-16.2-14.3 20.8-32.2 39.3-52.6 54.3"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M459.4 151.7c.3 4.5.3 9.1.3 13.6 0 138.7-105.6 298.6-298.6 298.6-59.5 0-114.7-17.2-161.1-47.1 8.4 1 16.6 1.3 25.3 1.3 49.1 0 94.2-16.6 130.3-44.8-46.1-1-84.8-31.2-98.1-72.8 6.5 1 13 1.6 19.8 1.6 9.4 0 18.8-1.3 27.6-3.6-48.1-9.7-84.1-52-84.1-103v-1.3c14 7.8 30.2 12.7 47.4 13.3-28.3-18.8-46.8-51-46.8-87.4 0-19.5 5.2-37.4 14.3-53C87.4 130.8 165 172.4 252.1 176.9c-1.6-7.8-2.6-15.9-2.6-24C249.5 95.1 296.3 48 354.4 48c30.2 0 57.5 12.7 76.7 33.1 23.7-4.5 46.5-13.3 66.6-25.3-7.8 24.4-24.4 44.8-46.1 57.8 21.1-2.3 41.6-8.1 60.4-16.2-14.3 20.8-32.2 39.3-52.6 54.3"/></svg>
     </a>
   
     
@@ -2355,7 +3524,7 @@ For example: <code>netbeans_jdkhome="C:\Program Files\Java\jdk1.8.0_271"</code><
       
     
     <a href="https://github.com/BerlinUnited" target="_blank" rel="noopener" title="github.com" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
     </a>
   
     
@@ -2366,7 +3535,7 @@ For example: <code>netbeans_jdkhome="C:\Program Files\Java\jdk1.8.0_271"</code><
       
     
     <a href="https://www.youtube.com/user/teamhumboldt" target="_blank" rel="noopener" title="www.youtube.com" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M549.7 124.1c-6.2-23.7-24.8-42.3-48.3-48.6C458.9 64 288.1 64 288.1 64S117.3 64 74.7 75.5c-23.5 6.3-42 24.9-48.3 48.6C15 167 15 256.4 15 256.4s0 89.4 11.4 132.3c6.3 23.6 24.8 41.5 48.3 47.8C117.3 448 288.1 448 288.1 448s170.8 0 213.4-11.5c23.5-6.3 42-24.2 48.3-47.8 11.4-42.9 11.4-132.3 11.4-132.3s0-89.4-11.4-132.3zM232.2 337.6V175.2l142.7 81.2z"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M549.7 124.1c-6.2-23.7-24.8-42.3-48.3-48.6C458.9 64 288.1 64 288.1 64S117.3 64 74.7 75.5c-23.5 6.3-42 24.9-48.3 48.6C15 167 15 256.4 15 256.4s0 89.4 11.4 132.3c6.3 23.6 24.8 41.5 48.3 47.8C117.3 448 288.1 448 288.1 448s170.8 0 213.4-11.5c23.5-6.3 42-24.2 48.3-47.8 11.4-42.9 11.4-132.3 11.4-132.3s0-89.4-11.4-132.3zM232.2 337.6V175.2l142.7 81.2z"/></svg>
     </a>
   
     
@@ -2377,30 +3546,35 @@ For example: <code>netbeans_jdkhome="C:\Program Files\Java\jdk1.8.0_271"</code><
       
     
     <a href="https://www.instagram.com/naoteamhumboldt" target="_blank" rel="noopener" title="www.instagram.com" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M224.3 141a115 115 0 1 0-.6 230 115 115 0 1 0 .6-230m-.6 40.4a74.6 74.6 0 1 1 .6 149.2 74.6 74.6 0 1 1-.6-149.2m93.4-45.1a26.8 26.8 0 1 1 53.6 0 26.8 26.8 0 1 1-53.6 0m129.7 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8M399 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M224.3 141a115 115 0 1 0-.6 230 115 115 0 1 0 .6-230m-.6 40.4a74.6 74.6 0 1 1 .6 149.2 74.6 74.6 0 1 1-.6-149.2m93.4-45.1a26.8 26.8 0 1 1 53.6 0 26.8 26.8 0 1 1-53.6 0m129.7 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8M399 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1"/></svg>
     </a>
   
 </div>
+      
     </div>
   </div>
 </footer>
       
     </div>
-    <div class="md-dialog" data-md-component="dialog">
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
     
     
       
-      <script id="__config" type="application/json">{"base": "../../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "toc.follow"], "search": "../../../assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../../..","features":["content.code.copy","content.tabs.link","navigation.footer","navigation.path","navigation.sections","navigation.tabs","navigation.tabs.sticky","navigation.top","search.highlight","toc.follow"],"redirect":null,"search":"../../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.f55a23d4.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.3509a7a6.min.js"></script>
+      
       
         <script src="../../../javascripts/config.js"></script>
-      
-        <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
       
         <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
       
